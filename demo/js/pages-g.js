@@ -1,0 +1,222 @@
+/* G 端 · 民宗监管后台 */
+(function () {
+  var P = window.PAGES, ui = window.ui, esc = window.esc, DB = window.DB;
+
+  P['g-home'] = { plat: 'g', render: function () {
+    var g = DB.gov;
+    var h = '';
+    h += ui.pageHead('监管工作台', '福州市 · 鼓楼区　|　2026-11-27 星期五', 
+      ui.btn('导出今日快报', 'exportX') + ui.btn('新建检查任务', 'toast:一期未开放：检查任务为二期功能', 'btn-primary'));
+
+    h += '<div class="grid g4" style="margin-bottom:14px">';
+    h += '<div class="metric acc"><div class="ml">纳管寺院</div><div class="mv">' + g.templesDone + '<small>/ ' + g.temples + ' 家</small></div><div class="mh">待审核 2 家 · 已退回 1 家</div></div>';
+    h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + g.acts + '<small>场</small></div><div class="mh">待审核报备 3 场 · 进行中 5 场</div></div>';
+    h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">其中资金类 1 条（大额异动）</div></div>';
+    h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">口径：各寺上报台账合计（平台不代收）</div></div>';
+    h += '</div>';
+
+    h += '<div class="row"><div class="col-7">';
+    h += '<div class="card"><div class="card-head"><h3>待我处理</h3><span class="hint">按紧急程度排序</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>事项</th><th>来源</th><th>提交时间</th><th>状态</th><th></th></tr></thead><tbody>';
+    h += '<tr><td class="strong">丙午年新春祈福法会 · 事前报备</td><td>福州西禅寺</td><td class="num">11-25 10:12</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="go:g-act-detail">审核</a></td></tr>';
+    h += '<tr><td class="strong">福州开元寺 · 场所档案核验</td><td>福州开元寺</td><td class="num">11-26 16:40</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="go:g-temple-detail">核验</a></td></tr>';
+    h += '<tr><td class="strong">大额资金异动预警（5 万元）</td><td>福州西禅寺</td><td class="num">11-24 18:02</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="go:g-warn">处置</a></td></tr>';
+    h += '<tr><td class="strong">腊八施粥 · 民俗活动报备</td><td>福州西禅寺</td><td class="num">—</td><td>' + ui.tag('寺院未提交', 'mute') + '</td><td class="op"><a data-act="toast:已向寺院发送催办提醒">催办</a></td></tr>';
+    h += '</tbody></table></div></div>';
+
+    h += '<div class="card"><div class="card-head"><h3>辖区动态</h3></div><div class="card-body">';
+    h += '<div class="timeline">';
+    h += '<div class="tl-item done"><div class="tt">福州涌泉寺 盂兰盆法会 已归档</div><div class="td">11-20 11:00　实到 468 人 / 上限 500 人　无异常　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开活动台账">查看台账</a></div></div>';
+    h += '<div class="tl-item done"><div class="tt">福州西禅寺 场所档案 核验通过</div><div class="td">11-20 15:22　核验人：李某某　电子档案号 JKT-FZ-001</div></div>';
+    h += '<div class="tl-item cur"><div class="tt">福州西禅寺 新春祈福法会 报备待审</div><div class="td">11-25 10:12　已等待 49 小时</div></div>';
+    h += '<div class="tl-item"><div class="tt">福州地藏寺 场所档案 已退回</div><div class="td">11-24 09:30　原因：消防验收意见书缺失</div></div>';
+    h += '</div></div></div>';
+    h += '</div>';
+
+    h += '<div class="col-5">';
+    h += '<div class="card"><div class="card-head"><h3>报备审核时效</h3><span class="hint">本月</span></div><div class="card-body">';
+    h += '<div class="kv"><div class="k">平均响应</div><div class="v">6.4 小时</div><div class="k">最长等待</div><div class="v" style="color:#c25f00">49 小时（西禅寺新春祈福法会）</div><div class="k">超 24h 未审</div><div class="v">1 件</div><div class="k">本月通过率</div><div class="v">92%（23 报 21 过 2 退）</div></div>';
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>本月上报事项</h3></div><div class="card-body">';
+    h += '<div class="kv"><div class="k">应报</div><div class="v">23 场活动</div><div class="k">已报</div><div class="v">20 场（87%）</div><div class="k">未报</div><div class="v" style="color:#cb2634">3 场</div><div class="k">说明</div><div class="v small muted">未报的 3 场均为"无需报备"类型，系统自动标注，不构成违规。</div></div>';
+    h += '</div></div>';
+    h += '</div></div>';
+    return h;
+  }};
+
+  P['g-map'] = { plat: 'g', render: function () {
+    var h = ui.pageHead('辖区总览', '福州市 · 10 家试点寺院分布与状态');
+    h += '<div class="card"><div class="card-body tight"><div class="ph" style="height:300px;border:0;border-radius:0">辖区地图占位（一期不做 GIS，仅做区域列表与统计）</div></div></div>';
+    h += '<div class="grid g3" style="margin-top:14px">';
+    var ds = [{ n: '鼓楼区', t: 4, a: 9 }, { n: '晋安区', t: 3, a: 7 }, { n: '台江区', t: 2, a: 4 }, { n: '仓山区', t: 1, a: 3 }];
+    for (var i = 0; i < ds.length; i++) {
+      h += '<div class="card"><div class="card-body"><div style="font-size:15px;font-weight:600">' + ds[i].n + '</div><div class="small muted" style="margin-top:6px">纳管寺院 ' + ds[i].t + ' 家 · 本月活动 ' + ds[i].a + ' 场</div></div></div>';
+    }
+    h += '</div>';
+    return h;
+  }};
+
+  P['g-temple'] = { plat: 'g', render: function () {
+    var h = ui.pageHead('寺院档案核验', '一寺一档：证照、建筑、教职人员三类底数',
+      ui.btn('导出寺院名录', 'exportX'));
+    h += '<div class="card"><div class="card-head"><h3>待审核 2</h3><span class="hint">寺院提交后进入本队列</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>寺院</th><th>所属辖区</th><th>级别</th><th>提交时间</th><th>证照</th><th>状态</th><th></th></tr></thead><tbody>';
+    for (var i = 0; i < DB.temples.length; i++) {
+      var t = DB.temples[i];
+      h += '<tr><td class="strong">' + esc(t.name) + '</td><td>' + esc(t.district) + '</td><td>' + esc(t.grade) + '</td><td class="num">' + esc(t.registeredAt) + '</td>';
+      h += '<td>' + t.certs.length + ' 项' + (t.statusKey === 'reject' ? ' ' + ui.tag('1 项缺失', 'danger') : '') + '</td>';
+      h += '<td>' + ui.statusTag(t.status, t.statusKey) + '</td>';
+      h += '<td class="op"><a data-act="go:g-temple-detail">查看</a></td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  P['g-temple-detail'] = { plat: 'g', render: function () {
+    var t = DB.temples[2];
+    var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:g-temple">寺院档案核验</a> / <b>' + esc(t.name) + '</b></div>';
+    h += ui.pageHead(t.name, t.id + '　|　' + t.district + '　|　' + t.grade,
+      ui.btn('退回补充', 'rejectTemple') + ui.btn('核验通过并纳管', 'approveTemple', 'btn-primary'));
+    h += '<div class="row"><div class="col-7">';
+    h += '<div class="card"><div class="card-head"><h3>基本信息</h3></div><div class="card-body">';
+    h += ui.kv([['场所名称', esc(t.name)], ['场所编号', '<span class="mono">' + t.id + '</span>'], ['所属辖区', esc(t.district)],
+      ['场所地址', esc(t.addr)], ['负责人', esc(t.legal) + '　' + esc(t.legalPhone)], ['始建年代', esc(t.founded)],
+      ['占地面积', esc(t.area)], ['场所级别', '<span class="tag tag-purple">' + esc(t.grade) + '</span>']]);
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>证照材料</h3><span class="hint">' + t.certs.length + ' 项</span></div><div class="card-body tight">';
+    h += '<table class="tbl compact"><thead><tr><th>证照名称</th><th>证号</th><th>有效期至</th><th>状态</th></tr></thead><tbody>';
+    for (var i = 0; i < t.certs.length; i++) {
+      var c = t.certs[i];
+      h += '<tr><td class="strong">' + esc(c.name) + '</td><td class="mono">' + esc(c.no) + '</td><td class="num">' + esc(c.exp) + '</td><td>' + ui.tag(c.state, 'ok') + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '</div>';
+
+    h += '<div class="col-5">';
+    h += '<div class="card"><div class="card-head"><h3>核验清单</h3></div><div class="card-body">';
+    h += '<div style="font-size:13px;line-height:2.1">';
+    h += '<div>✓ 宗教活动场所登记证　' + ui.tag('已核', 'ok') + '</div>';
+    h += '<div>✓ 统一社会信用代码证　' + ui.tag('已核', 'ok') + '</div>';
+    h += '<div>✓ 场所主要负责人身份　' + ui.tag('已核', 'ok') + '</div>';
+    h += '<div>✓ 建筑安全与消防材料　' + ui.tag('已核', 'ok') + '</div>';
+    h += '</div>';
+    h += '<div class="alert alert-info" style="margin-top:12px"><span class="ai">i</span><div>核验通过后生成<b>电子档案</b>，寺院编号 <span class="mono">' + t.id + '</span> 将作为该寺在所有模块中的唯一标识。</div></div>';
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>办理轨迹</h3></div><div class="card-body"><div class="timeline">';
+    h += '<div class="tl-item done"><div class="tt">寺院提交档案</div><div class="td">2026-11-26 16:40　提交人：释某某（住持）</div></div>';
+    h += '<div class="tl-item cur"><div class="tt">民宗局核验中</div><div class="td">当前节点　办理人：李某某</div></div>';
+    h += '<div class="tl-item"><div class="tt">生成电子档案并纳管</div><div class="td">待完成</div></div>';
+    h += '</div></div></div>';
+    h += '</div></div>';
+    return h;
+  }};
+
+  P['g-act'] = { plat: 'g', render: function () {
+    var h = ui.pageHead('活动报备审核', '事前报备 → 审核 → 发布 → 事后归档',
+      ui.btn('批量通过', 'toast:一期未开放：批量审核需二次确认', 'btn'));
+    h += '<div class="card"><div class="card-head"><h3>待审核 3</h3><span class="hint">超 24 小时未审将标红</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>活动名称</th><th>寺院</th><th>举办时间</th><th>预计人数</th><th>报备号</th><th>提交</th><th>状态</th><th></th></tr></thead><tbody>';
+    for (var i = 0; i < DB.activities.length; i++) {
+      var a = DB.activities[i];
+      var wait = a.id === 'ACT-2026-018';
+      h += '<tr><td class="strong">' + esc(a.name) + '</td><td>' + esc(a.temple) + '</td><td class="num">' + esc(a.startAt) + '</td>';
+      h += '<td class="num">' + a.capacity + ' 人</td><td class="mono">' + esc(a.reportNo) + '</td>';
+      h += '<td class="num">' + esc(a.reportAt) + (wait ? ' <span class="tag tag-danger">超 24h</span>' : '') + '</td>';
+      h += '<td>' + ui.statusTag(a.status, a.statusKey) + '</td>';
+      h += '<td class="op"><a data-act="go:g-act-detail">' + (a.statusKey === 'wait' ? '审核' : '查看') + '</a></td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '<div class="alert alert-warn" style="margin-top:14px"><span class="ai">!</span><div><b>合规提示：</b>大型宗教活动（预计参加人数 1000 人以上）需按《宗教事务条例》报县级以上人民政府宗教事务部门审批。本系统按场所申报的人数与类型自动标注"是否需报备"，<b>但不替代线下审批流程</b>。</div></div>';
+    return h;
+  }};
+
+  P['g-act-detail'] = { plat: 'g', render: function () {
+    var a = DB.activities[0];
+    var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:g-act">活动报备审核</a> / <b>' + esc(a.name) + '</b></div>';
+    h += ui.pageHead(a.name, a.temple + '　|　报备号 ' + a.reportNo + '　|　' + ui.tag('待审核', 'warn'),
+      ui.btn('退回', 'rejectTemple') + ui.btn('审核通过', 'approveAct', 'btn-primary'));
+    h += '<div class="row"><div class="col-7">';
+    h += '<div class="card"><div class="card-head"><h3>活动信息</h3></div><div class="card-body">';
+    h += ui.kv([['活动类型', esc(a.type)], ['举办时间', esc(a.startAt) + ' ~ ' + esc(a.endAt)], ['举办地点', esc(a.place)],
+      ['预计人数', a.capacity + ' 人'], ['活动内容', esc(a.desc)], ['是否需报备', ui.tag('需事前报备', 'warn')]]);
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>安全保障措施</h3></div><div class="card-body">';
+    h += '<div style="font-size:13px;line-height:2">';
+    h += '<div>✓ 现场安保人员 <b>8</b> 名（含 1 名负责人）</div>';
+    h += '<div>✓ 消防器材检查：2026-11-24 已完成</div>';
+    h += '<div>✓ 医疗救护点：山门口设置 1 处，联系鼓楼区医院</div>';
+    h += '<div>✓ 人流控制：分时段入场，单时段上限 120 人</div>';
+    h += '<div>✓ 应急预案：已制定，含踩踏、火情、极端天气三类</div>';
+    h += '</div></div></div>';
+    h += '</div>';
+    h += '<div class="col-5">';
+    h += '<div class="card"><div class="card-head"><h3>审核意见</h3></div><div class="card-body">';
+    h += '<div class="field"><label>审核结论</label><div style="display:flex;gap:8px;margin-bottom:10px">' +
+      '<span class="tag tag-ok" style="padding:5px 12px;cursor:pointer">通过</span>' +
+      '<span class="tag tag-danger" style="padding:5px 12px;cursor:pointer">退回补充</span></div></div>';
+    h += '<div class="field"><label>意见（退回时必填）</label><textarea class="textarea" placeholder="例：安全保障方案需补充医疗救护人员配置"></textarea></div>';
+    h += '<div class="tip" style="font-size:11.5px;color:var(--t3);margin-top:8px">审核通过后，寺院端才可发布活动；发布后小程序端立即可见。</div>';
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>办理轨迹</h3></div><div class="card-body"><div class="timeline">';
+    h += '<div class="tl-item done"><div class="tt">寺院提交事前报备</div><div class="td">2026-11-25 10:12　释某某</div></div>';
+    h += '<div class="tl-item cur"><div class="tt">监管审核中（已等待 49 小时）</div><div class="td">当前节点</div></div>';
+    h += '<div class="tl-item"><div class="tt">寺院发布活动</div><div class="td">待完成</div></div>';
+    h += '</div></div></div>';
+    h += '</div></div>';
+    return h;
+  }};
+
+  P['g-cash'] = { plat: 'g', render: function () {
+    var h = ui.pageHead('资金流水查阅', '只读。平台不代收、不沉淀、不改寺院原始账。',
+      ui.btn('导出流水', 'exportX'));
+    h += '<div class="alert alert-info"><span class="ai">i</span><div><b>口径说明：</b>本页数据全部来自寺院自行登记的台账（或银行流水导入）。平台不接触资金、<b>不提供在线收款功能</b>，因此这里的数字是"寺院报上来的账"，不是"平台收到的钱"。</div></div>';
+    h += '<div class="grid g3" style="margin:14px 0">';
+    h += '<div class="metric"><div class="ml">本月合计（全市）</div><div class="mv">' + (DB.gov.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">较上月 +12.4%</div></div>';
+    h += '<div class="metric"><div class="ml">已对账笔数</div><div class="mv">1,284<small>笔</small></div><div class="mh">待对账 6 笔</div></div>';
+    h += '<div class="metric warn"><div class="ml">大额异动</div><div class="mv">1<small>笔</small></div><div class="mh">单笔 ≥ 5 万元，已触发预警</div></div>';
+    h += '</div>';
+    h += '<div class="card"><div class="card-head"><h3>流水明细</h3><span class="hint">按时间倒序　|　默认按辖区过滤</span><div class="card-actions"><span class="tag tag-mute">只读</span></div></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>日期</th><th>寺院</th><th>类型</th><th>渠道</th><th>金额（元）</th><th>凭证号</th><th>备注</th></tr></thead><tbody>';
+    for (var i = 0; i < DB.ledgers.length; i++) {
+      var l = DB.ledgers[i];
+      h += '<tr><td class="num">' + esc(l.date) + '</td><td>福州西禅寺</td><td>' + esc(l.kind) + '</td><td>' + esc(l.channel) + '</td>';
+      h += '<td class="num strong" style="text-align:right">' + ui.money(l.amount) + (l.flag ? ' ' + ui.tag('大额', 'danger') : '') + '</td>';
+      h += '<td class="mono small">' + esc(l.voucher) + '</td><td class="small muted">' + esc(l.note || '—') + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  P['g-warn'] = { plat: 'g', render: function () {
+    var h = ui.pageHead('预警处置', '大额异动、证照到期、活动超期未报');
+    h += '<div class="card"><div class="card-head"><h3>待处置 2</h3></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>预警类型</th><th>对象</th><th>触发规则</th><th>发生时间</th><th>状态</th><th></th></tr></thead><tbody>';
+    h += '<tr><td class="strong">大额资金异动</td><td>福州西禅寺</td><td>单笔 ≥ 50,000 元 <span class="small muted">（规则可配置）</span></td><td class="num">11-24 18:02</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
+    h += '<tr><td class="strong">证照即将到期</td><td>福州地藏寺</td><td>宗教活动场所登记证 30 天内到期</td><td class="num">11-24 09:00</td><td>' + ui.tag('待处置', 'warn') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
+    h += '<tr><td class="strong">活动超期未报</td><td>福州西禅寺</td><td>活动开始前 7 日仍未提交报备</td><td class="num">11-26 08:00</td><td>' + ui.tag('已自动撤销', 'mute') + '</td><td class="op"><a data-act="toast:已查看处理记录">查看</a></td></tr>';
+    h += '</tbody></table></div></div>';
+    h += '<div class="card"><div class="card-head"><h3>处置记录</h3></div><div class="card-body"><div class="timeline">';
+    h += '<div class="tl-item done"><div class="tt">福州西禅寺 · 证照到期预警</div><div class="td">11-10 处置：寺院已提交换证材料，预警关闭</div></div>';
+    h += '<div class="tl-item done"><div class="tt">福州涌泉寺 · 活动人流预警</div><div class="td">11-20 处置：现场峰值 468 人，未超限，误报关闭</div></div>';
+    h += '</div></div></div>';
+    return h;
+  }};
+
+  P['g-report'] = { plat: 'g', render: function () {
+    var h = ui.pageHead('报表与上报', '按上级民宗部门模板生成，支持月度/季度',
+      ui.btn('生成月报', 'exportX', 'btn-primary'));
+    h += '<div class="alert alert-warn"><span class="ai">!</span><div><b>待确认：</b>月报/季报的<b>具体格式</b>由省民宗委统一下发模板决定，目前未拿到。本页先用通用格式占位，模板确定后按模板调整——这属于配置工作，不影响主体开发。</div></div>';
+    h += '<div class="grid g2" style="margin-top:14px">';
+    var rs = [
+      { n: '场所变动月报', d: '新增/注销/变更场所数、证照到期情况', t: '每月 5 日前' },
+      { n: '活动备案统计', d: '活动场次、类型分布、参加人数、报备率', t: '每月 5 日前' },
+      { n: '资金台账汇总', d: '分寺院收支合计（口径：寺院上报数）', t: '每季度' },
+      { n: '安全隐患处置', d: '预警数、处置率、超期未处置（二期）', t: '每季度' }
+    ];
+    for (var i = 0; i < rs.length; i++) {
+      h += '<div class="card"><div class="card-head"><h3>' + rs[i].n + '</h3><span class="hint">' + rs[i].t + '</span></div><div class="card-body"><div class="small muted" style="margin-bottom:10px">' + rs[i].d + '</div>' + ui.btn('导出 Excel', 'exportX', 'btn-sm') + '</div></div>';
+    }
+    h += '</div>';
+    return h;
+  }};
+})();
