@@ -54,15 +54,6 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- 平台定义 ---------- */
-  var PLATS = {
-    cover: { name: '封面', icon: '' },
-    g: { name: '民宗监管后台', icon: 'G' },
-    b: { name: '寺院运营后台', icon: 'B' },
-    c: { name: '信众小程序', icon: 'C' },
-    x: { name: '说明', icon: '·' }
-  };
-
   var NAV = {
     g: [
       { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }] },
