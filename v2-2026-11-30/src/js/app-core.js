@@ -6,8 +6,6 @@
     p: 'cover',
     page: 'cover',
     role: { g: 'g-city', b: 'b-abbot', c: 'c-real' },
-    anno: false,
-    annoMode: false,   // 批注版：所有设计说明自动打开，顶栏常驻「批注版」标签
     tour: -1,
     menu: {},          // 一级菜单展开状态 {模块key:true/false}
     history: []
@@ -62,7 +60,6 @@
     g: { name: '民宗监管后台', icon: 'G' },
     b: { name: '寺院运营后台', icon: 'B' },
     c: { name: '信众小程序', icon: 'C' },
-    anno: { name: '批注版', icon: '✎' },
     x: { name: '说明', icon: '·' }
   };
 
@@ -102,14 +99,12 @@
   /* ---------- 渲染壳 ---------- */
   function renderTabs() {
     var h = '';
-    var order = ['cover', 'g', 'b', 'c', 'anno'];
-    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C', anno: '批注版' };
+    var order = ['cover', 'g', 'b', 'c'];
+    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C' };
     for (var i = 0; i < order.length; i++) {
       var k = order[i];
       var on = (state.p === k);
-      var dot = (k === 'anno' && state.p === 'anno') ? ' on' : '';
-      h += '<button class="plat-tab' + (on ? ' on' : '') + '" data-plat="' + k + '">' + labels[k] +
-        (k === 'anno' ? '<span class="tbadge' + dot + '"></span>' : '') + '</button>';
+      h += '<button class="plat-tab' + (on ? ' on' : '') + '" data-plat="' + k + '">' + labels[k] + '</button>';
     }
     return h;
   }
@@ -202,8 +197,6 @@
   function render() {
     setTimeout(bindDots, 0);
     document.body.setAttribute('data-p', state.p);
-    document.body.classList.toggle('anno-on', state.anno);
-    document.body.classList.toggle('anno-mode', !!state.annoMode);
 
     var tabWrap = el('tabs');
     if (tabWrap) tabWrap.innerHTML = renderTabs();
@@ -223,13 +216,7 @@
     }
     bind();
     bindDots();
-    // 批注版：静态稿按容器宽度缩放到 1:1 像素，再定位标注点、画连线
     bindHero();
-    if (state.page === 'anno' && window.pagesAnno) {
-      window.pagesAnno.layout();
-      requestAnimationFrame(function () { window.pagesAnno.layout(); });
-      setTimeout(function () { if (window.APP.state.page === 'anno') window.pagesAnno.layout(); }, 160);
-    }
   }
 
   var PERM_LABEL = { finance: '财务数据（功德台账 / 月度报表）', asset: '物资资产' };
@@ -304,26 +291,14 @@
         return function () {
           var k = t.getAttribute('data-plat');
           state.p = k;
-          state.annoMode = (k === 'anno');
-          if (k === 'cover') { state.anno = false; go('cover'); }
-          else if (k === 'anno') { state.anno = false; state.annoMode = false; go('anno'); }
-          else if (k === 'g') { state.anno = false; go('g-home'); }
-          else if (k === 'b') { state.anno = false; go('b-home'); }
-          else if (k === 'c') { state.anno = false; go('c-home'); }
+          if (k === 'cover') { go('cover'); }
+          else if (k === 'g') { go('g-home'); }
+          else if (k === 'b') { go('b-home'); }
+          else if (k === 'c') { go('c-home'); }
         };
       })(tabs[i]);
     }
     bindSide();
-
-    var sw = el('annoSw');
-    if (sw) {
-      sw.checked = state.anno;
-      sw.onchange = function () {
-        state.anno = this.checked;
-        if (!this.checked) state.annoMode = false;
-        render();
-      };
-    }
 
     var tourOn = el('tourOn');
     if (tourOn) tourOn.onclick = function () { tourStart(state.tour < 0 ? 0 : state.tour); };
@@ -343,15 +318,6 @@
           if (v.indexOf('go:') === 0) { go(v.slice(3)); return; }
           if (v.indexOf('toast:') === 0) { toast(v.slice(6)); return; }
           if (v === 'tour:start') { tourStart(0); return; }
-          if (v === 'anno:on') {
-            state.annoMode = false; state.anno = false; go('anno');
-            return;
-          }
-          if (v === 'anno:toggle') {
-            state.anno = !state.anno; render();
-            toast(state.anno ? '设计说明已打开（黄色批注）' : '设计说明已关闭');
-            return;
-          }
           if (v === 'home') { go(state.p === 'g' ? 'g-home' : (state.p === 'b' ? 'b-home' : 'g-home')); return; }
           if (v === 'fns:next' || v === 'fns:prev') { fnsGo(v === 'fns:next' ? 1 : -1); return; }
           handleAct(v, a);
@@ -795,7 +761,6 @@
       for (var i = 0; i < rows.length; i++) h += '<div class="k">' + esc(rows[i][0]) + '</div><div class="v">' + rows[i][1] + '</div>';
       return h + '</div>';
     },
-    anno: function (t) { return '<div class="anno">' + t + '</div>'; },
     pageHead: function (title, sub, actions) {
       return '<div class="page-head"><div><h1 class="page-title">' + title + '</h1>' +
         (sub ? '<div class="page-sub">' + sub + '</div>' : '') + '</div>' +

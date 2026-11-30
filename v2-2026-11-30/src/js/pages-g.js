@@ -16,7 +16,7 @@
     h += '</div>';
 
     h += '<div class="row"><div class="col-7">';
-    h += '<div class="card"><div class="card-head"><h3>待我处理</h3><span class="hint">按紧急程度排序</span></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>待我处理</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>事项</th><th>来源</th><th>提交时间</th><th>状态</th><th></th></tr></thead><tbody>';
     var _tk = window.__tasks || [];
     for (var _i = 0; _i < _tk.length; _i++) {
@@ -53,7 +53,7 @@
 
   P['g-map'] = { plat: 'g', render: function () {
     var h = ui.pageHead('辖区总览', '福州市 · 10 家试点寺院分布与状态');
-    h += '<div class="card"><div class="card-body tight"><div class="ph" style="height:300px;border:0;border-radius:0">辖区地图占位（一期不做 GIS，仅做区域列表与统计）</div></div></div>';
+    h += '<div class="card"><div class="card-body tight"><div class="ph" style="height:300px;border:0;border-radius:0">辖区地图</div></div></div>';
     h += '<div class="grid g3" style="margin-top:14px">';
     var ds = [{ n: '鼓楼区', t: 4, a: 9 }, { n: '晋安区', t: 3, a: 7 }, { n: '台江区', t: 2, a: 4 }, { n: '仓山区', t: 1, a: 3 }];
     for (var i = 0; i < ds.length; i++) {
@@ -66,7 +66,7 @@
   P['g-temple'] = { plat: 'g', render: function () {
     var h = ui.pageHead('寺院档案核验', '一寺一档：证照、建筑、教职人员三类底数',
       ui.btn('导出寺院名录', 'exportX:templeList'));
-    h += '<div class="card"><div class="card-head"><h3>待审核 2</h3><span class="hint">寺院提交后进入本队列</span></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>待审核 2</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>寺院</th><th>所属辖区</th><th>级别</th><th>提交时间</th><th>证照</th><th>状态</th><th></th></tr></thead><tbody>';
     for (var i = 0; i < DB.temples.length; i++) {
       var t = DB.temples[i];
@@ -195,7 +195,6 @@
     h += '<div>✓ 场所主要负责人身份　' + ui.tag('已核', 'ok') + '</div>';
     h += '<div>✓ 建筑安全与消防材料　' + ui.tag('已核', 'ok') + '</div>';
     h += '</div>';
-    h += '<div class="alert alert-info" style="margin-top:12px"><span class="ai">i</span><div>核验通过后生成<b>电子档案</b>，寺院编号 <span class="mono">' + t.id + '</span> 将作为该寺在所有模块中的唯一标识。</div></div>';
     h += '</div></div>';
     h += '<div class="card"><div class="card-head"><h3>办理轨迹</h3></div><div class="card-body"><div class="timeline">';
     h += '<div class="tl-item done"><div class="tt">寺院提交档案</div><div class="td">2026-11-26 16:40　提交人：释某某（住持）</div></div>';
@@ -242,7 +241,7 @@
       ui.btn('批量通过', 'modal:batchApprove', 'btn'));
     var waitN = 0;
     for (var wi = 0; wi < DB.activities.length; wi++) if (DB.activities[wi].statusKey === 'wait') waitN++;
-    h += '<div class="card"><div class="card-head"><h3>待审核 ' + waitN + '</h3><span class="hint">超 24 小时未审将标红</span></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>待审核 ' + waitN + '</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>活动名称</th><th>寺院</th><th>举办时间</th><th>预计人数</th><th>报备号</th><th>提交</th><th>状态</th><th></th></tr></thead><tbody>';
     for (var i = 0; i < DB.activities.length; i++) {
       var a = DB.activities[i];
@@ -254,7 +253,6 @@
       h += '<td class="op"><a data-act="go:g-act-detail">' + (a.statusKey === 'wait' ? '审核' : '查看') + '</a></td></tr>';
     }
     h += '</tbody></table></div></div>';
-    h += '<div class="alert alert-warn" style="margin-top:14px"><span class="ai">!</span><div><b>合规提示：</b>大型宗教活动（预计参加人数 1000 人以上）需按《宗教事务条例》报县级以上人民政府宗教事务部门审批。本系统按场所申报的人数与类型自动标注"是否需报备"，<b>但不替代线下审批流程</b>。</div></div>';
     return h;
   }};
 
@@ -297,13 +295,12 @@
   P['g-cash'] = { plat: 'g', render: function () {
     var h = ui.pageHead('资金流水查阅', '只读。平台不代收、不沉淀、不改寺院原始账。',
       ui.btn('导出流水', 'exportX:ledger'));
-    h += '<div class="alert alert-info"><span class="ai">i</span><div><b>口径说明：</b>本页数据全部来自寺院自行登记的台账（或银行流水导入）。平台不接触资金、<b>不提供在线收款功能</b>，因此这里的数字是"寺院报上来的账"，不是"平台收到的钱"。</div></div>';
     h += '<div class="grid g3" style="margin:14px 0">';
     h += '<div class="metric"><div class="ml">本月合计（全市）</div><div class="mv">' + (DB.gov.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">较上月 +12.4%</div></div>';
     h += '<div class="metric"><div class="ml">已对账笔数</div><div class="mv">1,284<small>笔</small></div><div class="mh">待对账 6 笔</div></div>';
     h += '<div class="metric warn"><div class="ml">大额异动</div><div class="mv">1<small>笔</small></div><div class="mh">单笔 ≥ 5 万元，已触发预警</div></div>';
     h += '</div>';
-    h += '<div class="card"><div class="card-head"><h3>流水明细</h3><span class="hint">按时间倒序　|　默认按辖区过滤</span><div class="card-actions"><span class="tag tag-mute">只读</span></div></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>流水明细</h3><div class="card-actions"><span class="tag tag-mute">只读</span></div></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>日期</th><th>寺院</th><th>类型</th><th>渠道</th><th>金额（元）</th><th>凭证号</th><th>备注</th></tr></thead><tbody>';
     for (var i = 0; i < DB.ledgers.length; i++) {
       var l = DB.ledgers[i];
@@ -333,7 +330,6 @@
   P['g-report'] = { plat: 'g', render: function () {
     var h = ui.pageHead('报表与上报', '按上级民宗部门模板生成，支持月度/季度',
       ui.btn('生成月报', 'exportX:report', 'btn-primary'));
-    h += '<div class="alert alert-warn"><span class="ai">!</span><div><b>待确认：</b>月报/季报的<b>具体格式</b>由省民宗委统一下发模板决定，目前未拿到。本页先用通用格式占位，模板确定后按模板调整——这属于配置工作，不影响主体开发。</div></div>';
     h += '<div class="grid g2" style="margin-top:14px">';
     var rs = [
       { n: '场所变动月报', d: '新增/注销/变更场所数、证照到期情况', t: '每月 5 日前' },
