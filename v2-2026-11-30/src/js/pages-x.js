@@ -28,7 +28,8 @@
     h += '<div><div style="font-size:12.5px;font-weight:600;margin-bottom:6px">C · 信众小程序</div><div class="small muted" style="line-height:1.75">游客、未实名、已实名三种身份，覆盖入寺预约、活动报名、文化展示、布施引导与个人记录。</div></div>';
     h += '</div>';
     h += '<div class="divider"></div>';
-    h += '<div class="tag-row">' + ui.btn('▶ 走一遍主线（13 步）', 'tour:start', 'btn-primary') + '</div>';
+    h += '<div class="tag-row">' + ui.btn('▶ 走一遍主线（13 步）', 'tour:start', 'btn-primary') +
+      ui.btn('✎ 打开批注版', 'anno:on') + '</div>';
     h += '</div></div>';
     h += '</div>';
     return h;

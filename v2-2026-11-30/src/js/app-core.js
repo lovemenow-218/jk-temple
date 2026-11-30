@@ -6,6 +6,7 @@
     p: 'cover',
     page: 'cover',
     role: { g: 'g-city', b: 'b-abbot', c: 'c-real' },
+    annoMode: false,   // 批注版：进入批注 tab 时置 true
     tour: -1,
     menu: {},          // 一级菜单展开状态 {模块key:true/false}
     history: []
@@ -54,6 +55,15 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- 平台定义 ---------- */
+  var PLATS = {
+    cover: { name: '封面', icon: '' },
+    g: { name: '民宗监管后台', icon: 'G' },
+    b: { name: '寺院运营后台', icon: 'B' },
+    c: { name: '信众小程序', icon: 'C' },
+    anno: { name: '批注版', icon: '✎' }
+  };
+
   var NAV = {
     g: [
       { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }] },
@@ -90,12 +100,14 @@
   /* ---------- 渲染壳 ---------- */
   function renderTabs() {
     var h = '';
-    var order = ['cover', 'g', 'b', 'c'];
-    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C' };
+    var order = ['cover', 'g', 'b', 'c', 'anno'];
+    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C', anno: '批注版' };
     for (var i = 0; i < order.length; i++) {
       var k = order[i];
       var on = (state.p === k);
-      h += '<button class="plat-tab' + (on ? ' on' : '') + '" data-plat="' + k + '">' + labels[k] + '</button>';
+      var dot = (k === 'anno' && state.p === 'anno') ? ' on' : '';
+      h += '<button class="plat-tab' + (on ? ' on' : '') + '" data-plat="' + k + '">' + labels[k] +
+        (k === 'anno' ? '<span class="tbadge' + dot + '"></span>' : '') + '</button>';
     }
     return h;
   }
@@ -188,6 +200,7 @@
   function render() {
     setTimeout(bindDots, 0);
     document.body.setAttribute('data-p', state.p);
+    document.body.classList.toggle('anno-mode', !!state.annoMode);
 
     var tabWrap = el('tabs');
     if (tabWrap) tabWrap.innerHTML = renderTabs();
@@ -208,6 +221,12 @@
     bind();
     bindDots();
     bindHero();
+    // 批注版：静态稿按容器宽度缩放到 1:1 像素，再定位标注点、画连线
+    if (state.page === 'anno' && window.pagesAnno) {
+      window.pagesAnno.layout();
+      requestAnimationFrame(function () { window.pagesAnno.layout(); });
+      setTimeout(function () { if (window.APP.state.page === 'anno') window.pagesAnno.layout(); }, 160);
+    }
   }
 
   var PERM_LABEL = { finance: '财务数据（功德台账 / 月度报表）', asset: '物资资产' };
@@ -282,7 +301,9 @@
         return function () {
           var k = t.getAttribute('data-plat');
           state.p = k;
+          state.annoMode = (k === 'anno');
           if (k === 'cover') { go('cover'); }
+          else if (k === 'anno') { state.annoMode = false; go('anno'); }
           else if (k === 'g') { go('g-home'); }
           else if (k === 'b') { go('b-home'); }
           else if (k === 'c') { go('c-home'); }
@@ -309,6 +330,7 @@
           if (v.indexOf('go:') === 0) { go(v.slice(3)); return; }
           if (v.indexOf('toast:') === 0) { toast(v.slice(6)); return; }
           if (v === 'tour:start') { tourStart(0); return; }
+          if (v === 'anno:on') { state.annoMode = false; go('anno'); return; }
           if (v === 'home') { go(state.p === 'g' ? 'g-home' : (state.p === 'b' ? 'b-home' : 'g-home')); return; }
           if (v === 'fns:next' || v === 'fns:prev') { fnsGo(v === 'fns:next' ? 1 : -1); return; }
           handleAct(v, a);
@@ -344,7 +366,7 @@
     _mask = document.createElement('div');
     _mask.className = 'mask';
     _mask.innerHTML = '<div class="modal" style="max-width:' + (opts.width || 580) + 'px">' + html + '</div>';
-    document.body.appendChild(_mask);
+    (window.__modalMount || document.body).appendChild(_mask);
     _mask.onclick = function (e) { if (e.target === _mask) closeModal(); };
     // 关闭按钮：data-close
     var cs = _mask.querySelectorAll('[data-close]');
@@ -360,6 +382,18 @@
     _mask = null;
   }
   window.closeModal = closeModal;
+
+  /* 把某个弹窗渲染进指定容器（批注版静态稿复用真实弹窗 DOM），渲染完断开全局引用 */
+  window.renderModalInto = function (key, node, host) {
+    var prev = window.__modalMount;
+    window.__modalMount = host;
+    try { openActModal(key, node || { getAttribute: function () { return '0'; } }); } catch (e) {}
+    window.__modalMount = prev;
+    _mask = null;
+    var m = host.querySelector('.mask');
+    if (m) { m.style.position = 'absolute'; m.style.pointerEvents = 'none'; m.classList.add('on'); }
+    return m;
+  };
 
   function modalShell(title, body, footer) {
     return '<div class="modal-hd"><h3>' + title + '</h3><button class="modal-x" data-close>×</button></div>' +
@@ -752,6 +786,7 @@
       for (var i = 0; i < rows.length; i++) h += '<div class="k">' + esc(rows[i][0]) + '</div><div class="v">' + rows[i][1] + '</div>';
       return h + '</div>';
     },
+    anno: function (t) { return '<div class="anno">' + t + '</div>'; },
     pageHead: function (title, sub, actions) {
       return '<div class="page-head"><div><h1 class="page-title">' + title + '</h1>' +
         (sub ? '<div class="page-sub">' + sub + '</div>' : '') + '</div>' +
