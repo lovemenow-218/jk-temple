@@ -208,6 +208,7 @@
       if (!host) return;
       var st = host.querySelector('.fstep[data-fstep="' + n + '"]');
       if (!st) return;
+      st.removeAttribute('data-layoff');
       st.scrollIntoView({ behavior: 'smooth', block: 'start' });
       st.classList.remove('a-flash'); void st.offsetWidth; st.classList.add('a-flash');
       setTimeout(function () { st.classList.remove('a-flash'); }, 1700);
@@ -520,10 +521,11 @@
         var view = st.querySelector('.a-view'), mock = st.querySelector('.a-mock');
         if (!view || !mock) return;
         var hosts = st.querySelectorAll('.a-layerhost');
+        var layOff = st.getAttribute('data-layoff') === '1';
         for (var k = 0; k < hosts.length; k++) {
           var on = hosts[k].getAttribute('data-host') === layId;
-          hosts[k].style.display = on ? 'block' : 'none';
-          if (on) mountLayer(s, hosts[k], layId);
+          hosts[k].style.display = (on && !layOff) ? 'block' : 'none';
+          if (on && !layOff) mountLayer(s, hosts[k], layId);
         }
         drawBox(st, view, mock, st.querySelectorAll('.a-notes .a-note.on'));
       })(steps[i]);
@@ -583,6 +585,35 @@
       var gid = tog.getAttribute('data-gtoggle');
       var grp = document.querySelector('.nav-grp[data-grp="' + gid + '"]');
       if (grp) grp.classList.toggle('on');
+      return;
+    }
+    /* 流程步骤里的弹窗按钮：确认类跳下一步，取消/关闭收起弹窗；点浮层标签重新展开 */
+    var layBtn = t.closest ? t.closest('.a-layerhost button') : null;
+    if (layBtn) {
+      var hstep = layBtn.closest('.fstep');
+      if (hstep) {
+        e.preventDefault();
+        var blbl = (layBtn.textContent || '').replace(/\s+/g, '');
+        var isClose = layBtn.hasAttribute('data-close') || layBtn.classList.contains('modal-x') || blbl === '取消' || blbl === '关闭';
+        if (isClose) {
+          hstep.setAttribute('data-layoff', '1');
+        } else {
+          var hflow = hstep.closest('.flow-page');
+          var hnext = parseInt(hstep.getAttribute('data-fstep'), 10) + 1;
+          if (hflow && window.ANNO_FLOW) window.ANNO_FLOW.jump(hflow.getAttribute('data-flow'), hnext);
+          return;
+        }
+        flowLayout();
+        return;
+      }
+    }
+    var fbg = t.closest ? t.closest('.fbadge') : null;
+    if (fbg) {
+      var bstep = fbg.closest('.fstep');
+      if (bstep && bstep.getAttribute('data-layoff') === '1') {
+        bstep.removeAttribute('data-layoff');
+        flowLayout();
+      }
       return;
     }
     if (lay && lay.closest('.a-layers')) {
