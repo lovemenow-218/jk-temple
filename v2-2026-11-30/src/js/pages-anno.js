@@ -92,8 +92,7 @@
         var n = l.notes[j];
         idx++;
         h += '<div class="a-note' + (i === 0 ? ' on' : '') + '" data-layer="' + l.id + '"' + (n.on ? ' data-on="' + escAttr(n.on) + '"' : '') + '>' +
-          '<span class="a-idx">' + (j + 1) + '</span><p>' +
-          (n.k ? '<span class="k">' + n.k + '</span>' : '') + n.html + '</p></div>';
+          '<span class="a-idx">' + (j + 1) + '</span><p>' + n.html + '</p></div>';
       }
     }
     h += '</div>';
@@ -164,7 +163,7 @@
     for (i = 0; i < sel.notes.length; i++) {
       var n = sel.notes[i];
       h += '<div class="a-note on" data-layer="' + sel.id + '"' + (n.on ? ' data-on="' + escAttr(n.on) + '"' : '') + '>' +
-        '<span class="a-idx">' + (i + 1) + '</span><p>' + (n.k ? '<span class="k">' + n.k + '</span>' : '') + n.html + '</p></div>';
+        '<span class="a-idx">' + (i + 1) + '</span><p>' + n.html + '</p></div>';
     }
     if (!sel.notes.length) h += '<div class="a-note on"><p>这一步没有额外规则。</p></div>';
     h += '</div></div>';
