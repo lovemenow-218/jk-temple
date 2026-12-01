@@ -502,7 +502,8 @@ textarea.inp{height:auto;padding:8px 10px;resize:vertical;line-height:1.6}
 .a-rail .ri{padding:7px 10px;color:rgba(255,255,255,.7);border-radius:6px;margin:1px 0}
 .a-rail .ri.on{background:linear-gradient(90deg,rgba(255,206,120,.30),rgba(255,206,120,.10));color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #ffcf7a}
 .a-inner{margin-left:248px;padding:18px 24px 26px;min-height:480px}
-.a-notes{display:flex;flex-direction:column;gap:9px;padding-top:22px}
+.a-notes{display:flex;flex-direction:column;gap:9px;padding-top:22px;position:sticky;top:76px;align-self:start}
+.a-notes.nostick{position:static}
 .a-note{display:flex;gap:9px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
 .a-note .a-idx{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#dfa63f;color:#fff;
   font-size:11.5px;font-weight:600;display:grid;place-items:center;margin-top:1px}
@@ -537,6 +538,107 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:5px}
 .a-rail .rgt{font-size:11.5px;color:rgba(255,255,255,.5);padding:9px 8px 3px;letter-spacing:.4px}
 .a-rail .ri{font-size:12.5px;padding:6px 10px}
+
+/* ---------- 批注版 v3：每页一卡 + 浮层切换 + 弹窗/提示独立成卡 ---------- */
+.a-gp{position:absolute;right:12px;top:9px;font-size:10.5px;color:#8b9096;letter-spacing:.5px}
+.a-cap{position:relative}
+.a-layers{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 8px}
+.a-lay{display:inline-flex;align-items:center;gap:5px;height:25px;padding:0 10px;border-radius:13px;
+  border:1px solid var(--line);background:#fff;color:#4b5158;font-size:11.5px;cursor:pointer;transition:.15s;white-space:nowrap}
+.a-lay:hover{border-color:#dfa63f;color:#8a5a00}
+.a-lay.on{background:#1d2129;border-color:#1d2129;color:#fff}
+.a-lay i{font-style:normal;font-size:10px;min-width:14px;height:14px;line-height:14px;text-align:center;
+  border-radius:7px;background:#eef0f3;color:#8b9096}
+.a-lay.on i{background:rgba(255,255,255,.2);color:#fff}
+.a-lay.k-modal{border-left:3px solid #3b7dd8}
+.a-lay.k-toast{border-left:3px solid #d8a13b}
+.a-lay.k-act{border-left:3px solid #4f9d6b}
+.a-lay.on.k-modal{border-left-color:#8fb8f0}
+.a-lay.on.k-toast{border-left-color:#f0d191}
+.a-lay.on.k-act{border-left-color:#9fd6b4}
+
+.a-layerhost{display:none;position:absolute;inset:0;z-index:9}
+.a-layerhost .mask{position:absolute!important;inset:0!important;padding:12px;background:rgba(20,26,34,.34);
+  border-radius:0;display:flex;align-items:center;justify-content:center}
+.a-layerhost .modal{max-height:calc(100% - 8px);box-shadow:0 10px 40px rgba(20,26,34,.28)}
+.a-layerhost .modal-bd{overflow:auto}
+.a-layerhost-t{display:none;position:absolute;left:0;right:0;bottom:18px;z-index:9;pointer-events:none}
+.a-layerhost-t .a-toast{position:relative;left:50%;transform:translateX(-50%);opacity:1;
+  display:inline-block;padding:9px 18px;border-radius:9px;font-size:13px;color:#fff;background:rgba(29,33,41,.92);
+  box-shadow:0 6px 20px rgba(20,26,34,.22);max-width:80%;text-align:center}
+.a-layerhost-t .a-toast.a-toast-act{background:linear-gradient(180deg,#3f8f6a,#2f7a58)}
+.a-layerhost-t{display:none}
+
+/* 左侧功能树：大功能 → 页面 → 弹窗/提示 */
+.nav-grp{margin-bottom:2px}
+.nav-gt2{width:100%;display:flex;align-items:center;gap:7px;height:32px;padding:0 8px;border:0;border-radius:7px;
+  background:transparent;color:#2b3138;font-size:12.5px;cursor:pointer;text-align:left}
+.nav-gt2:hover{background:#f4f6f8}
+.nav-gt2 .gt-i{width:18px;text-align:center;font-size:13px;color:#c99b45}
+.nav-gt2 .gt-t{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-gt2 .gt-n{font-size:10.5px;color:#8b9096;background:#f2f3f5;border-radius:8px;padding:1px 6px}
+.nav-grp.on .nav-gt2{background:#fdf7ea;color:#8a5a00}
+.nav-grp.on .nav-gt2 .gt-i{color:#b8862a}
+.nav-subs{display:none;padding:2px 0 6px 4px;border-left:1px dashed #e6e8eb;margin-left:16px}
+.nav-grp.on .nav-subs{display:block}
+.nav-item.nav-sub{height:26px;font-size:11.5px;color:#5b626a;padding-left:8px;border-radius:5px}
+.nav-item.nav-sub i{width:4px;height:4px;border-radius:50%;background:#cfd4da;margin-right:7px}
+.nav-item.nav-sub[data-kind="modal"] i{background:#3b7dd8}
+.nav-item.nav-sub[data-kind="toast"] i{background:#d8a13b}
+.nav-item.nav-sub[data-kind="act"] i{background:#4f9d6b}
+.nav-item.nav-sub.on{background:#1d2129;color:#fff}
+.nav-item.nav-sub.on i{background:#dfa63f}
+.nav-item.nav-sub.on span{color:#fff}
+
+/* 顶栏：三条流程标签 */
+.plat-tab.flow-tab{position:relative}
+.plat-tab.flow-tab::before{content:"流程";display:inline-block;margin-right:5px;vertical-align:1px;
+  font-size:9px;line-height:1;padding:2px 4px;border-radius:5px;background:#dfa63f;color:#3a2a05;letter-spacing:.5px}
+
+/* 流程页 */
+.flow-page{max-width:1180px;margin:0 auto;padding:20px 4px 80px}
+.flow-page .anno-hd h1{font-size:25px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px;position:sticky;top:58px;z-index:19;
+  background:rgba(246,247,249,.94);backdrop-filter:blur(4px);padding:8px 0;border-bottom:1px solid var(--line)}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:14px;
+  border:1px solid var(--line);background:#fff;color:#4b5158;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.fchip:hover{border-color:#dfa63f;color:#8a5a00}
+.fchip b{font-size:10px;width:15px;height:15px;line-height:15px;border-radius:8px;background:#f2f3f5;
+  color:#8b9096;text-align:center;font-weight:600}
+.fchip.on{background:#1d2129;border-color:#1d2129;color:#fff}
+.fchip.on b{background:#dfa63f;color:#3a2a05}
+.fsteps{display:flex;flex-direction:column;gap:26px}
+.fstep{position:relative;scroll-margin-top:130px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  padding:14px 16px 16px;box-shadow:0 1px 2px rgba(20,26,34,.04)}
+.fstep .fhd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.fstep .fno{width:24px;height:24px;border-radius:8px;background:#1d2129;color:#fff;font-size:12px;
+  display:grid;place-items:center;font-weight:700}
+.fstep .fti{font-size:14.5px;font-weight:600;color:#1d2129}
+.fstep .fcode{font-size:10.5px;padding:2px 7px;border-radius:5px;background:#eef0f3;color:#5b626a}
+.fstep .fbadge{font-size:10.5px;padding:2px 7px;border-radius:5px;background:#fdf7ea;color:#8a5a00;border:1px solid #f2e3c0}
+.fstep .fbadge.k-modal{background:#eef4fd;color:#245a9c;border-color:#cfe0f6}
+.fstep .fbadge.k-act{background:#eef7f0;color:#2f7a58;border-color:#cfe7d8}
+.fstep .fwho{margin-left:auto;font-size:11.5px;color:#8b9096}
+.fstep .a-tip{margin:0 0 10px}
+.fstep .fbody{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:18px;align-items:start}
+.fstep .fbody.c{grid-template-columns:434px minmax(0,1fr)}
+.fstep .fshot{position:relative}
+.fstep .a-frame{width:100%}
+.fstep .fbody.c .a-frame.c{width:434px}
+.fstep .a-notes{padding-top:0}
+.fstep .a-note.on{display:flex}
+.fstep .a-note{display:none}
+.fnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.fbtn{height:30px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  color:#4b5158;font-size:12px;cursor:pointer}
+.fbtn:hover{border-color:#b9c0c8}
+.fbtn.primary{background:#1d2129;border-color:#1d2129;color:#fff}
+.fbtn.primary:hover{background:#2b3138}
+@media (max-width:1180px){
+  .fstep .fbody,.fstep .fbody.c{grid-template-columns:1fr}
+  .fstep .fbody.c .a-frame.c{width:100%;max-width:434px}
+  .fchips{position:static}
+}
 
 /* C 端补充：12 个功能点用到的组件 */
 .cp-card.tap,.cp-li.tap{cursor:pointer}
@@ -609,3 +711,11 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   background:#fff;color:#fff;font-size:11px;line-height:1;cursor:default}
 .chk.on{background:var(--accent);border-color:var(--accent)}
 .tbl tr.rowgroup td{padding-top:6px;padding-bottom:6px}
+
+/* ---------- 顶栏自适应：窄屏隐藏副标题、页签可横向滚动 ---------- */
+.brand .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.plat-tabs{min-width:0;overflow-x:auto;overflow-y:visible;scrollbar-width:none}
+.plat-tabs::-webkit-scrollbar{display:none}
+@media (max-width:1500px){.brand .sub{display:none}.brand{font-size:15px}}
+@media (max-width:1330px){.badge-proto{display:none}}
+@media (max-width:1180px){.plat-tab{padding:6px 10px;font-size:12px}}

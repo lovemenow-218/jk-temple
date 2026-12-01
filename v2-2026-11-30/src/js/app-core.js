@@ -102,11 +102,17 @@
     var h = '';
     var order = ['cover', 'g', 'b', 'c', 'anno'];
     var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C', anno: '批注版' };
+    var flows = (window.ANNO_DATA && window.ANNO_DATA.flows) || [];
+    for (var fi = 0; fi < flows.length; fi++) {
+      order.push(flows[fi].id);
+      labels[flows[fi].id] = flows[fi].tab;
+    }
     for (var i = 0; i < order.length; i++) {
       var k = order[i];
       var on = (state.p === k);
       var dot = (k === 'anno' && state.p === 'anno') ? ' on' : '';
-      h += '<button class="plat-tab' + (on ? ' on' : '') + '" data-plat="' + k + '">' + labels[k] +
+      var isFlow = !!PAGES[k] && PAGES[k].plat === 'anno' && k !== 'anno';
+      h += '<button class="plat-tab' + (on ? ' on' : '') + (isFlow ? ' flow-tab' : '') + '" data-plat="' + k + '">' + labels[k] +
         (k === 'anno' ? '<span class="tbadge' + dot + '"></span>' : '') + '</button>';
     }
     return h;
@@ -222,10 +228,13 @@
     bindDots();
     bindHero();
     // 批注版：静态稿按容器宽度缩放到 1:1 像素，再定位标注点、画连线
-    if (state.page === 'anno' && window.pagesAnno) {
-      window.pagesAnno.layout();
-      requestAnimationFrame(function () { window.pagesAnno.layout(); });
-      setTimeout(function () { if (window.APP.state.page === 'anno') window.pagesAnno.layout(); }, 160);
+    var _meta = PAGES[state.page];
+    if (_meta && _meta.plat === 'anno' && window.pagesAnno) {
+      var _page = state.page;
+      var fn = (_page === 'anno') ? window.pagesAnno.layout : (window.pagesAnno.flowLayout || window.pagesAnno.layout);
+      fn();
+      requestAnimationFrame(function () { fn(); });
+      setTimeout(function () { if (window.APP.state.page === _page) fn(); }, 160);
     }
   }
 
@@ -307,6 +316,7 @@
           else if (k === 'g') { go('g-home'); }
           else if (k === 'b') { go('b-home'); }
           else if (k === 'c') { go('c-home'); }
+          else if (PAGES[k] && PAGES[k].plat === 'anno') { state.annoMode = false; go(k); }
         };
       })(tabs[i]);
     }
