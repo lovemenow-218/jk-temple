@@ -597,7 +597,19 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   font-size:9px;line-height:1;padding:2px 4px;border-radius:5px;background:#dfa63f;color:#3a2a05;letter-spacing:.5px}
 
 /* 流程页 */
-.flow-page{max-width:1180px;margin:0 auto;padding:20px 4px 80px}
+.flow-page{max-width:1660px;margin:0 auto;padding:20px 4px 80px;display:grid;grid-template-columns:186px minmax(0,1fr);gap:18px;align-items:start}
+.flow-main{min-width:0}
+.flow-nav{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:12px 10px;box-shadow:0 4px 14px rgba(20,30,50,.06)}
+.fn-list{padding-top:7px}
+.fn-item{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;border-radius:6px;
+  padding:7px 6px;font-size:12px;color:var(--t2);text-align:left;cursor:pointer;font-family:inherit;line-height:1.4}
+.fn-item:hover{background:#f4f6f9;color:var(--accent)}
+.fn-item.on{background:#eef4fc;color:var(--accent);font-weight:600}
+.fn-item b{flex:0 0 auto;background:#1d2129;color:#fff;border-radius:4px;padding:1px 5px;font-size:10.5px}
+.fn-item.on b{background:var(--accent)}
+.fn-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fn-item em{flex:0 0 auto;font-size:10px;font-style:normal;color:#a0a6ad}
 .flow-page .anno-hd h1{font-size:25px}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px;position:sticky;top:58px;z-index:19;
   background:rgba(246,247,249,.94);backdrop-filter:blur(4px);padding:8px 0;border-bottom:1px solid var(--line)}
@@ -639,6 +651,11 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   .fstep .fbody,.fstep .fbody.c{grid-template-columns:1fr}
   .fstep .fbody.c .a-frame.c{width:100%;max-width:434px}
   .fchips{position:static}
+  .flow-page{grid-template-columns:1fr}
+  .flow-nav{position:static;max-height:none}
+  .fn-list{display:flex;flex-wrap:wrap;gap:4px}
+  .fn-item{width:auto}
+  .fn-item em{display:none}
 }
 
 /* C 端补充：12 个功能点用到的组件 */

@@ -180,16 +180,25 @@
 
   function flowPageHTML(flow) {
     var h = '<div class="flow-page" data-flow="' + flow.id + '">';
+    h += '<div class="flow-nav"><div class="nv-t">步骤导航</div><div class="fn-list">';
+    for (var i = 0; i < flow.steps.length; i++) {
+      var st = flow.steps[i], sc = CODE_MAP[st.code];
+      h += '<button class="fn-item' + (i === 0 ? ' on' : '') + '" data-fjump="' + flow.id + ':' + (i + 1) + '">' +
+        '<b>' + (i + 1) + '</b><span>' + st.title.replace(/^[①-⑳]\s*/, '') + '</span>' +
+        (sc ? '<em>' + sc.role.toUpperCase() + ' · ' + sc.code + '</em>' : '') + '</button>';
+    }
+    h += '</div></div>';
+    h += '<div class="flow-main">';
     h += '<div class="anno-hd"><h1>' + flow.tab + '</h1><div class="sub">' + flow.sub + '</div>' +
       '<div class="meta"><span>共 ' + flow.steps.length + ' 步</span><span>每步一屏</span><span>跨 G / B / C 三端</span></div></div>';
     h += '<div class="fchips">';
-    for (var i = 0; i < flow.steps.length; i++) {
+    for (i = 0; i < flow.steps.length; i++) {
       h += '<button class="fchip" data-fjump="' + flow.id + ':' + (i + 1) + '"><b>' + (i + 1) + '</b>' + flow.steps[i].title.replace(/^[①-⑳]\s*/, '') + '</button>';
     }
     h += '</div>';
     h += '<div class="fsteps">';
     for (i = 0; i < flow.steps.length; i++) h += flowStepHTML(flow.steps[i], i, flow);
-    h += '</div></div>';
+    h += '</div></div></div>';
     return h;
   }
 
@@ -210,6 +219,8 @@
       setTimeout(function () { st.classList.remove('a-flash'); }, 1700);
       var chips = host.querySelectorAll('.fchip');
       for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-fjump') === id + ':' + n);
+      var fnItems = host.querySelectorAll('.fn-item');
+      for (i = 0; i < fnItems.length; i++) fnItems[i].classList.toggle('on', fnItems[i].getAttribute('data-fjump') === id + ':' + n);
       flowLayout();
     },
     back: function (id) {
@@ -220,7 +231,7 @@
 
   function navHTML(role) {
     var gs = GROUPS[role] || [], h = '';
-    h += '<div class="nav-group' + (role === curTab ? ' on' : '') + '" data-navrole="' + role + '">';
+    h += '<div class="nav-group on" data-navrole="' + role + '">';
     for (var i = 0; i < gs.length; i++) {
       var g = gs[i], cnt = 0, sg = '', j, k;
       for (j = 0; j < g.screens.length; j++) {
@@ -231,7 +242,7 @@
           sg += '<button class="nav-item nav-sub" data-jump="' + s.code + '" data-lay="' + ls[k].id + '" data-kind="' + ls[k].kind + '"><i></i><span>' + ls[k].label + '</span></button>';
         }
       }
-      h += '<div class="nav-grp" data-grp="' + role + i + '">' +
+      h += '<div class="nav-grp on" data-grp="' + role + i + '">' +
         '<button class="nav-gt2" data-gtoggle="' + role + i + '"><span class="gt-i">' + (g.icon || '▸') + '</span><span class="gt-t">' + g.t + '</span><span class="gt-n">' + cnt + '</span></button>' +
         '<div class="nav-subs">' + sg + '</div></div>';
     }
@@ -269,12 +280,46 @@
     return h;
   }};
 
+  /* 用 Range 在文本节点里精确定位锚词，返回它的矩形；同一段文字里的多个锚词也能分开 */
+  function findAnchorRect(root, txt, skip) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node, best = null;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || node.nodeValue.indexOf(txt) < 0) continue;
+      var p = node.parentNode;
+      if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+      if (p.className && typeof p.className === 'string' && /(^|\s)(anno|ph-note|amarks)(\s|$)/.test(p.className)) continue;
+      var at = node.nodeValue.indexOf(txt), rg = document.createRange();
+      rg.setStart(node, at); rg.setEnd(node, at + txt.length);
+      var rects = rg.getClientRects();
+      if (!rects.length) continue;
+      var r = rects[0];
+      if (skip && Math.abs(r.top - skip.top) < 2 && Math.abs(r.left - skip.left) < 2) continue;
+      if (!best || (r.top < best.top) || (r.top === best.top && r.left < best.left)) {
+        best = { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+      }
+    }
+    if (best) return best;
+    var bestEl = null, bestLen = 1e9, all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (/^(SCRIPT|STYLE)$/.test(el.tagName)) continue;
+      if (el.className && typeof el.className === 'string' && /(^|\s)(anno|ph-note|amarks)(\s|$)/.test(el.className)) continue;
+      var t = el.textContent || '';
+      if (t.indexOf(txt) < 0) continue;
+      if (t.length < bestLen) { bestEl = el; bestLen = t.length; }
+    }
+    if (!bestEl) return null;
+    var er = bestEl.getBoundingClientRect();
+    return { top: er.top, left: er.left, right: er.right, bottom: er.bottom, width: er.width, height: er.height };
+  }
+
   function findByText(root, txt) {
     var best = null, bestLen = 1e9, all = root.querySelectorAll('*');
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
       if (/^(SCRIPT|STYLE)$/.test(el.tagName)) continue;
-      if (el.className && typeof el.className === 'string' && /(^|\s)(anno|ph-note)(\s|$)/.test(el.className)) continue;
+      if (el.className && typeof el.className === 'string' && /(^|\s)(anno|ph-note|amarks)(\s|$)/.test(el.className)) continue;
       var t = el.textContent || '';
       if (t.indexOf(txt) < 0) continue;
       if (t.length < bestLen) { best = el; bestLen = t.length; }
@@ -410,17 +455,16 @@
     row.appendChild(svg);
     var vr = view.getBoundingClientRect(), rr = row.getBoundingClientRect();
     for (var i = 0; i < notes.length; i++) {
-      var note = notes[i], key = note.getAttribute('data-on'), idxEl = note.querySelector('.a-idx'), anchor;
+      var note = notes[i], key = note.getAttribute('data-on'), idxEl = note.querySelector('.a-idx'), anchor = null;
       if (!key) continue;
       var host = note.getAttribute('data-layer');
+      var ar = null;
       if (host && host !== 'page') {
         var hh = row.querySelector('.a-layerhost[data-host="' + host + '"]');
-        if (hh) anchor = findByText(hh, key);
+        if (hh) ar = findAnchorRect(hh, key);
       }
-      if (!anchor) anchor = findByText(mock, key);
-      if (!anchor) continue;
-      var ar = anchor.getBoundingClientRect();
-      if (!ar.width || !ar.height) continue;
+      if (!ar) ar = findAnchorRect(mock, key);
+      if (!ar || !ar.width || !ar.height) continue;
       var mk = document.createElement('span');
       mk.className = 'mk';
       mk.textContent = idxEl.textContent;
@@ -492,6 +536,11 @@
   window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layout, 140); });
 
   function jumpTo(code, layId) {
+    var sc = CODE_MAP[code];
+    if (sc && sc.role) {
+      var onPanel = document.querySelector('.arole.on');
+      if (!onPanel || onPanel.getAttribute('data-arole-panel') !== sc.role) switchRole(sc.role);
+    }
     var panels = document.querySelectorAll('.arole.on'), row = null, i;
     for (i = 0; i < panels.length; i++) {
       var caps = panels[i].querySelectorAll('.a-cap b');
@@ -517,8 +566,6 @@
     for (var i = 0; i < a.length; i++) a[i].classList.toggle('on', a[i].getAttribute('data-anrole') === k);
     var p = document.querySelectorAll('[data-arole-panel]');
     for (i = 0; i < p.length; i++) p[i].classList.toggle('on', p[i].getAttribute('data-arole-panel') === k);
-    var n = document.querySelectorAll('[data-navrole]');
-    for (i = 0; i < n.length; i++) n[i].classList.toggle('on', n[i].getAttribute('data-navrole') === k);
     setTimeout(layout, 30);
   }
 

@@ -381,7 +381,8 @@
     // 关闭按钮：data-close
     var cs = _mask.querySelectorAll('[data-close]');
     for (var i = 0; i < cs.length; i++) cs[i].onclick = closeModal;
-    requestAnimationFrame(function () { _mask.classList.add('on'); });
+    var _thisMask = _mask;
+    requestAnimationFrame(function () { if (_thisMask && _thisMask.parentNode) _thisMask.classList.add('on'); });
     var f = _mask.querySelector('[data-autofocus]');
     if (f) f.focus();
     if (opts.onMount) opts.onMount(_mask);
