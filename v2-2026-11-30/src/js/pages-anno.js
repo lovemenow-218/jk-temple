@@ -191,11 +191,6 @@
     h += '<div class="flow-main">';
     h += '<div class="anno-hd"><h1>' + flow.tab + '</h1><div class="sub">' + flow.sub + '</div>' +
       '<div class="meta"><span>共 ' + flow.steps.length + ' 步</span><span>每步一屏</span><span>跨 G / B / C 三端</span></div></div>';
-    h += '<div class="fchips">';
-    for (i = 0; i < flow.steps.length; i++) {
-      h += '<button class="fchip" data-fjump="' + flow.id + ':' + (i + 1) + '"><b>' + (i + 1) + '</b>' + flow.steps[i].title.replace(/^[①-⑳]\s*/, '') + '</button>';
-    }
-    h += '</div>';
     h += '<div class="fsteps">';
     for (i = 0; i < flow.steps.length; i++) h += flowStepHTML(flow.steps[i], i, flow);
     h += '</div></div></div>';
@@ -217,8 +212,6 @@
       st.scrollIntoView({ behavior: 'smooth', block: 'start' });
       st.classList.remove('a-flash'); void st.offsetWidth; st.classList.add('a-flash');
       setTimeout(function () { st.classList.remove('a-flash'); }, 1700);
-      var chips = host.querySelectorAll('.fchip');
-      for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-fjump') === id + ':' + n);
       var fnItems = host.querySelectorAll('.fn-item');
       for (i = 0; i < fnItems.length; i++) fnItems[i].classList.toggle('on', fnItems[i].getAttribute('data-fjump') === id + ':' + n);
       flowLayout();
@@ -262,14 +255,11 @@
     }
     h += '</div>';
     for (i = 0; i < order.length; i++) h += navHTML(order[i]);
-    h += '<div class="nv-foot">点大功能展开，点页面跳到那一屏，点子项直接看弹窗 / 提示。</div></div>';
+    h += '</div>';
     h += '<div class="anno-main">';
     h += '<div class="anno-hd"><h1>批注版 · 逐屏功能说明</h1>' +
       '<div class="sub">每一个页面、每一个弹窗、每一句提示，都标清楚谁能操作、什么条件、点了发生什么、失败怎么提示。</div>' +
       '<div class="meta"><span>共 ' + total + ' 屏</span><span>' + noteTotal + ' 条批注</span><span>' + modalTotal + ' 个弹窗</span><span>' + (layerTotal - modalTotal) + ' 个动作 / 提示</span><span>3 条流程 ' + flowStepTotal + ' 步</span></div></div>';
-    h += '<div class="arolebar">';
-    for (i = 0; i < order.length; i++) h += '<button class="arole-btn' + (order[i] === 'g' ? ' on' : '') + '" data-anrole="' + order[i] + '">' + ROLES[order[i]].name + '</button>';
-    h += '</div>';
     for (i = 0; i < order.length; i++) {
       var r = order[i];
       h += '<div class="arole' + (i === 0 ? ' on' : '') + '" data-arole-panel="' + r + '"><div class="arole-hd"><h2>' + ROLES[r].name + '</h2><div class="d">' + ROLES[r].d + '</div></div>';
@@ -289,14 +279,18 @@
       var p = node.parentNode;
       if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
       if (p.className && typeof p.className === 'string' && /(^|\s)(anno|ph-note|amarks)(\s|$)/.test(p.className)) continue;
+      var interactive = p.closest ? p.closest('.a-jump,button,.a-lay') : null;
+      var tagEl = p.closest ? p.closest('.tag') : null;
+      var base = interactive ? 0 : (tagEl ? 1 : (/page-sub|page-title/.test(String(p.className || '')) ? 3 : 2));
+      var rank = base + (node.nodeValue.trim() === txt ? 0 : 4);
       var at = node.nodeValue.indexOf(txt), rg = document.createRange();
       rg.setStart(node, at); rg.setEnd(node, at + txt.length);
       var rects = rg.getClientRects();
       if (!rects.length) continue;
       var r = rects[0];
       if (skip && Math.abs(r.top - skip.top) < 2 && Math.abs(r.left - skip.left) < 2) continue;
-      if (!best || (r.top < best.top) || (r.top === best.top && r.left < best.left)) {
-        best = { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+      if (!best || rank < best.rank || (rank === best.rank && (r.top < best.top || (r.top === best.top && r.left < best.left)))) {
+        best = { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height, rank: rank };
       }
     }
     if (best) return best;
