@@ -4797,6 +4797,7 @@ window.DB = {
     svg.setAttribute('class', 'alinks');
     row.appendChild(svg);
     var vr = view.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    var placed = [];
     for (var i = 0; i < notes.length; i++) {
       var note = notes[i], key = note.getAttribute('data-on'), idxEl = note.querySelector('.a-idx'), anchor = null;
       if (!key) continue;
@@ -4816,6 +4817,16 @@ window.DB = {
       if (mx < 2) mx = 2;
       if (my < 0) my = 0;
       if (my > view.clientHeight - 18) my = Math.max(0, view.clientHeight - 18);
+      for (var g = 0; g < 30; g++) {
+        var hit = -1;
+        for (var k = 0; k < placed.length; k++) {
+          if (Math.abs(mx - placed[k].x) < 18 && Math.abs(my - placed[k].y) < 18) { hit = k; break; }
+        }
+        if (hit < 0) break;
+        my = placed[hit].y + 20;
+        if (my > view.clientHeight - 18) my = Math.max(0, view.clientHeight - 18);
+      }
+      placed.push({ x: mx, y: my });
       mk.style.left = mx + 'px'; mk.style.top = my + 'px';
       marks.appendChild(mk);
       var ir = idxEl.getBoundingClientRect();
