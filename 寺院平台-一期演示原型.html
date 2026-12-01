@@ -4956,6 +4956,30 @@ window.DB = {
     }
     if (jump) {
       e.preventDefault();
+      var fp = jump.closest ? jump.closest('.flow-page') : null;
+      if (fp && window.ANNO_FLOW) {
+        var jcode = jump.getAttribute('data-jump'), jlay = jump.getAttribute('data-lay');
+        var curSt = jump.closest('.fstep'), curN = curSt ? parseInt(curSt.getAttribute('data-fstep'), 10) : 0;
+        var stSteps = fp.querySelectorAll('.fstep[data-screen="' + jcode + '"]'), pick = 0, si;
+        if (jlay) {
+          for (si = 0; si < stSteps.length && !pick; si++) {
+            if (stSteps[si].getAttribute('data-layer') === jlay) pick = parseInt(stSteps[si].getAttribute('data-fstep'), 10);
+          }
+        }
+        if (!pick && curSt && curSt.getAttribute('data-screen') === jcode) pick = curN;
+        for (si = 0; si < stSteps.length && !pick; si++) {
+          var nn = parseInt(stSteps[si].getAttribute('data-fstep'), 10);
+          if (nn > curN) pick = nn;
+        }
+        if (!pick && stSteps.length) pick = parseInt(stSteps[0].getAttribute('data-fstep'), 10);
+        if (pick) { window.ANNO_FLOW.jump(fp.getAttribute('data-flow'), pick); return; }
+        var annoTab = document.querySelector('[data-plat="anno"]');
+        if (annoTab) {
+          annoTab.click();
+          setTimeout(function () { jumpTo(jcode, jlay); }, 150);
+          return;
+        }
+      }
       jumpTo(jump.getAttribute('data-jump'), jump.getAttribute('data-lay'));
       return;
     }
