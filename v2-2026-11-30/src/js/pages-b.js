@@ -118,10 +118,11 @@
     for (var i = 0; i < DB.activities.length; i++) {
       var a = DB.activities[i];
       if (a.templeId !== 'JKT-FZ-001') continue;
-      var reportCell = a.needReport ? (a.reportNo === '—' ? ui.tag('未提交', 'danger') : ui.tag('已通过', 'ok')) : ui.tag('无需报备', 'mute');
+      var pending = window.__actFormVariant === 'wait' && a.needReport && a.statusKey === 'wait';
+      var reportCell = pending ? ui.tag('待审核', 'warn') : (a.needReport ? (a.reportNo === '—' ? ui.tag('未提交', 'danger') : ui.tag('已通过', 'ok')) : ui.tag('无需报备', 'mute'));
       h += '<tr><td class="strong">' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td class="num">' + esc(a.startAt) + '</td>';
       h += '<td class="num">' + a.enrolled + ' / ' + a.capacity + '</td><td>' + reportCell + '</td>';
-      h += '<td>' + ui.statusTag(a.status, a.statusKey) + '</td>';
+      h += '<td>' + (pending ? ui.statusTag('待审核', 'wait') : ui.statusTag(a.status, a.statusKey)) + '</td>';
       h += '<td class="op"><a data-act="go:b-act-detail">' + (a.statusKey === 'draft' ? '编辑' : '查看') + '</a>' +
         (a.statusKey === 'ready' ? '<a data-act="publishAct">发布</a>' : '') + '</td></tr>';
     }
