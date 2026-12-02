@@ -69,11 +69,11 @@
       { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }] },
       { k: 'org',  t: '场所与活动', icon: '⛩', items: [{ id: 'g-temple', name: '寺院档案核验', num: '2' }, { id: 'g-act', name: '活动报备审核', num: '3' }] },
       { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '2' }] },
-      { k: 'stat', t: '统计',       icon: '▤', items: [{ id: 'g-report', name: '报表与上报' }] }
+      { k: 'stat', t: '统计',       icon: '▤', items: [{ id: 'g-report', name: '报表与上报' }, { id: 'g-archive', name: '事后追溯与归档' }] }
     ],
     b: [
       { k: 'own',   t: '本寺',       icon: '⛩', items: [{ id: 'b-home', name: '工作台' }, { id: 'b-temple', name: '寺院档案' }] },
-      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }] },
+      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }] },
       { k: 'fin',   t: '财务',       icon: '¥', items: [{ id: 'b-ledger', name: '功德台账', perm: 'finance' }, { id: 'b-report', name: '月度报表', perm: 'finance' }] },
       { k: 'misc',  t: '其他',       icon: '▤', items: [{ id: 'b-asset', name: '物资资产', perm: 'asset' }, { id: 'b-staff', name: '人员备案' }] },
       { k: 'sys',   t: '系统管理',   icon: '⚙', items: [

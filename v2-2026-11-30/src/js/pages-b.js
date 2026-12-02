@@ -10,7 +10,7 @@
       ui.btn('新建活动', 'go:b-act-new', 'btn-primary'));
     h += '<div class="grid g4" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">待办事项</div><div class="mv">4<small>项</small></div><div class="mh">报备待提交 1 · 流水待对账 2 · 证照 1</div></div>';
-    h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">6<small>场</small></div><div class="mh">已发布 3 · 待发布 1 · 草稿 2</div></div>';
+    h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">6<small>场</small></div><div class="mh">已发布 3 场，待发布 1 场，草稿 2 场</div></div>';
     if (isFin) {
       h += '<div class="metric"><div class="ml">本月功德</div><div class="mv">8.6<small>万元</small></div><div class="mh">较上月 +11.2%</div></div>';
       h += '<div class="metric warn"><div class="ml">待对账</div><div class="mv">2<small>笔</small></div><div class="mh">其中 1 笔为手工登记，需与银行流水核对</div></div>';
@@ -24,7 +24,7 @@
     h += '<div class="card"><div class="card-head"><h3>待办</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>事项</th><th>类型</th><th>截止</th><th>状态</th><th></th></tr></thead><tbody>';
     h += '<tr><td class="strong">腊八施粥 · 民俗文化日</td><td>活动报备</td><td class="num">12-19（提前 7 日）</td><td>' + ui.tag('待报备', 'warn') + '</td><td class="op"><a data-act="go:b-act-new">去报备</a></td></tr>';
-    h += '<tr><td class="strong">丙午年新春祈福法会</td><td>活动发布</td><td class="num">—</td><td>' + ui.tag('报备已通过 · 待发布', 'info') + '</td><td class="op"><a data-act="publishAct">去发布</a></td></tr>';
+    h += '<tr><td class="strong">丙午年新春祈福法会</td><td>活动发布</td><td class="num">—</td><td>' + ui.tag('待发布', 'info') + '</td><td class="op"><a data-act="publishAct">去发布</a></td></tr>';
     if (isFin) {
       h += '<tr><td class="strong">银转 20261126-0093（500 元）</td><td>流水对账</td><td class="num">11-30</td><td>' + ui.tag('待对账', 'warn') + '</td><td class="op"><a data-act="go:b-ledger">去对账</a></td></tr>';
       h += '<tr><td class="strong">现金解款单 0087（3,860.50 元）</td><td>流水对账</td><td class="num">11-30</td><td>' + ui.tag('待对账', 'warn') + '</td><td class="op"><a data-act="go:b-ledger">去对账</a></td></tr>';
@@ -32,7 +32,7 @@
     h += '<tr><td class="strong">宗教活动场所登记证</td><td>证照到期</td><td class="num">2028-06-30</td><td>' + ui.tag('正常', 'ok') + '</td><td class="op"><a data-act="go:b-temple">查看</a></td></tr>';
     h += '</tbody></table></div></div>';
 
-    h += '<div class="card"><div class="card-head"><h3>最近活动</h3><div class="card-actions"><a style="font-size:12.5px;color:var(--accent);cursor:pointer" data-act="go:b-act">全部</a></div></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>最近活动</h3><div class="card-actions"><a style="font-size:12.5px;color:var(--accent);cursor:pointer" data-act="go:b-act-ledger">活动台账</a><a style="font-size:12.5px;color:var(--accent);cursor:pointer;margin-left:12px" data-act="go:b-act">全部</a></div></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>活动</th><th>时间</th><th>报名 / 上限</th><th>状态</th></tr></thead><tbody>';
     for (var i = 0; i < 4; i++) {
       var a = DB.activities[i];
@@ -314,7 +314,7 @@
 
   P['b-sign'] = { plat: 'b', render: function () {
     var h = ui.pageHead('报名与签到', '扫码签到 · 实时人数 · 超限告警',
-      ui.btn('导出名单', 'exportX:checkinList') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
+      ui.btn('导出名单', 'exportX:checkinList') + ui.btn('处置工单', 'go:b-order') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
     h += '<div class="grid g3" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">已报名</div><div class="mv">186<small>/ 300</small></div><div class="mh">丙午年新春祈福法会</div></div>';
     h += '<div class="metric"><div class="ml">已签到</div><div class="mv">2<small>人</small></div><div class="mh">活动当天 09:03 起签到</div></div>';
@@ -718,5 +718,102 @@
     h += '</tbody></table></div></div>';
     return h;
   }};
+
+  /* 活动台账：活动结束后归档，数据回流寺院后台 */
+  P['b-act-ledger'] = { plat: 'b', render: function () {
+    var h = ui.pageHead('活动台账', '活动结束 7 日后自动归档，报名与签到数据回流本寺',
+      ui.btn('导出台账', 'exportX:actLedger', 'btn-primary'));
+    h += '<div class="grid g4" style="margin:14px 0">';
+    h += '<div class="metric"><div class="ml">已归档活动</div><div class="mv">4<small>场</small></div><div class="mh">本月</div></div>';
+    h += '<div class="metric"><div class="ml">累计实到</div><div class="mv">786<small>人</small></div><div class="mh">签到明细可逐场调阅</div></div>';
+    h += '<div class="metric"><div class="ml">报备号对齐</div><div class="mv">4<small>场</small></div><div class="mh">与监管端同一编号</div></div>';
+    h += '<div class="metric warn"><div class="ml">待归档</div><div class="mv">1<small>场</small></div><div class="mh">有退费未处理</div></div>';
+    h += '</div>';
+    h += '<div class="card"><div class="card-head"><h3>归档记录</h3><span class="hint">点「查看明细」看该场的签到与报备材料</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>活动名称</th><th>报备号</th><th class="num">实到 / 上限</th><th class="num">结束日期</th><th>状态</th><th></th></tr></thead><tbody>';
+    h += '<tr><td class="strong">丙午年新春祈福法会</td><td class="mono">BA-2026-1103</td><td class="num">468 / 500</td><td class="num">11-20</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="go:b-act-ledger-detail">查看明细</a></td></tr>';
+    h += '<tr><td class="strong">盂兰盆法会</td><td class="mono">BA-2026-0987</td><td class="num">318 / 400</td><td class="num">10-25</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="go:b-act-ledger-detail">查看明细</a></td></tr>';
+    h += '<tr><td class="strong">周末禅修体验（第 12 期）</td><td class="mono">无需报备</td><td class="num">41 / 60</td><td class="num">11-16</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="go:b-act-ledger-detail">查看明细</a></td></tr>';
+    h += '<tr><td class="strong">腊八施粥 · 民俗文化日</td><td class="mono">BA-2026-1201</td><td class="num">— / 300</td><td class="num">12-19</td><td>' + ui.tag('待归档', 'warn') + '</td><td class="op"><a data-act="toast:有 1 笔退费未处理，处理完才能归档">查看原因</a></td></tr>';
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  P['b-act-ledger-detail'] = { plat: 'b', render: function () {
+    var h = ui.pageHead('归档明细', '丙午年新春祈福法会 · 报名与签到数据回流本寺',
+      ui.btn('导出签到明细', 'exportX:checkinList', 'btn-primary'));
+    h += '<div class="card"><div class="card-head"><h3>活动信息</h3>' + ui.tag('已归档', 'ok') + '</div><div class="card-body">';
+    h += ui.kv([
+      ['活动名称', '丙午年新春祈福法会'],
+      ['报备号', '<span class="mono">BA-2026-1103</span>'],
+      ['举办时间', '2026-11-20 09:00 - 11:30'],
+      ['举办地点', '大雄宝殿前广场'],
+      ['报名 / 实到', '468 / 468 人'],
+      ['归档时间', '11-27 09:00（结束后 7 日）']
+    ]);
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>签到明细</h3><span class="hint">468 条，显示前 5 条</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>姓名</th><th>实名</th><th class="num">报名时间</th><th class="num">签到时间</th><th>状态</th></tr></thead><tbody>';
+    var rows = [['李某某', '12-08 09:12', '11-20 09:03'], ['王某某', '12-08 09:20', '11-20 09:05'], ['张某某', '12-09 10:01', '11-20 09:11'], ['陈某某', '12-10 14:33', '11-20 09:16'], ['林某某', '12-11 08:45', '11-20 09:22']];
+    for (var i = 0; i < rows.length; i++) {
+      h += '<tr><td class="strong">' + rows[i][0] + '</td><td>' + ui.tag('已实名', 'ok') + '</td><td class="num">' + rows[i][1] + '</td><td class="num">' + rows[i][2] + '</td><td>' + ui.tag('已签到', 'ok') + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  /* 处置工单：人流超限告警触发，责任人处置并归档 */
+  P['b-order'] = { plat: 'b', render: function () {
+    var h = ui.pageHead('处置工单', '人流超限时生成，指派责任人处置后归档',
+      ui.btn('生成工单', 'modal:genOrder', 'btn-primary'));
+    h += '<div class="grid g3" style="margin:14px 0">';
+    h += '<div class="metric danger"><div class="ml">待处置</div><div class="mv">1<small>单</small></div><div class="mh">超限告警自动生成</div></div>';
+    h += '<div class="metric"><div class="ml">处置中</div><div class="mv">1<small>单</small></div><div class="mh">已指派责任人</div></div>';
+    h += '<div class="metric"><div class="ml">已归档</div><div class="mv">2<small>单</small></div><div class="mh">处置留痕可查</div></div>';
+    h += '</div>';
+    h += '<div class="card"><div class="card-head"><h3>工单列表</h3><span class="hint">处置必须写说明，归档后不可删</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>工单号</th><th>来源</th><th>触发情况</th><th class="num">生成时间</th><th>责任人</th><th>状态</th><th></th></tr></thead><tbody>';
+    h += '<tr><td class="strong mono">GD-2026-0032</td><td>人流超限告警</td><td>新春祈福法会 峰值 468 / 500（93.6%）</td><td class="num">11-20 09:41</td><td>未指派</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="modal:assignOrder">指派</a></td></tr>';
+    h += '<tr><td class="strong mono">GD-2026-0031</td><td>人流超限告警</td><td>盂兰盆法会 峰值 388 / 400（97%）</td><td class="num">10-25 10:12</td><td>客堂 · 张某某</td><td>' + ui.tag('处置中', 'warn') + '</td><td class="op"><a data-act="modal:closeOrder">处置归档</a></td></tr>';
+    h += '<tr><td class="strong mono">GD-2026-0028</td><td>人流超限告警</td><td>周末禅修 峰值 58 / 60（96.7%）</td><td class="num">11-16 09:20</td><td>客堂 · 李某某</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="toast:已打开处置记录">查看</a></td></tr>';
+    h += '<tr><td class="strong mono">GD-2026-0025</td><td>活动人流预警</td><td>涌泉寺活动 峰值 468 / 500，核实为误报</td><td class="num">11-20 11:02</td><td>客堂 · 王某某</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="toast:已打开处置记录">查看</a></td></tr>';
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  window.MODALS.genOrder = function () {
+    openForm({
+      title: '生成处置工单',
+      submit: '生成工单',
+      fields: [
+        { key: 'src', label: '触发来源', required: true, value: '人流超限告警', span: true },
+        { key: 'situation', label: '触发情况', required: true, value: '在场人数超过上限 90%', span: true },
+        { key: 'owner', label: '责任人', required: true, value: '客堂 · 张某某' }
+      ],
+      onSubmit: function (v) { toast('已生成工单，指派给 ' + v.owner + '，状态：待处置'); }
+    });
+  };
+  window.MODALS.assignOrder = function () {
+    openForm({
+      title: '指派责任人',
+      submit: '确认指派',
+      fields: [
+        { key: 'owner', label: '责任人', required: true, value: '客堂 · 张某某' },
+        { key: 'note', label: '处置要求', value: '现场加派人手，按上限分流', span: true }
+      ],
+      onSubmit: function (v) { toast('已指派给 ' + v.owner + '，状态：处置中'); }
+    });
+  };
+  window.MODALS.closeOrder = function () {
+    openForm({
+      title: '处置并归档',
+      submit: '确认归档',
+      fields: [
+        { key: 'result', label: '处置结果', required: true, value: '已加派人手分流，峰值后回落', span: true },
+        { key: 'owner', label: '责任人', value: '客堂 · 张某某' }
+      ],
+      onSubmit: function (v) { toast('已归档：' + v.result + '；处置留痕不可删除'); }
+    });
+  };
 })();
 
