@@ -32,10 +32,13 @@
     var st = window.APP.state, meta = window.PAGES[s.page];
     if (!meta) return '<div style="padding:40px;color:#c00">没有这个页面：' + s.page + '</div>';
     var plat = meta.plat, savedP = st.p, savedPage = st.page, savedRole = st.role[plat], html;
+    var savedVariant = window.__actFormVariant;
+    window.__actFormVariant = s.variant || '';
     st.p = plat; st.page = s.page;
     if (s.asRole && s.asRole[plat]) st.role[plat] = s.asRole[plat];
     try { html = meta.render(); } catch (e) { html = '<div style="padding:40px;color:#c00">渲染失败：' + s.page + '</div>'; }
     st.p = savedP; st.page = savedPage; st.role[plat] = savedRole;
+    window.__actFormVariant = savedVariant;
     return html;
   }
 
@@ -140,6 +143,12 @@
   function flowStepHTML(st, idx, flow) {
     var s = CODE_MAP[st.code];
     if (!s) return '';
+    if (st.variant) {
+      var sc = {};
+      for (var sk in s) sc[sk] = s[sk];
+      sc.variant = st.variant;
+      s = sc;
+    }
     var isPhone = s.role === 'c';
     var ls = layersOf(s), pick = st.layer || 'page', sel = null, i;
     for (i = 0; i < ls.length; i++) if (ls[i].id === pick) sel = ls[i];
@@ -160,12 +169,13 @@
         '<div class="a-view" data-w="web"><div class="a-mock mk-' + s.role + '">' + chromeHTML(s) + '<div class="a-inner">' + renderMock(s) + '</div>' + hostsHTML(ls) + '</div></div></div>';
     }
     h += '</div><div class="a-notes">';
-    for (i = 0; i < sel.notes.length; i++) {
-      var n = sel.notes[i];
+    var stepNotes = (st.notes && st.notes.length) ? st.notes : sel.notes;
+    for (i = 0; i < stepNotes.length; i++) {
+      var n = stepNotes[i];
       h += '<div class="a-note on" data-layer="' + sel.id + '"' + (n.on ? ' data-on="' + escAttr(n.on) + '"' : '') + '>' +
         '<span class="a-idx">' + (i + 1) + '</span><p>' + n.html + '</p></div>';
     }
-    if (!sel.notes.length) h += '<div class="a-note on"><p>这一步没有额外规则。</p></div>';
+    if (!stepNotes.length) h += '<div class="a-note on"><p>这一步没有额外规则。</p></div>';
     h += '</div></div>';
     var prev = flow.steps[idx - 1], next = flow.steps[idx + 1];
     h += '<div class="fnav">' +

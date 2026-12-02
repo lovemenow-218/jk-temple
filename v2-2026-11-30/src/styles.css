@@ -454,6 +454,8 @@ textarea.inp{height:auto;padding:8px 10px;resize:vertical;line-height:1.6}
 @keyframes rowFlash{0%{background:#fff5dd}100%{background:transparent}}
 .a-mock .a-jump{pointer-events:auto!important;cursor:pointer}
 .a-mock .a-jump:hover{outline:2px solid rgba(192,57,43,.6);outline-offset:1px;border-radius:3px}
+.a-mock input,.a-mock select,.a-mock textarea{pointer-events:auto;cursor:text}
+.a-mock select{cursor:pointer}
 .anno-hd h1{font-size:25px;margin:0 0 10px;letter-spacing:.2px}
 .anno-hd .sub{font-size:13px;color:var(--t2);line-height:1.9;max-width:1080px}
 .anno-hd .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}

@@ -130,46 +130,55 @@
   }};
 
   P['b-act-new'] = { plat: 'b', render: function () {
+    var no = window.__actFormVariant === 'no';
     var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:b-act">活动与法会</a> / <b>新建活动</b></div>';
     h += ui.pageHead('新建活动', '填写后系统自动判断是否需要事前报备',
-      ui.btn('存草稿', 'toast:已保存为草稿') + ui.btn('提交并判断报备', 'reportAct', 'btn-primary'));
+      ui.btn('存草稿', 'toast:已保存为草稿') + (no ? ui.btn('保存并发布', 'publishAct', 'btn-primary') : ui.btn('提交并判断报备', 'reportAct', 'btn-primary')));
     h += '<div class="row"><div class="col-7">';
     h += '<div class="card"><div class="card-head"><h3>活动信息</h3></div><div class="card-body"><div class="form">';
-    h += '<div class="field"><label>活动名称<span class="req">*</span></label><input class="input" value="丙午年新春祈福法会"></div>';
+    h += '<div class="field"><label>活动名称<span class="req">*</span></label><input class="input" value="' + (no ? '每周诵经共修' : '丙午年新春祈福法会') + '"></div>';
     h += '<div class="grid g2" style="gap:14px">';
-    h += '<div class="field"><label>活动类型<span class="req">*</span></label><select class="select"><option>法会</option><option>禅修</option><option>民俗活动</option><option>日常法务</option><option>公益慈善</option></select></div>';
-    h += '<div class="field"><label>举办场所<span class="req">*</span></label><select class="select"><option>大雄宝殿前广场</option><option>法堂</option><option>山门口</option></select></div>';
+    h += '<div class="field"><label>活动类型<span class="req">*</span></label><select class="select"><option' + (no ? '' : ' selected') + '>法会</option><option>禅修</option><option>民俗活动</option><option' + (no ? ' selected' : '') + '>日常法务</option><option>公益慈善</option></select></div>';
+    h += '<div class="field"><label>举办场所<span class="req">*</span></label><select class="select"><option' + (no ? '' : ' selected') + '>大雄宝殿前广场</option><option' + (no ? ' selected' : '') + '>法堂</option><option>山门口</option></select></div>';
     h += '<div class="field"><label>开始时间<span class="req">*</span></label><input class="input" value="2026-12-08 09:00"></div>';
     h += '<div class="field"><label>结束时间<span class="req">*</span></label><input class="input" value="2026-12-08 11:30"></div>';
-    h += '<div class="field"><label>预计参加人数<span class="req">*</span></label><input class="input" value="300"></div>';
+    h += '<div class="field"><label>预计参加人数<span class="req">*</span></label><input class="input" value="' + (no ? '80' : '300') + '"></div>';
     h += '<div class="field"><label>是否对外开放报名</label><select class="select"><option>是，小程序开放报名</option><option>否，仅本寺内部</option></select></div>';
     h += '</div>';
-    h += '<div class="field"><label>活动内容</label><textarea class="textarea">礼《药师宝忏》，祈愿国泰民安、风调雨顺。</textarea></div>';
+    h += '<div class="field"><label>活动内容</label><textarea class="textarea">' + (no ? '每周诵经共修，信众随喜参加，不对外招募。' : '礼《药师宝忏》，祈愿国泰民安、风调雨顺。') + '</textarea></div>';
     h += '</div></div></div>';
 
-    h += '<div class="card"><div class="card-head"><h3>安全保障</h3><span class="hint">预计 300 人，按中型活动准备</span></div><div class="card-body"><div class="grid g2" style="gap:14px">';
-    h += '<div class="field"><label>现场安保人数</label><input class="input" value="8"></div>';
+    h += '<div class="card"><div class="card-head"><h3>安全保障</h3><span class="hint">' + (no ? '预计 80 人，按小型活动准备' : '预计 300 人，按中型活动准备') + '</span></div><div class="card-body"><div class="grid g2" style="gap:14px">';
+    h += '<div class="field"><label>现场安保人数</label><input class="input" value="' + (no ? '2' : '8') + '"></div>';
     h += '<div class="field"><label>医疗救护点</label><input class="input" value="山门口 1 处"></div>';
-    h += '</div><div class="field" style="margin-top:14px"><label>应急预案</label><textarea class="textarea">已制定踩踏、火情、极端天气三类应急预案。</textarea></div></div></div>';
+    h += '</div><div class="field" style="margin-top:14px"><label>应急预案</label><textarea class="textarea">' + (no ? '已按日常法务准备现场引导与应急联系。' : '已制定踩踏、火情、极端天气三类应急预案。') + '</textarea></div></div></div>';
     h += '</div>';
 
     h += '<div class="col-5">';
-    h += '<div class="card"><div class="card-head"><h3>报备判断</h3><span class="tag tag-warn">需事前报备</span></div><div class="card-body">';
-    h += '<div class="alert alert-warn" style="margin-bottom:12px"><span class="ai">!</span><div>按当前填写内容，本场活动<b>需要事前报备</b>。提交后进入民宗局审核队列，审核通过方可发布。</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>报备判断</h3>' + (no ? '<span class="tag tag-ok">无需报备</span>' : '<span class="tag tag-warn">需事前报备</span>') + '</div><div class="card-body">';
+    h += no
+      ? '<div class="alert alert-ok" style="margin-bottom:12px"><span class="ai">✓</span><div>按当前填写内容，本场活动<b>无需事前报备</b>。保存后可直接发布，仍留档可查。</div></div>'
+      : '<div class="alert alert-warn" style="margin-bottom:12px"><span class="ai">!</span><div>按当前填写内容，本场活动<b>需要事前报备</b>。提交后进入民宗局审核队列，审核通过方可发布。</div></div>';
     h += '<div style="font-size:12.5px;line-height:2">';
     h += '<div>判断依据：</div>';
-    h += '<div>· 活动类型为<b>法会</b>（宗教活动）</div>';
-    h += '<div>· 预计参加人数 <b>300 人</b>（超过 100 人阈值）</div>';
-    h += '<div>· 场所为<b>大雄宝殿前广场</b>（室外公共区域）</div>';
+    h += no
+      ? '<div>· 活动类型为<b>日常法务</b>（非大型宗教活动）</div><div>· 预计参加人数 <b>80 人</b>（未超过 100 人阈值）</div><div>· 场所为<b>法堂</b>（室内固定场所）</div>'
+      : '<div>· 活动类型为<b>法会</b>（宗教活动）</div><div>· 预计参加人数 <b>300 人</b>（超过 100 人阈值）</div><div>· 场所为<b>大雄宝殿前广场</b>（室外公共区域）</div>';
     h += '</div>';
     h += '<div class="divider"></div>';
     h += '</div></div>';
     h += '<div class="card"><div class="card-head"><h3>流程预览</h3></div><div class="card-body"><div class="timeline">';
-    h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div><div class="td">当前</div></div>';
-    h += '<div class="tl-item"><div class="tt">② 民宗局审核</div><div class="td">一般 1-3 个工作日</div></div>';
-    h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div><div class="td">审核通过后自动解锁</div></div>';
-    h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>';
-    h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+    if (no) {
+      h += '<div class="tl-item cur"><div class="tt">① 保存并发布</div><div class="td">当前</div></div>';
+      h += '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>';
+      h += '<div class="tl-item"><div class="tt">③ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+    } else {
+      h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div><div class="td">当前</div></div>';
+      h += '<div class="tl-item"><div class="tt">② 民宗局审核</div><div class="td">一般 1-3 个工作日</div></div>';
+      h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div><div class="td">审核通过后自动解锁</div></div>';
+      h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>';
+      h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+    }
     h += '</div></div></div>';
     h += '</div></div>';
     return h;
