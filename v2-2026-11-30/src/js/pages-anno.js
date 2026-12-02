@@ -677,5 +677,45 @@
     if (role) { e.preventDefault(); switchRole(role.getAttribute('data-anrole')); return; }
   });
 
+  /* 手动滚动时同步左侧导航高亮：取视口上缘最近的那屏/那一步 */
+  function syncNavOnScroll() {
+    var top = 120;
+    var steps = document.querySelectorAll('.fstep[data-fstep]');
+    if (steps.length) {
+      var best = null, bestD = 1e9, i;
+      for (i = 0; i < steps.length; i++) {
+        var d = Math.abs(steps[i].getBoundingClientRect().top - top);
+        if (d < bestD) { bestD = d; best = steps[i]; }
+      }
+      if (!best) return;
+      var host = best.closest('.flow-page'), n = best.getAttribute('data-fstep');
+      var items = host.querySelectorAll('.fn-item'), k;
+      for (k = 0; k < items.length; k++) items[k].classList.toggle('on', items[k].getAttribute('data-fjump') === host.getAttribute('data-flow') + ':' + n);
+      return;
+    }
+    var rows = document.querySelectorAll('.arole.on .arow[data-screen]');
+    if (!rows.length) return;
+    var near = null, nd = 1e9, j;
+    for (j = 0; j < rows.length; j++) {
+      var dd = Math.abs(rows[j].getBoundingClientRect().top - top);
+      if (dd < nd) { nd = dd; near = rows[j]; }
+    }
+    if (!near) return;
+    var code = near.getAttribute('data-screen'), lay = near.getAttribute('data-layer') || 'page';
+    var navs = document.querySelectorAll('.nav-item'), m;
+    for (m = 0; m < navs.length; m++) {
+      var nc = navs[m].getAttribute('data-jump'), nl = navs[m].getAttribute('data-lay') || 'page';
+      navs[m].classList.toggle('on', nc === code && (lay === 'page' || nl === lay));
+    }
+  }
+  var scrollTimer = null;
+  function onScroll() {
+    if (scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(syncNavOnScroll, 80);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  var mainEl = document.getElementById('main');
+  if (mainEl) mainEl.addEventListener('scroll', onScroll, { passive: true });
+
   window.pagesAnno = { layout: layout, flowLayout: flowLayout, count: SCREENS.length, switchRole: switchRole, jumpTo: jumpTo, applyLayer: applyLayer };
 })();
