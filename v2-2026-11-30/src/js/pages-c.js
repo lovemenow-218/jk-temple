@@ -210,7 +210,7 @@
     var r = window.APP.state.role.c;
     var b = '';
     b += '<div class="cp">';
-    b += '<div class="cp-hero">活动主视觉（示例）</div>';
+    b += '<div class="cp-hero cp-hero-photo"><img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="132"><rect width="320" height="132" fill="#8b3a2f"/><circle cx="248" cy="38" r="20" fill="#e8b96a"/><path d="M0 132 L70 72 L140 132 Z" fill="#5e241c"/><path d="M96 132 L188 54 L280 132 Z" fill="#6e2b21"/><path d="M212 132 L282 80 L352 132 Z" fill="#5e241c"/></svg>') + '" alt="丙午年新春祈福法会主图"></div>';
     b += '<div class="cp-title">丙午年新春祈福法会</div>';
     b += '<div class="cp-sub">福州西禅寺 · 大雄宝殿前广场</div>';
     b += '</div>';

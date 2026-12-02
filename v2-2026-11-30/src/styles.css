@@ -195,6 +195,12 @@ body.anno-mode .anno{display:block;box-shadow:0 1px 0 rgba(232,179,57,.08)}
 .textarea{min-height:72px;resize:vertical}
 .field .tip{font-size:11.5px;color:var(--t3);margin-top:5px;line-height:1.5}
 .field .tip.warn{color:#c25f00}
+.uprow{display:flex;gap:12px;align-items:flex-start}
+.upthumb{width:120px;height:68px;border-radius:6px;overflow:hidden;border:1px solid var(--line);flex:none}
+.upthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.upmeta .upops{display:flex;gap:8px;margin-top:8px}
+.cp-hero-photo{padding:0;overflow:hidden}
+.cp-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .switchline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 13px;
   background:#fafbfc;border:1px solid var(--line);border-radius:8px}
 .switchline .st{font-size:13px;color:var(--t1)}

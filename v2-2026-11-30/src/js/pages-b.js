@@ -147,6 +147,10 @@
     h += '<div class="field"><label>是否对外开放报名</label><select class="select"><option>是，小程序开放报名</option><option>否，仅本寺内部</option></select></div>';
     h += '</div>';
     h += '<div class="field"><label>活动内容</label><textarea class="textarea">' + (no ? '每周诵经共修，信众随喜参加，不对外招募。' : '礼《药师宝忏》，祈愿国泰民安、风调雨顺。') + '</textarea></div>';
+    h += '<div class="field"><label>活动主图</label><div class="uprow"><div class="upthumb">' +
+      '<img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="68"><rect width="120" height="68" fill="#8b3a2f"/><circle cx="86" cy="24" r="12" fill="#e8b96a"/><path d="M0 68 L26 38 L52 68 Z" fill="#5e241c"/><path d="M38 68 L68 30 L98 68 Z" fill="#6e2b21"/><path d="M78 68 L104 42 L130 68 Z" fill="#5e241c"/></svg>') + '" alt="活动主图"></div>' +
+      '<div class="upmeta"><span class="tag tag-ok">已上传主图</span><div class="tip">建议 16:9，不超过 2MB，支持 jpg/png；不传则按活动类型使用默认图</div>' +
+      '<div class="upops"><button class="btn btn-sm" data-act="toast:已打开图片选择">更换图片</button><button class="btn btn-sm" data-act="toast:已移除主图，将使用默认图">移除</button></div></div></div></div>';
     h += '</div></div></div>';
 
     h += '<div class="card"><div class="card-head"><h3>安全保障</h3><span class="hint">' + (no ? '预计 80 人，按小型活动准备' : '预计 300 人，按中型活动准备') + '</span></div><div class="card-body"><div class="grid g2" style="gap:14px">';

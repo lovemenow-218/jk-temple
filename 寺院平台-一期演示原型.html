@@ -202,6 +202,12 @@ body.anno-mode .anno{display:block;box-shadow:0 1px 0 rgba(232,179,57,.08)}
 .textarea{min-height:72px;resize:vertical}
 .field .tip{font-size:11.5px;color:var(--t3);margin-top:5px;line-height:1.5}
 .field .tip.warn{color:#c25f00}
+.uprow{display:flex;gap:12px;align-items:flex-start}
+.upthumb{width:120px;height:68px;border-radius:6px;overflow:hidden;border:1px solid var(--line);flex:none}
+.upthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.upmeta .upops{display:flex;gap:8px;margin-top:8px}
+.cp-hero-photo{padding:0;overflow:hidden}
+.cp-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .switchline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 13px;
   background:#fafbfc;border:1px solid var(--line);border-radius:8px}
 .switchline .st{font-size:13px;color:var(--t1)}
@@ -2317,6 +2323,10 @@ window.DB = {
     h += '<div class="field"><label>是否对外开放报名</label><select class="select"><option>是，小程序开放报名</option><option>否，仅本寺内部</option></select></div>';
     h += '</div>';
     h += '<div class="field"><label>活动内容</label><textarea class="textarea">' + (no ? '每周诵经共修，信众随喜参加，不对外招募。' : '礼《药师宝忏》，祈愿国泰民安、风调雨顺。') + '</textarea></div>';
+    h += '<div class="field"><label>活动主图</label><div class="uprow"><div class="upthumb">' +
+      '<img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="68"><rect width="120" height="68" fill="#8b3a2f"/><circle cx="86" cy="24" r="12" fill="#e8b96a"/><path d="M0 68 L26 38 L52 68 Z" fill="#5e241c"/><path d="M38 68 L68 30 L98 68 Z" fill="#6e2b21"/><path d="M78 68 L104 42 L130 68 Z" fill="#5e241c"/></svg>') + '" alt="活动主图"></div>' +
+      '<div class="upmeta"><span class="tag tag-ok">已上传主图</span><div class="tip">建议 16:9，不超过 2MB，支持 jpg/png；不传则按活动类型使用默认图</div>' +
+      '<div class="upops"><button class="btn btn-sm" data-act="toast:已打开图片选择">更换图片</button><button class="btn btn-sm" data-act="toast:已移除主图，将使用默认图">移除</button></div></div></div></div>';
     h += '</div></div></div>';
 
     h += '<div class="card"><div class="card-head"><h3>安全保障</h3><span class="hint">' + (no ? '预计 80 人，按小型活动准备' : '预计 300 人，按中型活动准备') + '</span></div><div class="card-body"><div class="grid g2" style="gap:14px">';
@@ -3100,7 +3110,7 @@ window.DB = {
     var r = window.APP.state.role.c;
     var b = '';
     b += '<div class="cp">';
-    b += '<div class="cp-hero">活动主视觉（示例）</div>';
+    b += '<div class="cp-hero cp-hero-photo"><img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="132"><rect width="320" height="132" fill="#8b3a2f"/><circle cx="248" cy="38" r="20" fill="#e8b96a"/><path d="M0 132 L70 72 L140 132 Z" fill="#5e241c"/><path d="M96 132 L188 54 L280 132 Z" fill="#6e2b21"/><path d="M212 132 L282 80 L352 132 Z" fill="#5e241c"/></svg>') + '" alt="丙午年新春祈福法会主图"></div>';
     b += '<div class="cp-title">丙午年新春祈福法会</div>';
     b += '<div class="cp-sub">福州西禅寺 · 大雄宝殿前广场</div>';
     b += '</div>';
@@ -4145,13 +4155,14 @@ window.DB = {
   /* 流程一：活动报备主流程（寺院创建 → 报备 → 监管审核 → 发布 → 报名 → 签到 → 归档） */
   FLOWS.push({
     id: 'flow-act', tab: '活动报备主流程', name: '活动报备主流程',
-    sub: '一场活动从寺院创建到信众签到，跨 B / G / C 三端共 13 步。每一步都能看到当时那一屏的样子和判定规则。',
+    sub: '一场活动从寺院创建到活动归档，跨 B / G / C 三端共 16 步。每一步都能看到当时那一屏的样子和判定规则。',
     steps: [
       { code: 'B4', variant: 'no', title: '① 无需报备的填写样式', who: '寺院 · 客堂 / 法务',
         tip: '人数 80 人、类型是日常法务，两条都不命中，右侧直接判「无需报备」，保存后可直接发布。',
         notes: [
           { on: '预计参加人数', k: '判断规则', html: '<b>是否需要报备两条任一命中即需报备</b>：预计参加人数超过 100 人；或类型为大型宗教活动、跨区域活动。这里 80 人、日常法务，两条都不命中。' },
           { on: '报备判断', k: '免报结果', html: '判为<b>无需报备</b>：可直接保存并发布，不用等监管审核；活动仍<b>留档可查</b>，监管端看得到。' },
+          { on: '活动主图', k: '展示字段', html: '<b>活动主图选填</b>：不传按活动类型用默认图；只影响小程序详情页封面，<b>不参与报备判断</b>。' },
           { on: '保存并发布', k: '按钮行为', html: '主按钮是「<b>保存并发布</b>」：点了活动立刻出现在小程序；人数或类型一改触发需报备，按钮会跟着变成「提交并判断报备」。' }
         ]},
       { code: 'B4', title: '② 需要报备的填写样式', who: '寺院 · 客堂 / 法务',
@@ -4159,6 +4170,7 @@ window.DB = {
         notes: [
           { on: '预计参加人数', k: '判断规则', html: '<b>预计参加人数 300 人已超过 100 人阈值</b>，命中需报备；类型选法会也命中宗教活动这一条，两条任一命中即需事前报备。' },
           { on: '报备判断', k: '判定结果', html: '判为需报备时提示「<b>需提前 7 日提交报备</b>」；判定随填写<b>实时刷新</b>，寺院不能自己勾选免报。' },
+          { on: '活动主图', k: '展示字段', html: '<b>活动主图选填</b>：不传按活动类型用默认图；只影响小程序详情页封面，<b>不参与报备判断</b>。' },
           { on: '提交并判断报备', k: '提交后果', html: '点「<b>提交并判断报备</b>」生成 BA-2026 开头的报备号，活动进入监管待审；时间、地点、人数<b>锁定不可改</b>。' }
         ]},
       { code: 'B4', title: '③ 系统实时判定要不要报备', who: '系统自动',
@@ -4222,10 +4234,27 @@ window.DB = {
           { on: '报名截止', k: '截止', html: '过了<b>报名截止时间</b>按钮自动变灰；截止时间寺院后台设置，信众端只读。' }
         ]},
       { code: 'C6', title: '⑬ 现场扫码签到，回流到寺院与监管', who: '信众 → 寺院 / 民宗局',
-        tip: '签到是流程的终点也是数据的起点：签到即上报在场人数，寺院端与监管端同时看到。',
+        tip: '签到即上报在场人数，寺院端与监管端同时看到；签到不是终点，后面还有名单归档。',
         notes: [
           { on: '把寺院现场二维码放进框内', k: '扫码', html: '<b>二维码 30 秒刷新一次</b>，过期需重扫，防止截图外传；同一活动每人只计一次。' },
           { on: '超过上限 90%', k: '限流联动', html: '在场<b>超过上限 90%</b> 自动推送提示给寺院与监管端，用于现场限流；不自动拒绝签到。' }
+        ]},
+      { code: 'B6', title: '⑭ 活动结束：导出报名与签到名单', who: '寺院 · 客堂',
+        tip: '活动结束后导出名单做现场点名与归档；名单含报名和签到时间，手机号按权限脱敏。',
+        notes: [
+          { on: '导出名单', k: '导出', html: '点「<b>导出名单</b>」下载 CSV：姓名、手机、实名、报名时间、签到时间、状态；导出<b>全部报名记录</b>，含未签到与已取消。' },
+          { on: '已实名', k: '权限', html: '手机号<b>按权限脱敏</b>，只有住持与客堂能看全号；名单可用于事后核查与监管抽查。' }
+        ]},
+      { code: 'B6', layer: 'L2', title: '⑮ 名单确认与人数汇总', who: '寺院 · 客堂',
+        tip: '导出后核对实到人数，签到数据同步汇总，作为活动台账的到场依据。',
+        notes: [
+          { on: '186', k: '导出范围', html: '本次共 <b>186 条报名记录</b>，已签到 2 人；导出文件留档，<b>不改动原始报名数据</b>。' }
+        ]},
+      { code: 'A8', title: '⑯ 监管端：活动数据归档闭环', who: '民宗局 · 监管人员',
+        tip: '活动结束后报备号、实到人数、签到记录一并归档，这场活动在全平台闭环。',
+        notes: [
+          { on: '实时在场', k: '归档依据', html: '归档包含<b>报备号、审核记录、实到人数与签到明细</b>；监管端按活动一档留存，可随时调阅。' },
+          { on: '规则可配置', k: '阈值来源', html: '预警阈值由<b>监管端统一配置</b>，寺院端只读；超限记录一并进档，作为下次活动报备的参考。' }
         ]}
     ]
   });
