@@ -283,8 +283,7 @@
       '<button class="cp-btn" data-act="go:c-lamp-write">写心愿</button>' +
       '<button class="cp-btn gray" data-act="go:c-lamp-mine">我的心愿</button>' +
       '</div>';
-    b += '<div class="cp-tip" style="text-align:left;padding:0 2px">灯为寺院文化展示，不含任何付费、打赏、排行或积分功能。</div></div>';
-    b += '<div class="cp"><div class="cp-sec">关于祈福灯</div><div class="cp-p">寺院在法会期间于殿前点灯，线上仅作文化展示与介绍，供信众了解，不提供线上点灯付费服务。</div></div>';
+    b += '</div>';
     return roleHead('信众小程序祈福灯', '锦书心愿 · 文化展示', cRoles()) +
       phone('祈福灯', b, { back: 'c-home' });
   }};

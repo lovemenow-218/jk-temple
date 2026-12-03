@@ -159,14 +159,14 @@
       '<div>场所为<b>' + esc(place) + '</b>（' + (place === '法堂' ? '室内固定场所' : '室外公共区域') + '）</div>';
     var tl = document.querySelector('#actFlowTl');
     if (tl) tl.innerHTML = need
-      ? '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>' +
-        '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>' +
-        '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>' +
-        '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>'
-      : '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>' +
-        '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
+      ? '<div class="tl-item cur" data-n="1"><div class="tt">提交事前报备</div></div>' +
+        '<div class="tl-item" data-n="2"><div class="tt">民宗局审核</div></div>' +
+        '<div class="tl-item" data-n="3"><div class="tt">发布到小程序</div></div>' +
+        '<div class="tl-item" data-n="4"><div class="tt">报名 / 扫码签到</div></div>' +
+        '<div class="tl-item" data-n="5"><div class="tt">活动台账归档</div></div>'
+      : '<div class="tl-item cur" data-n="1"><div class="tt">保存并发布</div></div>' +
+        '<div class="tl-item" data-n="2"><div class="tt">报名 / 扫码签到</div></div>' +
+        '<div class="tl-item" data-n="3"><div class="tt">活动台账归档</div></div>';
     var btn = document.querySelector('[data-act="reportAct"]') || document.querySelector('[data-act="publishAct"]');
     if (btn) { btn.textContent = need ? '提交并报备' : '保存并发布'; btn.setAttribute('data-act', need ? 'reportAct' : 'publishAct'); }
   };
@@ -202,6 +202,15 @@
     h += '<div class="field"><label>现场安保人数</label><input class="input" value="' + (no ? '2' : '8') + '"></div>';
     h += '<div class="field"><label>医疗救护点</label><input class="input" value="山门口 1 处"></div>';
     h += '</div><div class="field" style="margin-top:14px"><label>应急预案</label><textarea class="textarea">' + (no ? '已按日常法务准备现场引导与应急联系。' : '已制定踩踏、火情、极端天气三类应急预案。') + '</textarea></div></div></div>';
+    if (!no) {
+      h += '<div class="card"><div class="card-head"><h3>报备材料</h3></div><div class="card-body">';
+      var mats = ['活动方案', '安全保障方案', '场所证明材料', '负责人承诺书'];
+      h += '<div style="font-size:13px;line-height:2.05">';
+      for (var mi = 0; mi < mats.length; mi++) {
+        h += '<div>✓ ' + mats[mi] + '　' + ui.tag('已上传', 'ok') + '　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开材料预览">查看</a></div>';
+      }
+      h += '</div></div></div>';
+    }
     h += '</div>';
 
     h += '<div class="col-5">';
@@ -219,17 +228,17 @@
     h += '</div>';
     h += '<div class="divider"></div>';
     h += '</div></div>';
-    h += '<div class="card"><div class="card-head"><h3>流程预览</h3></div><div class="card-body"><div class="timeline" id="actFlowTl">';
+    h += '<div class="card"><div class="card-head"><h3>流程预览</h3></div><div class="card-body"><div class="timeline stepper" id="actFlowTl">';
     if (no) {
-      h += '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
+      h += '<div class="tl-item cur" data-n="1"><div class="tt">保存并发布</div></div>';
+      h += '<div class="tl-item" data-n="2"><div class="tt">报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item" data-n="3"><div class="tt">活动台账归档</div></div>';
     } else {
-      h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>';
-      h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>';
-      h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>';
+      h += '<div class="tl-item cur" data-n="1"><div class="tt">提交事前报备</div></div>';
+      h += '<div class="tl-item" data-n="2"><div class="tt">民宗局审核</div></div>';
+      h += '<div class="tl-item" data-n="3"><div class="tt">发布到小程序</div></div>';
+      h += '<div class="tl-item" data-n="4"><div class="tt">报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item" data-n="5"><div class="tt">活动台账归档</div></div>';
     }
     h += '</div></div></div>';
     h += '</div></div>';

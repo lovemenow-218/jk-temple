@@ -242,6 +242,20 @@ body.anno-mode .anno{display:block;box-shadow:0 1px 0 rgba(232,179,57,.08)}
 .tl-item .tt{font-size:13px;color:var(--t1);font-weight:500}
 .tl-item .td{font-size:11.5px;color:var(--t3);margin-top:2px}
 
+/* 流程预览步进条（新建活动） */
+.timeline.stepper{padding-left:4px}
+.timeline.stepper::before{left:13px;top:12px;bottom:12px;width:2px;
+  background:linear-gradient(180deg,var(--accent) 0%,var(--accent-weak) 70%,transparent 100%)}
+.timeline.stepper .tl-item{padding:0 0 14px 34px}
+.timeline.stepper .tl-item:last-child{padding-bottom:0}
+.timeline.stepper .tl-item::before{content:attr(data-n);left:4px;top:0;width:20px;height:20px;
+  border-radius:50%;background:#fff;border:1.5px solid var(--t4);display:grid;place-items:center;
+  font-size:11px;font-weight:600;color:var(--t3);line-height:1}
+.timeline.stepper .tl-item .tt{font-size:13.5px;color:var(--t2);font-weight:500;line-height:20px}
+.timeline.stepper .tl-item.cur::before{background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 0 0 4px var(--accent-weak)}
+.timeline.stepper .tl-item.cur .tt{color:var(--accent);font-weight:600}
+
 /* ---------- KV ---------- */
 .kv{display:grid;grid-template-columns:104px 1fr;gap:10px 14px;font-size:13px}
 .kv .k{color:var(--t3)}

@@ -249,6 +249,20 @@ body.anno-mode .anno{display:block;box-shadow:0 1px 0 rgba(232,179,57,.08)}
 .tl-item .tt{font-size:13px;color:var(--t1);font-weight:500}
 .tl-item .td{font-size:11.5px;color:var(--t3);margin-top:2px}
 
+/* 流程预览步进条（新建活动） */
+.timeline.stepper{padding-left:4px}
+.timeline.stepper::before{left:13px;top:12px;bottom:12px;width:2px;
+  background:linear-gradient(180deg,var(--accent) 0%,var(--accent-weak) 70%,transparent 100%)}
+.timeline.stepper .tl-item{padding:0 0 14px 34px}
+.timeline.stepper .tl-item:last-child{padding-bottom:0}
+.timeline.stepper .tl-item::before{content:attr(data-n);left:4px;top:0;width:20px;height:20px;
+  border-radius:50%;background:#fff;border:1.5px solid var(--t4);display:grid;place-items:center;
+  font-size:11px;font-weight:600;color:var(--t3);line-height:1}
+.timeline.stepper .tl-item .tt{font-size:13.5px;color:var(--t2);font-weight:500;line-height:20px}
+.timeline.stepper .tl-item.cur::before{background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 0 0 4px var(--accent-weak)}
+.timeline.stepper .tl-item.cur .tt{color:var(--accent);font-weight:600}
+
 /* ---------- KV ---------- */
 .kv{display:grid;grid-template-columns:104px 1fr;gap:10px 14px;font-size:13px}
 .kv .k{color:var(--t3)}
@@ -2420,14 +2434,14 @@ window.DB = {
       '<div>场所为<b>' + esc(place) + '</b>（' + (place === '法堂' ? '室内固定场所' : '室外公共区域') + '）</div>';
     var tl = document.querySelector('#actFlowTl');
     if (tl) tl.innerHTML = need
-      ? '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>' +
-        '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>' +
-        '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>' +
-        '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>'
-      : '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>' +
-        '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
+      ? '<div class="tl-item cur" data-n="1"><div class="tt">提交事前报备</div></div>' +
+        '<div class="tl-item" data-n="2"><div class="tt">民宗局审核</div></div>' +
+        '<div class="tl-item" data-n="3"><div class="tt">发布到小程序</div></div>' +
+        '<div class="tl-item" data-n="4"><div class="tt">报名 / 扫码签到</div></div>' +
+        '<div class="tl-item" data-n="5"><div class="tt">活动台账归档</div></div>'
+      : '<div class="tl-item cur" data-n="1"><div class="tt">保存并发布</div></div>' +
+        '<div class="tl-item" data-n="2"><div class="tt">报名 / 扫码签到</div></div>' +
+        '<div class="tl-item" data-n="3"><div class="tt">活动台账归档</div></div>';
     var btn = document.querySelector('[data-act="reportAct"]') || document.querySelector('[data-act="publishAct"]');
     if (btn) { btn.textContent = need ? '提交并报备' : '保存并发布'; btn.setAttribute('data-act', need ? 'reportAct' : 'publishAct'); }
   };
@@ -2463,6 +2477,15 @@ window.DB = {
     h += '<div class="field"><label>现场安保人数</label><input class="input" value="' + (no ? '2' : '8') + '"></div>';
     h += '<div class="field"><label>医疗救护点</label><input class="input" value="山门口 1 处"></div>';
     h += '</div><div class="field" style="margin-top:14px"><label>应急预案</label><textarea class="textarea">' + (no ? '已按日常法务准备现场引导与应急联系。' : '已制定踩踏、火情、极端天气三类应急预案。') + '</textarea></div></div></div>';
+    if (!no) {
+      h += '<div class="card"><div class="card-head"><h3>报备材料</h3></div><div class="card-body">';
+      var mats = ['活动方案', '安全保障方案', '场所证明材料', '负责人承诺书'];
+      h += '<div style="font-size:13px;line-height:2.05">';
+      for (var mi = 0; mi < mats.length; mi++) {
+        h += '<div>✓ ' + mats[mi] + '　' + ui.tag('已上传', 'ok') + '　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开材料预览">查看</a></div>';
+      }
+      h += '</div></div></div>';
+    }
     h += '</div>';
 
     h += '<div class="col-5">';
@@ -2480,17 +2503,17 @@ window.DB = {
     h += '</div>';
     h += '<div class="divider"></div>';
     h += '</div></div>';
-    h += '<div class="card"><div class="card-head"><h3>流程预览</h3></div><div class="card-body"><div class="timeline" id="actFlowTl">';
+    h += '<div class="card"><div class="card-head"><h3>流程预览</h3></div><div class="card-body"><div class="timeline stepper" id="actFlowTl">';
     if (no) {
-      h += '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
+      h += '<div class="tl-item cur" data-n="1"><div class="tt">保存并发布</div></div>';
+      h += '<div class="tl-item" data-n="2"><div class="tt">报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item" data-n="3"><div class="tt">活动台账归档</div></div>';
     } else {
-      h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>';
-      h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>';
-      h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>';
+      h += '<div class="tl-item cur" data-n="1"><div class="tt">提交事前报备</div></div>';
+      h += '<div class="tl-item" data-n="2"><div class="tt">民宗局审核</div></div>';
+      h += '<div class="tl-item" data-n="3"><div class="tt">发布到小程序</div></div>';
+      h += '<div class="tl-item" data-n="4"><div class="tt">报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item" data-n="5"><div class="tt">活动台账归档</div></div>';
     }
     h += '</div></div></div>';
     h += '</div></div>';
@@ -3412,8 +3435,7 @@ window.DB = {
       '<button class="cp-btn" data-act="go:c-lamp-write">写心愿</button>' +
       '<button class="cp-btn gray" data-act="go:c-lamp-mine">我的心愿</button>' +
       '</div>';
-    b += '<div class="cp-tip" style="text-align:left;padding:0 2px">灯为寺院文化展示，不含任何付费、打赏、排行或积分功能。</div></div>';
-    b += '<div class="cp"><div class="cp-sec">关于祈福灯</div><div class="cp-p">寺院在法会期间于殿前点灯，线上仅作文化展示与介绍，供信众了解，不提供线上点灯付费服务。</div></div>';
+    b += '</div>';
     return roleHead('信众小程序祈福灯', '锦书心愿 · 文化展示', cRoles()) +
       phone('祈福灯', b, { back: 'c-home' });
   }};
@@ -3902,7 +3924,8 @@ window.DB = {
       { on: '预计参加人数', k: '阈值触发', html: '预计人数填<b>超过 100</b>：右侧判断立刻从「无需报备」变成「需要事前报备」，并提示需提前 7 日提交。' },
       { on: '报备判断', k: '判定规则', html: '<b>两条任一命中即需报备</b>：预计人数 > 100；或类型为大型宗教活动、跨区域活动；判定实时刷新。' },
       { on: '存草稿', k: '草稿', html: '点「存草稿」：<b>只存不校验必填</b>，草稿不出现在信众端；再次进入可继续编辑，可删。' },
-      { on: '提交并报备', k: '提交报备', html: '点「提交并报备」：需报备的生成 <b>BA-2026</b> 编号进入监管待审；无需报备的直接保存并转发布。' }
+      { on: '提交并报备', k: '提交报备', html: '点「提交并报备」：需报备的生成 <b>BA-2026</b> 编号进入监管待审；无需报备的直接保存并转发布。' },
+      { on: '报备材料', k: '随报备上传', html: '四项材料<b>随报备一并上传</b>：活动方案、安全保障方案、场所证明材料、负责人承诺书；监管审核详情与事后归档调阅用的是同一份。' }
     ],
     layers: [
       { kind: 'action', label: '存草稿', cap: '动作：保存为草稿', text: '已保存为草稿', notes: [
@@ -4373,12 +4396,10 @@ window.DB = {
     role: 'c', code: 'C10', group: '我的与服务', page: 'c-lamp', cap: '祈福灯 · 锦书心愿', addr: '微信小程序 祈福灯',
     tip: '只做文字心愿与文化展示：不付费、不打赏、不排行、不积分，不含宗教仪轨。',
     notes: [
-      { on: '国泰民安', k: '灯与心愿', html: '灯与心愿<b>只是文字与动效展示</b>，点不开任何付费入口；心愿可实名或匿名，不接受任何形式的线上供奉。' },
+      { on: '国泰民安', k: '灯与心愿', html: '灯与心愿<b>只是文字与动效展示</b>，点不开任何付费入口；不付费、不打赏、不排行、不积分，也不接受任何形式的线上供奉。' },
       { on: '写心愿', k: '线上写心愿', html: '线上<b>只写文字心愿</b>：实名或匿名，25 字内，不涉及宗教仪轨与付费。' },
       { on: '殿前电子屏同步', k: '线下同步', html: '心愿灯墙与<b>殿前祈福电子屏同步展示</b>；线下锦书心愿处写的心愿带「线下」标记一起上屏。' },
-      { on: '我的心愿', k: '心愿记录', html: '信众可查看<b>自己写过的心愿</b>；写下 10 日内可自行修改，超过 10 日只读。' },
-      { on: '不含任何付费', k: '合规声明', html: '页面<b>明确写不含付费、打赏、排行、积分</b>，让评审看到边界，而不是留后门。' },
-      { on: '不提供线上点灯付费服务', k: '线下对照', html: '<b>线下点灯</b>由寺院自行组织，线上只介绍；任何形式的线上收费都会被监管端拦下。' }
+      { on: '我的心愿', k: '心愿记录', html: '信众可查看<b>自己写过的心愿</b>；写下 10 日内可自行修改，超过 10 日只读。' }
     ]
   });
 
@@ -4558,7 +4579,8 @@ window.DB = {
         tip: '点提交报备，系统生成 BA-2026 开头的事前报备号，活动进入待监管审核。',
         notes: [
           { on: '等待监管审核', k: '提交后果', html: '点「提交报备」后状态变<b>待审核</b>：时间、地点、人数上限<b>锁定不可改</b>；要改先让监管退回。' },
-          { on: '已提交事前报备', k: '报备号', html: '<b>报备号提交即生成、全平台唯一</b>：后续审核、发布、归档、事后检查都用这个号对齐。' }
+          { on: '已提交事前报备', k: '报备号', html: '<b>报备号提交即生成、全平台唯一</b>：后续审核、发布、归档、事后检查都用这个号对齐。' },
+          { on: '报备材料', k: '材料提交', html: '四项报备材料<b>在表单里随报备一并上传</b>：活动方案、安全保障方案、场所证明材料、负责人承诺书；后面审核详情与归档调阅看到的都是这一份。' }
         ]},
       { code: 'B3', variant: 'wait', title: '⑤ 寺院活动列表：报备状态一目了然', who: '寺院法务',
         tip: '报备列统一写状态值、不写编号：无需报备 / 未提交 / 待审核 / 已通过 / 已退回；这场已通过，腊八施粥还在待审核。',
