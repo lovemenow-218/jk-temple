@@ -194,7 +194,7 @@
       var st = flow.steps[i], sc = CODE_MAP[st.code];
       h += '<button class="fn-item' + (i === 0 ? ' on' : '') + '" data-fjump="' + flow.id + ':' + (i + 1) + '">' +
         '<b>' + (i + 1) + '</b><span>' + st.title.replace(/^[①-⑳]\s*/, '') + '</span>' +
-        (sc ? '<em>' + sc.role.toUpperCase() + ' · ' + sc.code + '</em>' : '') + '</button>';
+        (sc ? '<em>' + sc.role.toUpperCase() + ' ' + sc.code + '</em>' : '') + '</button>';
     }
     h += '</div></div>';
     h += '<div class="flow-main">';
@@ -267,7 +267,7 @@
     for (i = 0; i < order.length; i++) h += navHTML(order[i]);
     h += '</div>';
     h += '<div class="anno-main">';
-    h += '<div class="anno-hd"><h1>批注版 · 逐屏功能说明</h1>' +
+    h += '<div class="anno-hd"><h1>批注版逐屏功能说明</h1>' +
       '<div class="sub">每一个页面、每一个弹窗、每一句提示，都标清楚谁能操作、什么条件、点了发生什么、失败怎么提示。</div>' +
       '<div class="meta"><span>共 ' + total + ' 屏</span><span>' + noteTotal + ' 条批注</span><span>' + modalTotal + ' 个弹窗</span><span>' + (layerTotal - modalTotal) + ' 个动作 / 提示</span><span>3 条流程 ' + flowStepTotal + ' 步</span></div></div>';
     for (i = 0; i < order.length; i++) {

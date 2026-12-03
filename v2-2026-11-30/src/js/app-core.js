@@ -1,4 +1,4 @@
-/* 寺院数字化平台 · 一期方案原型 —— 内核 */
+/* 寺院数字化平台一期方案原型 —— 内核 */
 (function () {
   var DB = window.DB;
   var PAGES = (window.PAGES = window.PAGES || {});
@@ -133,7 +133,7 @@
     if (!nav || !nav.length) return '<div class="side" style="display:none"></div>';
     var h = '<aside class="side">';
     h += '<div class="side-head"><div class="side-title">' + (state.p === 'g' ? '民宗事务监管平台' : '寺院运营管理平台') + '</div>' +
-      '<div class="side-sub">' + (state.p === 'g' ? '市级民宗局 · 业务后台' : '福州西禅寺 · 内部管理') + '</div></div>';
+      '<div class="side-sub">' + (state.p === 'g' ? '市级民宗局业务后台' : '福州西禅寺内部管理') + '</div></div>';
     h += '<div class="role-box"><label>当前登录身份</label><select id="roleSel">';
     var roles = DB.roles[state.p] || [];
     for (var i = 0; i < roles.length; i++) {
@@ -150,7 +150,7 @@
       var activeIn = false;
       for (var m = 0; m < vis.length; m++) if (vis[m].id === state.page) activeIn = true;
       h += '<div class="menu-group' + (opened ? ' open' : '') + (activeIn ? ' active' : '') + '" data-group="' + g.k + '">';
-      h += '<div class="gt" data-group-head="' + g.k + '"><span class="gi">' + (g.icon || '·') + '</span>' +
+      h += '<div class="gt" data-group-head="' + g.k + '"><span class="gi">' + (g.icon || '') + '</span>' +
         '<span class="gname">' + esc(g.t) + '</span>' +
         (activeIn && !opened ? '<span class="gnum">' + vis.length + '</span>' : '') +
         '<span class="garrow"></span></div>';
@@ -218,7 +218,7 @@
     var main = el('main');
     if (!main) return;
     if (!meta) {
-      main.innerHTML = '<div class="empty"><div class="ei">·</div>这个页面还没做</div>';
+      main.innerHTML = '<div class="empty"><div class="ei">○</div>这个页面还没做</div>';
     } else if (meta.perm && !can(meta.perm)) {
       main.innerHTML = denyPage(meta.perm);
     } else {
@@ -478,7 +478,7 @@
   function doExport(kind) {
     var g = DB.gov;
     if (kind === 'todayBrief') {
-      var rows = [['福州市 · 鼓楼区 今日快报', '2026-11-27'],
+      var rows = [['福州市鼓楼区今日快报', '2026-11-27'],
         [], ['指标', '数值'],
         ['纳管寺院', g.templesDone + ' / ' + g.temples + ' 家'],
         ['待审核档案', g.templesWait + ' 家'],
@@ -491,12 +491,12 @@
         [], ['待我处理', '来源寺院', '提交时间', '状态']];
       var tk = window.__tasks || [];
       for (var ti = 0; ti < tk.length; ti++) {
-        rows.push([tk[ti].temple + ' · ' + tk[ti].type + '检查', tk[ti].temple, tk[ti].date, '待检查']);
+        rows.push([tk[ti].temple + tk[ti].type + '检查', tk[ti].temple, tk[ti].date, '待检查']);
       }
-      rows.push(['丙午年新春祈福法会 · 事前报备', '福州西禅寺', '11-25 10:12', '待审核']);
-      rows.push(['福州开元寺 · 场所档案核验', '福州开元寺', '11-26 16:40', '待审核']);
+      rows.push(['丙午年新春祈福法会事前报备', '福州西禅寺', '11-25 10:12', '待审核']);
+      rows.push(['福州开元寺场所档案核验', '福州开元寺', '11-26 16:40', '待审核']);
       rows.push(['大额资金异动预警（5 万元）', '福州西禅寺', '11-24 18:02', '待处置']);
-      rows.push(['腊八施粥 · 民俗活动报备', '福州西禅寺', '—', '寺院未提交']);
+      rows.push(['腊八施粥民俗活动报备', '福州西禅寺', '—', '寺院未提交']);
       downloadTableRows('今日快报-' + todayStamp() + '.csv', rows);
       return;
     }

@@ -1,7 +1,7 @@
-/* 寺院数字化平台 · 一期方案原型 —— 示例数据（全部为虚构样例） */
+/* 寺院数字化平台一期方案原型 —— 示例数据（全部为虚构样例） */
 window.DB = {
   meta: {
-    version: '寺院数字化综合管理平台 · 一期方案',
+    version: '寺院数字化综合管理平台一期方案',
     date: '2026-11-27',
     org: '福州市民族与宗教事务局',
     scope: '一期：3 条主线 + 地基（寺院档案 / 法会活动 / 功德台账 / 权限与审核）'
@@ -15,23 +15,23 @@ window.DB = {
       legal: '释明某', legalPhone: '0591-8888 0001',
       founded: '唐咸通八年（867 年）', area: '约 120 亩',
       status: '已纳管', statusKey: 'done',
-      registeredAt: '2026-11-20', verifiedBy: '福州市民宗局 · 李某某',
+      registeredAt: '2026-11-20', verifiedBy: '福州市民宗局李某某',
       certs: [
         { name: '宗教活动场所登记证', no: '闽宗场字第 3501020001 号', exp: '2028-06-30', state: '有效' },
         { name: '宗教活动场所统一社会信用代码证', no: '71350102MC0000001X', exp: '长期', state: '有效' },
         { name: '建设工程消防验收意见书', no: '榕公消验字〔2019〕第 0087 号', exp: '长期', state: '有效' }
       ],
       buildings: [
-        { name: '大雄宝殿', year: '清光绪年间', area: '860 ㎡', risk: '文保建筑 · 二级', checked: '2026-11-18' },
+        { name: '大雄宝殿', year: '清光绪年间', area: '860 ㎡', risk: '文保建筑二级', checked: '2026-11-18' },
         { name: '天王殿', year: '1992 年重建', area: '320 ㎡', risk: '普通', checked: '2026-11-18' },
         { name: '法堂（含讲堂）', year: '2005 年', area: '540 ㎡', risk: '人员密集', checked: '2026-11-18' },
-        { name: '僧寮 A 栋', year: '1998 年', area: '720 ㎡', risk: '住宿 · 消防重点', checked: '2026-11-18' }
+        { name: '僧寮 A 栋', year: '1998 年', area: '720 ㎡', risk: '住宿，消防重点', checked: '2026-11-18' }
       ],
       staff: [
         { name: '释明某', role: '住持', cert: '宗教教职人员证 3501020001', state: '在职' },
         { name: '释某某', role: '监院', cert: '宗教教职人员证 3501020002', state: '在职' },
         { name: '释某某', role: '知客', cert: '宗教教职人员证 3501020007', state: '在职' },
-        { name: '释某某', role: '维那', cert: '宗教教职人员证 3501020011', state: '已离寺 · 2026-10-12 报备' }
+        { name: '释某某', role: '维那', cert: '宗教教职人员证 3501020011', state: '已离寺，2026-10-12 报备' }
       ],
       finance: { account: '中国银行福州鼓楼支行 4188 **** 6621', accountName: '福州西禅寺', isolated: true }
     },
@@ -41,9 +41,9 @@ window.DB = {
       legal: '释某某', legalPhone: '0591-8888 0002',
       founded: '唐建中四年（783 年）', area: '约 180 亩',
       status: '已纳管', statusKey: 'done',
-      registeredAt: '2026-11-21', verifiedBy: '福州市民宗局 · 李某某',
+      registeredAt: '2026-11-21', verifiedBy: '福州市民宗局李某某',
       certs: [{ name: '宗教活动场所登记证', no: '闽宗场字第 3501110002 号', exp: '2027-12-31', state: '有效' }],
-      buildings: [{ name: '大雄宝殿', year: '清', area: '980 ㎡', risk: '文保建筑 · 一级', checked: '2026-11-19' }],
+      buildings: [{ name: '大雄宝殿', year: '清', area: '980 ㎡', risk: '文保建筑一级', checked: '2026-11-19' }],
       staff: [{ name: '释某某', role: '住持', cert: '宗教教职人员证 3501110002', state: '在职' }],
       finance: { account: '中国银行福州晋安支行 4188 **** 7732', accountName: '福州涌泉寺', isolated: true }
     },
@@ -65,7 +65,7 @@ window.DB = {
       legal: '释某某', legalPhone: '0591-8888 0004',
       founded: '清同治年间', area: '约 12 亩',
       status: '已退回', statusKey: 'reject',
-      registeredAt: '2026-11-24', verifiedBy: '台江区民宗局 · 陈某某',
+      registeredAt: '2026-11-24', verifiedBy: '台江区民宗局陈某某',
       certs: [{ name: '宗教活动场所登记证', no: '闽宗场字第 3501030004 号', exp: '2026-12-31', state: '即将到期' }],
       buildings: [{ name: '大雄宝殿', year: '1988 年', area: '210 ㎡', risk: '普通', checked: '' }],
       staff: [],
@@ -94,7 +94,7 @@ window.DB = {
       enrolled: 41
     },
     {
-      id: 'ACT-2026-020', name: '腊八施粥 · 民俗文化日', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-020', name: '腊八施粥（民俗文化日）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '民俗活动', startAt: '2027-01-26 06:00', endAt: '2027-01-26 12:00',
       place: '山门口', capacity: 800, signed: 0,
       needReport: true, status: '待报备', statusKey: 'wait',
@@ -150,9 +150,9 @@ window.DB = {
 
   roles: {
     g: [
-      { id: 'g-admin', name: '省民宗委 · 超管', desc: '全省数据，可发放账号、配置分级权限' },
-      { id: 'g-city', name: '市民宗局 · 监管员', desc: '本市全部寺院与活动，可审核报备、处置预警' },
-      { id: 'g-county', name: '区县民宗局 · 监管员', desc: '本辖区寺院与活动，可初审报备' },
+      { id: 'g-admin', name: '省民宗委超管', desc: '全省数据，可发放账号、配置分级权限' },
+      { id: 'g-city', name: '市民宗局监管员', desc: '本市全部寺院与活动，可审核报备、处置预警' },
+      { id: 'g-county', name: '区县民宗局监管员', desc: '本辖区寺院与活动，可初审报备' },
       { id: 'g-grid', name: '街道网格员', desc: '只能报送线索与现场情况，不能审核' }
     ],
     b: [

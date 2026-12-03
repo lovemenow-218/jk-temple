@@ -1,4 +1,4 @@
-/* B 端 · 寺院运营后台 */
+/* B 端寺院运营后台 */
 (function () {
   var P = window.PAGES, ui = window.ui, esc = window.esc, DB = window.DB;
 
@@ -9,7 +9,7 @@
     h += ui.pageHead('工作台', '福州西禅寺　|　' + r.name + '　|　' + DB.meta.date,
       ui.btn('新建活动', 'go:b-act-new', 'btn-primary'));
     h += '<div class="grid g4" style="margin-bottom:14px">';
-    h += '<div class="metric acc"><div class="ml">待办事项</div><div class="mv">4<small>项</small></div><div class="mh">报备待提交 1 · 流水待对账 2 · 证照 1</div></div>';
+    h += '<div class="metric acc"><div class="ml">待办事项</div><div class="mv">4<small>项</small></div><div class="mh">报备待提交 1，流水待对账 2，证照 1</div></div>';
     h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">6<small>场</small></div><div class="mh">已发布 3 场，待发布 1 场，草稿 2 场</div></div>';
     if (isFin) {
       h += '<div class="metric"><div class="ml">本月功德</div><div class="mv">8.6<small>万元</small></div><div class="mh">较上月 +11.2%</div></div>';
@@ -23,7 +23,7 @@
     h += '<div class="row"><div class="col-7">';
     h += '<div class="card"><div class="card-head"><h3>待办</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>事项</th><th>类型</th><th>截止</th><th>状态</th><th></th></tr></thead><tbody>';
-    h += '<tr><td class="strong">腊八施粥 · 民俗文化日</td><td>活动报备</td><td class="num">12-19（提前 7 日）</td><td>' + ui.tag('待报备', 'warn') + '</td><td class="op"><a data-act="go:b-act-new">去报备</a></td></tr>';
+    h += '<tr><td class="strong">腊八施粥（民俗文化日）</td><td>活动报备</td><td class="num">12-19（提前 7 日）</td><td>' + ui.tag('待报备', 'warn') + '</td><td class="op"><a data-act="go:b-act-new">去报备</a></td></tr>';
     h += '<tr><td class="strong">丙午年新春祈福法会</td><td>活动发布</td><td class="num">—</td><td>' + ui.tag('待发布', 'info') + '</td><td class="op"><a data-act="publishAct">去发布</a></td></tr>';
     if (isFin) {
       h += '<tr><td class="strong">银转 20261126-0093（500 元）</td><td>流水对账</td><td class="num">11-30</td><td>' + ui.tag('待对账', 'warn') + '</td><td class="op"><a data-act="go:b-ledger">去对账</a></td></tr>';
@@ -101,7 +101,7 @@
     h += '</tbody></table></div></div>';
     h += '<div class="card"><div class="card-head"><h3>对公账户</h3></div><div class="card-body">';
     if (window.can('finance')) {
-      h += ui.kv([['开户行', '中国银行福州鼓楼支行'], ['账号', '<span class="mono">4188 **** 6621</span>'], ['户名', '福州西禅寺'], ['资金隔离', ui.tag('已隔离 · 平台不代收', 'ok')]]);
+      h += ui.kv([['开户行', '中国银行福州鼓楼支行'], ['账号', '<span class="mono">4188 **** 6621</span>'], ['户名', '福州西禅寺'], ['资金隔离', ui.tag('已隔离，平台不代收', 'ok')]]);
     } else {
       h += '<div class="alert alert-warn"><span class="ai">!</span><div>当前身份（' + esc(window.curRole().name) + '）<b>无权查看</b>对公账户信息。</div></div>';
     }
@@ -167,8 +167,8 @@
     h += '<div style="font-size:12.5px;line-height:2">';
     h += '<div>判断依据：</div>';
     h += no
-      ? '<div>· 活动类型为<b>日常法务</b>（非大型宗教活动）</div><div>· 预计参加人数 <b>80 人</b>（未超过 100 人阈值）</div><div>· 场所为<b>法堂</b>（室内固定场所）</div>'
-      : '<div>· 活动类型为<b>法会</b>（宗教活动）</div><div>· 预计参加人数 <b>300 人</b>（超过 100 人阈值）</div><div>· 场所为<b>大雄宝殿前广场</b>（室外公共区域）</div>';
+      ? '<div>活动类型为<b>日常法务</b>（非大型宗教活动）</div><div>预计参加人数 <b>80 人</b>（未超过 100 人阈值）</div><div>场所为<b>法堂</b>（室内固定场所）</div>'
+      : '<div>活动类型为<b>法会</b>（宗教活动）</div><div>预计参加人数 <b>300 人</b>（超过 100 人阈值）</div><div>场所为<b>大雄宝殿前广场</b>（室外公共区域）</div>';
     h += '</div>';
     h += '<div class="divider"></div>';
     h += '</div></div>';
@@ -225,7 +225,7 @@
       submit: '解析并导入',
       placeholder: '如：对公账户 2026 年 11 月流水',
       extraFields: [
-        { key: 'account', label: '账户', required: true, value: '福州西禅寺 · 对公账户 3500****8821', span: true }
+        { key: 'account', label: '账户', required: true, value: '福州西禅寺对公账户 3500****8821', span: true }
       ],
       onSubmit: function (v) {
         var d = '2026-11-27', no = '银转 20261127-' + (50 + Math.floor(Math.random() * 40));
@@ -292,7 +292,7 @@
       ['举办地点', esc(a.place)], ['预计人数', a.capacity + ' 人'], ['已报名', a.enrolled + ' 人'],
       ['报备号', '<span class="mono">' + esc(a.reportNo) + '</span>'], ['审核人', esc(a.reviewer)]]);
     h += '</div></div>';
-    h += '<div class="card"><div class="card-head"><h3>报名情况</h3><span class="hint">已实名信众可报名 · 前 5 条</span></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>报名情况</h3><span class="hint">已实名信众可报名，前 5 条</span></div><div class="card-body tight">';
     h += '<table class="tbl compact"><thead><tr><th>姓名</th><th>手机</th><th>报名时间</th><th>签到</th></tr></thead><tbody>';
     for (var i = 0; i < DB.enrollments.length; i++) {
       var e = DB.enrollments[i];
@@ -313,7 +313,7 @@
   }};
 
   P['b-sign'] = { plat: 'b', render: function () {
-    var h = ui.pageHead('报名与签到', '扫码签到 · 实时人数 · 超限告警',
+    var h = ui.pageHead('报名与签到', '扫码签到，实时人数，超限告警',
       ui.btn('导出名单', 'exportX:checkinList') + ui.btn('处置工单', 'go:b-order') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
     h += '<div class="grid g3" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">已报名</div><div class="mv">186<small>/ 300</small></div><div class="mh">丙午年新春祈福法会</div></div>';
@@ -374,7 +374,7 @@
 
   P['b-asset'] = { plat: 'b', perm: 'asset', render: function () {
     var h = ui.pageHead('物资资产', '出入库登记　|　二期功能，本期仅占位');
-    h += '<div class="card"><div class="card-body"><div class="empty"><div class="ei">·</div>物资资产模块属于<b>二期</b>，本期仅保留入口。</div></div></div>';
+    h += '<div class="card"><div class="card-body"><div class="empty"><div class="ei">○</div>物资资产模块属于<b>二期</b>，本期仅保留入口。</div></div></div>';
     return h;
   }};
 
@@ -403,7 +403,7 @@
     var s = t.staff[idx];
     if (!s) return;
     openForm({
-      title: '人员异动报备 · ' + s.name,
+      title: '人员异动报备：' + s.name,
       submit: '提交报备',
       width: 520,
       fields: [
@@ -413,7 +413,7 @@
         { key: 'note', label: '异动原因', type: 'textarea', value: '', placeholder: '如：调往XX寺任知客' }
       ],
       onSubmit: function (v) {
-        if (v.type === '离寺') s.state = '已离寺 · ' + v.date + ' 报备';
+        if (v.type === '离寺') s.state = '已离寺，' + v.date + ' 报备';
         else if (v.type === '调入') s.state = '在职';
         else { s.role = v.role || s.role; s.state = '在职'; }
         closeModal();
@@ -439,8 +439,8 @@
   }};
 
   /* ============ 系统管理：横幅 / 权限 / 角色 / 菜单 ============ */
-  var BANNER_SIZES = { '小程序首页主图': '1080×540（2:1）', '活动封面': '750×420', '寺院介绍 · 建筑图': '750×500', '寺院介绍 · 环境图': '750×500' };
-  var BANNER_PAGES = { '小程序首页主图': '首页 · 顶部', '活动封面': '活动详情 · 顶部', '寺院介绍 · 建筑图': '寺院介绍', '寺院介绍 · 环境图': '寺院介绍' };
+  var BANNER_SIZES = { '小程序首页主图': '1080×540（2:1）', '活动封面': '750×420', '寺院介绍建筑图': '750×500', '寺院介绍环境图': '750×500' };
+  var BANNER_PAGES = { '小程序首页主图': '首页顶部', '活动封面': '活动详情顶部', '寺院介绍建筑图': '寺院介绍', '寺院介绍环境图': '寺院介绍' };
 
   window.MODALS.addBanner = function () {
     openUpload({
@@ -462,7 +462,7 @@
           id: 'BN-' + (n < 10 ? '0' + n : n),
           pos: v.pos, size: BANNER_SIZES[v.pos] || '—', img: v.file.name,
           page: BANNER_PAGES[v.pos] || '—', from: v.from, to: v.to,
-          by: '客堂 · 释某某', st: '待审核', k: 'wait'
+          by: '客堂释某某', st: '待审核', k: 'wait'
         });
         closeModal();
         toast('横幅已提交，等待客堂初审、住持终审');
@@ -477,7 +477,7 @@
     var r = rows[idx];
     if (!r) return;
     openForm({
-      title: '编辑横幅 · ' + r.id,
+      title: '编辑横幅：' + r.id,
       submit: '保存',
       fields: [
         { key: 'pos', label: '投放位置', type: 'select', required: true, opts: Object.keys(BANNER_SIZES), value: r.pos, span: true },
@@ -500,10 +500,10 @@
 
   P['b-banner'] = { plat: 'b', perm: 'banner', render: function () {
     var rows = window.__banner || (window.__banner = [
-      { id: 'BN-01', pos: '小程序首页主图', size: '1080×540（2:1）', img: 'xcs-1.jpg', page: '首页 · 顶部', from: '2026-11-01', to: '2026-12-31', by: '客堂 · 释某某', st: '已上架', k: 'done' },
-      { id: 'BN-02', pos: '小程序首页主图', size: '1080×540（2:1）', img: 'xcs-2.jpg', page: '首页 · 顶部', from: '2026-11-01', to: '2026-12-31', by: '客堂 · 释某某', st: '已上架', k: 'done' },
-      { id: 'BN-03', pos: '活动封面', size: '750×420', img: '—', page: '活动详情 · 顶部', from: '2026-12-10', to: '2026-12-20', by: '客堂 · 释某某', st: '待审核', k: 'wait' },
-      { id: 'BN-04', pos: '寺院介绍 · 建筑图', size: '750×500', img: '—', page: '寺院介绍', from: '—', to: '—', by: '客堂', st: '草稿', k: 'draft' }
+      { id: 'BN-01', pos: '小程序首页主图', size: '1080×540（2:1）', img: 'xcs-1.jpg', page: '首页顶部', from: '2026-11-01', to: '2026-12-31', by: '客堂释某某', st: '已上架', k: 'done' },
+      { id: 'BN-02', pos: '小程序首页主图', size: '1080×540（2:1）', img: 'xcs-2.jpg', page: '首页顶部', from: '2026-11-01', to: '2026-12-31', by: '客堂释某某', st: '已上架', k: 'done' },
+      { id: 'BN-03', pos: '活动封面', size: '750×420', img: '—', page: '活动详情顶部', from: '2026-12-10', to: '2026-12-20', by: '客堂释某某', st: '待审核', k: 'wait' },
+      { id: 'BN-04', pos: '寺院介绍建筑图', size: '750×500', img: '—', page: '寺院介绍', from: '—', to: '—', by: '客堂', st: '草稿', k: 'draft' }
     ]);
     var h = ui.pageHead('横幅管理', '小程序端所有可换的图都在这里配：主图、活动封面、寺院照片',
       ui.btn('新增横幅', 'modal:addBanner', 'btn-primary'));
@@ -558,10 +558,10 @@
       ui.btn('保存', 'modal:permSave', 'btn-primary') + ui.btn('重置', 'modal:permReset', ''));
     var roles = ['住持', '财务', '客堂', '物资', '教职'];
     var groups = window.__permGroups || (window.__permGroups = [
-      { g: '本寺', pts: [['寺院档案 · 查看', [1,1,1,1,1]], ['寺院档案 · 编辑', [1,0,0,0,0]]] },
-      { g: '法务', pts: [['活动 · 新建与发布', [1,0,1,0,0]], ['报名与签到 · 查看名单', [1,0,1,0,0]], ['报名与签到 · 导出', [1,0,0,0,0]]] },
-      { g: '财务', pts: [['功德台账 · 查看', [1,1,0,0,0]], ['功德台账 · 对账', [1,1,0,0,0]], ['月度报表 · 查看', [1,1,0,0,0]]] },
-      { g: '其他', pts: [['物资资产', [1,0,0,1,0]], ['人员备案 · 查看', [1,0,0,0,1]], ['人员备案 · 异动登记', [1,0,0,0,0]]] },
+      { g: '本寺', pts: [['寺院档案查看', [1,1,1,1,1]], ['寺院档案编辑', [1,0,0,0,0]]] },
+      { g: '法务', pts: [['活动新建与发布', [1,0,1,0,0]], ['报名与签到查看名单', [1,0,1,0,0]], ['报名与签到导出', [1,0,0,0,0]]] },
+      { g: '财务', pts: [['功德台账查看', [1,1,0,0,0]], ['功德台账对账', [1,1,0,0,0]], ['月度报表查看', [1,1,0,0,0]]] },
+      { g: '其他', pts: [['物资资产', [1,0,0,1,0]], ['人员备案查看', [1,0,0,0,1]], ['人员备案异动登记', [1,0,0,0,0]]] },
       { g: '系统管理', pts: [['横幅管理', [1,0,1,0,0]], ['权限管理', [1,0,0,0,0]], ['角色管理', [1,0,0,0,0]], ['菜单管理', [1,0,0,0,0]]] }
     ]);
     h += '<div class="card"><div class="card-body tight"><table class="tbl"><thead><tr><th style="width:260px">功能点</th>';
@@ -610,7 +610,7 @@
     var r = rs[idx];
     if (!r) return;
     openForm({
-      title: '编辑角色 · ' + r.name,
+      title: '编辑角色：' + r.name,
       submit: '保存',
       fields: [
         { key: 'name', label: '角色名称', required: true, value: r.name },
@@ -701,7 +701,7 @@
       { g: '本寺', items: [['工作台', 'b-home', '默认', '启用'], ['寺院档案', 'b-temple', '', '启用']] },
       { g: '法务', items: [['活动与法会', 'b-act', '', '启用'], ['报名与签到', 'b-sign', '', '启用']] },
       { g: '财务', items: [['功德台账', 'b-ledger', '需 finance 权限', '启用'], ['月度报表', 'b-report', '需 finance 权限', '启用']] },
-      { g: '其他', items: [['物资资产', 'b-asset', '需 asset 权限 · 二期', '启用'], ['人员备案', 'b-staff', '', '启用']] },
+      { g: '其他', items: [['物资资产', 'b-asset', '需 asset 权限，二期', '启用'], ['人员备案', 'b-staff', '', '启用']] },
       { g: '系统管理', items: [['横幅管理', 'b-banner', '需 banner 权限', '启用'], ['权限管理', 'b-perm', '需 admin 权限', '启用'], ['角色管理', 'b-role', '需 admin 权限', '启用'], ['菜单管理', 'b-menu', '需 admin 权限', '启用']] }
     ]);
     var h = ui.pageHead('菜单管理', '一级分组 + 二级菜单；排序、显隐、权限点都在这里配',
@@ -734,13 +734,13 @@
     h += '<tr><td class="strong">丙午年新春祈福法会</td><td class="mono">BA-2026-1103</td><td class="num">468 / 500</td><td class="num">11-20</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="go:b-act-ledger-detail">查看明细</a></td></tr>';
     h += '<tr><td class="strong">盂兰盆法会</td><td class="mono">BA-2026-0987</td><td class="num">318 / 400</td><td class="num">10-25</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="go:b-act-ledger-detail">查看明细</a></td></tr>';
     h += '<tr><td class="strong">周末禅修体验（第 12 期）</td><td class="mono">无需报备</td><td class="num">41 / 60</td><td class="num">11-16</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="go:b-act-ledger-detail">查看明细</a></td></tr>';
-    h += '<tr><td class="strong">腊八施粥 · 民俗文化日</td><td class="mono">BA-2026-1201</td><td class="num">— / 300</td><td class="num">12-19</td><td>' + ui.tag('待归档', 'warn') + '</td><td class="op"><a data-act="toast:有 1 笔退费未处理，处理完才能归档">查看原因</a></td></tr>';
+    h += '<tr><td class="strong">腊八施粥（民俗文化日）</td><td class="mono">BA-2026-1201</td><td class="num">— / 300</td><td class="num">12-19</td><td>' + ui.tag('待归档', 'warn') + '</td><td class="op"><a data-act="toast:有 1 笔退费未处理，处理完才能归档">查看原因</a></td></tr>';
     h += '</tbody></table></div></div>';
     return h;
   }};
 
   P['b-act-ledger-detail'] = { plat: 'b', render: function () {
-    var h = ui.pageHead('归档明细', '丙午年新春祈福法会 · 报名与签到数据回流本寺',
+    var h = ui.pageHead('归档明细', '丙午年新春祈福法会：报名与签到数据回流本寺',
       ui.btn('导出签到明细', 'exportX:checkinList', 'btn-primary'));
     h += '<div class="card"><div class="card-head"><h3>活动信息</h3>' + ui.tag('已归档', 'ok') + '</div><div class="card-body">';
     h += ui.kv([
@@ -774,9 +774,9 @@
     h += '<div class="card"><div class="card-head"><h3>工单列表</h3><span class="hint">处置必须写说明，归档后不可删</span></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>工单号</th><th>来源</th><th>触发情况</th><th class="num">生成时间</th><th>责任人</th><th>状态</th><th></th></tr></thead><tbody>';
     h += '<tr><td class="strong mono">GD-2026-0032</td><td>人流超限告警</td><td>新春祈福法会 峰值 468 / 500（93.6%）</td><td class="num">11-20 09:41</td><td>未指派</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="modal:assignOrder">指派</a></td></tr>';
-    h += '<tr><td class="strong mono">GD-2026-0031</td><td>人流超限告警</td><td>盂兰盆法会 峰值 388 / 400（97%）</td><td class="num">10-25 10:12</td><td>客堂 · 张某某</td><td>' + ui.tag('处置中', 'warn') + '</td><td class="op"><a data-act="modal:closeOrder">处置归档</a></td></tr>';
-    h += '<tr><td class="strong mono">GD-2026-0028</td><td>人流超限告警</td><td>周末禅修 峰值 58 / 60（96.7%）</td><td class="num">11-16 09:20</td><td>客堂 · 李某某</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="toast:已打开处置记录">查看</a></td></tr>';
-    h += '<tr><td class="strong mono">GD-2026-0025</td><td>活动人流预警</td><td>涌泉寺活动 峰值 468 / 500，核实为误报</td><td class="num">11-20 11:02</td><td>客堂 · 王某某</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="toast:已打开处置记录">查看</a></td></tr>';
+    h += '<tr><td class="strong mono">GD-2026-0031</td><td>人流超限告警</td><td>盂兰盆法会 峰值 388 / 400（97%）</td><td class="num">10-25 10:12</td><td>客堂张某某</td><td>' + ui.tag('处置中', 'warn') + '</td><td class="op"><a data-act="modal:closeOrder">处置归档</a></td></tr>';
+    h += '<tr><td class="strong mono">GD-2026-0028</td><td>人流超限告警</td><td>周末禅修 峰值 58 / 60（96.7%）</td><td class="num">11-16 09:20</td><td>客堂李某某</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="toast:已打开处置记录">查看</a></td></tr>';
+    h += '<tr><td class="strong mono">GD-2026-0025</td><td>活动人流预警</td><td>涌泉寺活动 峰值 468 / 500，核实为误报</td><td class="num">11-20 11:02</td><td>客堂王某某</td><td>' + ui.tag('已归档', 'ok') + '</td><td class="op"><a data-act="toast:已打开处置记录">查看</a></td></tr>';
     h += '</tbody></table></div></div>';
     return h;
   }};
@@ -788,7 +788,7 @@
       fields: [
         { key: 'src', label: '触发来源', required: true, value: '人流超限告警', span: true },
         { key: 'situation', label: '触发情况', required: true, value: '在场人数超过上限 90%', span: true },
-        { key: 'owner', label: '责任人', required: true, value: '客堂 · 张某某' }
+        { key: 'owner', label: '责任人', required: true, value: '客堂张某某' }
       ],
       onSubmit: function (v) { toast('已生成工单，指派给 ' + v.owner + '，状态：待处置'); }
     });
@@ -798,7 +798,7 @@
       title: '指派责任人',
       submit: '确认指派',
       fields: [
-        { key: 'owner', label: '责任人', required: true, value: '客堂 · 张某某' },
+        { key: 'owner', label: '责任人', required: true, value: '客堂张某某' },
         { key: 'note', label: '处置要求', value: '现场加派人手，按上限分流', span: true }
       ],
       onSubmit: function (v) { toast('已指派给 ' + v.owner + '，状态：处置中'); }
@@ -810,7 +810,7 @@
       submit: '确认归档',
       fields: [
         { key: 'result', label: '处置结果', required: true, value: '已加派人手分流，峰值后回落', span: true },
-        { key: 'owner', label: '责任人', value: '客堂 · 张某某' }
+        { key: 'owner', label: '责任人', value: '客堂张某某' }
       ],
       onSubmit: function (v) { toast('已归档：' + v.result + '；处置留痕不可删除'); }
     });

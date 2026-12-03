@@ -1,4 +1,4 @@
-/* C 端 · 信众微信小程序（手机壳内） */
+/* C 端信众微信小程序（手机壳内） */
 (function () {
   var P = window.PAGES, ui = window.ui, esc = window.esc, DB = window.DB;
 
@@ -46,7 +46,7 @@
     h += '<div class="ph-home"><i></i></div>';
     h += '</div>';
     h += '</div>';
-    h += '<div class="ph-cap"><b>iPhone 18 Pro</b>6.9 英寸 · 灵动岛</div>';
+    h += '<div class="ph-cap"><b>iPhone 18 Pro</b>6.9 英寸，灵动岛</div>';
     h += '</div>';
     return h;
   }
@@ -89,7 +89,7 @@
     b += '<div class="cp">';
     b += heroBox();
     b += '<div class="cp-title">福州西禅寺</div>';
-    b += '<div class="cp-sub">省重点寺院 · 鼓楼区工业路 455 号</div>';
+    b += '<div class="cp-sub">省重点寺院，鼓楼区工业路 455 号</div>';
     b += '</div>';
 
     // 功能宫格：不设标题，两行四列一屏，超出部分左右滑动（微信小程序九宫格的做法）
@@ -124,8 +124,8 @@
     b += '</div>';
 
     b += '<div class="cp"><div class="cp-sec">近期活动<a class="cp-more" data-act="go:c-act">全部 ›</a></div>';
-    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 · 大雄宝殿前广场<br>报名 186 / 300</div></div>';
-    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">周末禅修体验（第 12 期）</div><div class="m">12-13 08:30 · 法堂<br>报名 41 / 60</div></div>';
+    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 大雄宝殿前广场<br>报名 186 / 300</div></div>';
+    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">周末禅修体验（第 12 期）</div><div class="m">12-13 08:30 法堂<br>报名 41 / 60</div></div>';
     b += '</div>';
 
 
@@ -133,7 +133,7 @@
       b += '<div class="cp"><div class="cp-real">当前身份：' + esc(window.curRole().name) + '　—　活动报名需要实名认证，入寺预约可正常使用。</div></div>';
     }
     b += '<div style="height:14px"></div>';
-    return roleHead('信众小程序 · 首页', '入寺预约 · 活动报名 · 文化展示 · 布施引导', cRoles()) + phone(null, b, { tab: 'c-home' });
+    return roleHead('信众小程序首页', '入寺预约、活动报名、文化展示、布施引导', cRoles()) + phone(null, b, { tab: 'c-home' });
   }};
 
   /* ============ 2. 入寺预约 ============ */
@@ -142,7 +142,7 @@
     if (window.APP.state.role.c === 'c-guest') {
       b += '<div class="cp"><div class="cp-empty">入寺预约需要微信授权登录<br><br>登录后可查看余量、选择时段</div>';
       b += '<button class="cp-btn" data-act="setRole:c-anon">微信授权登录</button></div>';
-      return roleHead('信众小程序 · 入寺预约', '登录后可用', cRoles()) + phone('入寺预约', b, { back: 'c-home' });
+      return roleHead('信众小程序入寺预约', '登录后可用', cRoles()) + phone('入寺预约', b, { back: 'c-home' });
     }
     b += '<div class="cp"><div class="cp-sec" style="margin-top:4px">选择日期</div>';
     b += '<div class="cp-list">';
@@ -155,8 +155,8 @@
     b += row('10:00 - 12:00', '余 60', 'toast:已选 10:00 - 12:00');
     b += '</div></div>';
     b += '<div class="cp"><button class="cp-btn" data-act="toast:预约成功，凭二维码入寺">确认预约</button>';
-    b += '<div class="cp-tip">入寺预约无需实名 · 同一手机号每日限约 1 次</div></div>';
-    return roleHead('信众小程序 · 入寺预约', '按日与时段分名额，约满即止', cRoles()) +
+    b += '<div class="cp-tip">入寺预约无需实名，同一手机号每日限约 1 次</div></div>';
+    return roleHead('信众小程序入寺预约', '按日与时段分名额，约满即止', cRoles()) +
       phone('入寺预约', b, { back: 'c-home' });
   }};
 
@@ -166,7 +166,7 @@
     if (window.APP.state.role.c === 'c-guest') {
       b += '<div class="cp"><div class="cp-empty">登录后可查看余量与分时段<br><br>入寺预约对已登录用户开放</div>';
       b += '<button class="cp-btn" data-act="setRole:c-anon">微信授权登录</button></div>';
-      return roleHead('信众小程序 · 名额与时段', '登录后可用', cRoles()) + phone('名额与时段', b, { back: 'c-home' });
+      return roleHead('信众小程序名额与时段', '登录后可用', cRoles()) + phone('名额与时段', b, { back: 'c-home' });
     }
     b += '<div class="cp"><div class="cp-sec" style="margin-top:4px">近 3 日余量</div>';
     b += '<div class="cp-bars">';
@@ -180,28 +180,28 @@
     b += '<div class="cp-li dim">13:00 - 15:00<span class="r">已约满</span></div>';
     b += '<div class="cp-li tap" data-act="toast:已选 15:00 - 17:00">15:00 - 17:00<span class="r">余 24</span></div>';
     b += '</div></div>';
-    b += '<div class="cp"><div class="cp-real">当天总量 300 人 · 单时段上限 60 人。人数接近上限会向寺院与辖区网格员双向提示。</div>';
+    b += '<div class="cp"><div class="cp-real">当天总量 300 人，单时段上限 60 人。人数接近上限会向寺院与辖区网格员双向提示。</div>';
     b += '<button class="cp-btn" data-act="toast:预约成功，凭二维码入寺">确认这个时段</button></div>';
-    return roleHead('信众小程序 · 名额与时段', '按日总量与单时段上限两级控制', cRoles()) +
+    return roleHead('信众小程序名额与时段', '按日总量与单时段上限两级控制', cRoles()) +
       phone('名额与时段', b, { back: 'c-home' });
   }};
 
-  /* ============ 4. 活动列表 · 报名 · 签到 三个阶段 ============ */
+  /* ============ 4. 活动列表、报名、签到 三个阶段 ============ */
   P['c-act'] = { plat: 'c', render: function () {
     var real = window.APP.state.role.c === 'c-real';
     var b = '';
     b += '<div class="cp"><div class="cp-sec" style="margin-top:4px">可报名</div>';
-    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 - 11:30<br>大雄宝殿前广场 · 余 114 位</div></div>';
-    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">周末禅修体验（第 12 期）</div><div class="m">12-13 08:30 - 16:00<br>法堂 · 余 19 位</div></div>';
+    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 - 11:30<br>大雄宝殿前广场，余 114 位</div></div>';
+    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">周末禅修体验（第 12 期）</div><div class="m">12-13 08:30 - 16:00<br>法堂，余 19 位</div></div>';
     b += '</div>';
-    b += '<div class="cp"><div class="cp-sec">已报名 · 待签到</div>';
+    b += '<div class="cp"><div class="cp-sec">已报名待签到</div>';
     b += '<div class="cp-li tap" data-act="go:c-checkin"><span>丙午年新春祈福法会</span><span class="r">去签到 ›</span></div>';
     b += '</div>';
     b += '<div class="cp"><div class="cp-sec">已结束</div>';
-    b += '<div class="cp-card dim"><div class="t">盂兰盆法会</div><div class="m">11-20 · 已结束</div></div>';
+    b += '<div class="cp-card dim"><div class="t">盂兰盆法会</div><div class="m">11-20 已结束</div></div>';
     b += '</div>';
     b += '<div class="cp"><div class="cp-tip">报名与签到都要求已实名。' + (real ? '' : '<span class="lnk" data-act="go:c-realname">去实名 ›</span>') + '</div></div>';
-    return roleHead('信众小程序 · 活动', '活动列表 → 报名 → 扫码签到，三个阶段在同一条链路里', cRoles()) +
+    return roleHead('信众小程序活动', '活动列表 → 报名 → 扫码签到，三个阶段在同一条链路里', cRoles()) +
       phone('活动', b, { tab: 'c-act' });
   }};
 
@@ -212,7 +212,7 @@
     b += '<div class="cp">';
     b += '<div class="cp-hero cp-hero-photo"><img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="132"><rect width="320" height="132" fill="#8b3a2f"/><circle cx="248" cy="38" r="20" fill="#e8b96a"/><path d="M0 132 L70 72 L140 132 Z" fill="#5e241c"/><path d="M96 132 L188 54 L280 132 Z" fill="#6e2b21"/><path d="M212 132 L282 80 L352 132 Z" fill="#5e241c"/></svg>') + '" alt="丙午年新春祈福法会主图"></div>';
     b += '<div class="cp-title">丙午年新春祈福法会</div>';
-    b += '<div class="cp-sub">福州西禅寺 · 大雄宝殿前广场</div>';
+    b += '<div class="cp-sub">福州西禅寺，大雄宝殿前广场</div>';
     b += '</div>';
     b += '<div class="cp"><div class="cp-list">';
     b += '<div class="cp-li">活动时间<span class="r">12-08 09:00 - 11:30</span></div>';
@@ -224,16 +224,16 @@
     b += '<div class="cp">';
     if (r === 'c-real') {
       b += '<button class="cp-btn" data-act="enroll">立即报名</button>';
-      b += '<div class="cp-tip">已实名认证 · 报名后可凭二维码入场</div>';
+      b += '<div class="cp-tip">已实名认证，报名后可凭二维码入场</div>';
     } else if (r === 'c-anon') {
       b += '<button class="cp-btn gray" data-act="needReal">立即报名</button>';
-      b += '<div class="cp-tip warn">需完成实名认证后才能报名 · <span class="lnk" data-act="go:c-realname">去实名 ›</span></div>';
+      b += '<div class="cp-tip warn">需完成实名认证后才能报名，<span class="lnk" data-act="go:c-realname">去实名 ›</span></div>';
     } else {
       b += '<button class="cp-btn gray" data-act="needReal">立即报名</button>';
-      b += '<div class="cp-tip warn">请先登录并完成实名认证 · <span class="lnk" data-act="go:c-realname">去实名 ›</span></div>';
+      b += '<div class="cp-tip warn">请先登录并完成实名认证，<span class="lnk" data-act="go:c-realname">去实名 ›</span></div>';
     }
     b += '</div>';
-    return roleHead('信众小程序 · 活动详情', '报名资格随身份自动判断', cRoles()) +
+    return roleHead('信众小程序活动详情', '报名资格随身份自动判断', cRoles()) +
       phone('活动详情', b, { back: 'c-act' });
   }};
 
@@ -243,24 +243,24 @@
     if (window.APP.state.role.c === 'c-guest') {
       b += '<div class="cp"><div class="cp-empty">扫码签到需要登录<br><br>登录后可查看待签到活动</div>';
       b += '<button class="cp-btn" data-act="setRole:c-anon">微信授权登录</button></div>';
-      return roleHead('信众小程序 · 扫码签到', '登录后可用', cRoles()) + phone('扫码签到', b, { back: 'c-home' });
+      return roleHead('信众小程序扫码签到', '登录后可用', cRoles()) + phone('扫码签到', b, { back: 'c-home' });
     }
     b += '<div class="cp"><div class="cp-sec" style="margin-top:4px">我的待签到</div>';
-    b += '<div class="cp-card"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 · 大雄宝殿前广场<br>已报名 · 待签到</div></div>';
+    b += '<div class="cp-card"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 大雄宝殿前广场<br>已报名待签到</div></div>';
     b += '</div>';
     b += '<div class="cp"><div class="cp-sec">扫码签到</div>';
     b += '<div class="cp-scan"><div class="cp-qr"></div><div class="cp-scan-t">把寺院现场二维码放进框内</div></div>';
     b += '<button class="cp-btn" data-act="checkin">模拟扫到二维码</button>';
-    b += '<div class="cp-tip">二维码 30 秒刷新一次 · 同一活动每人只计一次</div></div>';
+    b += '<div class="cp-tip">二维码 30 秒刷新一次，同一活动每人只计一次</div></div>';
     b += '<div class="cp"><div class="cp-sec">签到说明</div><div class="cp-p">签到成功后现场人数实时上报寺院与监管端；人数超过上限 90% 时自动推送提示。</div></div>';
-    return roleHead('信众小程序 · 扫码签到', '现场扫码签到，实时上报在场人数', cRoles()) +
+    return roleHead('信众小程序扫码签到', '现场扫码签到，实时上报在场人数', cRoles()) +
       phone('扫码签到', b, { back: 'c-home' });
   }};
 
   /* ============ 7. 祈福灯（仅文化展示） ============ */
   P['c-lamp'] = { plat: 'c', render: function () {
     var b = '';
-    b += '<div class="cp"><div class="cp-lamp-hd">祈福灯 · 文化展示</div>';
+    b += '<div class="cp"><div class="cp-lamp-hd">祈福灯文化展示</div>';
     b += '<div class="cp-lamp">' +
       '<div class="lm" style="left:18%"><i style="animation-delay:0s"></i><span>国泰民安</span></div>' +
       '<div class="lm" style="left:44%"><i style="animation-delay:.8s"></i><span>风调雨顺</span></div>' +
@@ -268,7 +268,7 @@
       '</div>';
     b += '<div class="cp-tip" style="text-align:left;padding:0 2px">灯为寺院文化展示，不含任何付费、打赏、排行或积分功能。</div></div>';
     b += '<div class="cp"><div class="cp-sec">关于祈福灯</div><div class="cp-p">寺院在法会期间于殿前点灯，线上仅作文化展示与介绍，供信众了解，不提供线上点灯付费服务。</div></div>';
-    return roleHead('信众小程序 · 祈福灯', '寺院文化展示内容', cRoles()) +
+    return roleHead('信众小程序祈福灯', '寺院文化展示内容', cRoles()) +
       phone('祈福灯', b, { back: 'c-home' });
   }};
 
@@ -276,7 +276,7 @@
   P['c-temple'] = { plat: 'c', render: function () {
     var t = DB.temples[0];
     var b = '';
-    b += '<div class="cp">' + heroBox() + '<div class="cp-title">' + esc(t.name) + '</div><div class="cp-sub">' + esc(t.grade) + ' · ' + esc(t.district) + '</div></div>';
+    b += '<div class="cp">' + heroBox() + '<div class="cp-title">' + esc(t.name) + '</div><div class="cp-sub">' + esc(t.grade) + '，' + esc(t.district) + '</div></div>';
     b += '<div class="cp"><div class="cp-sec">寺院简介</div><div class="cp-p">创建于唐咸通八年（867 年），福州五大禅林之一。现占地约 120 亩，有大雄宝殿、天王殿、法堂、藏经阁等建筑。</div></div>';
     b += '<div class="cp"><div class="cp-list">';
     b += '<div class="cp-li">开放时间<span class="r">07:00 - 17:00</span></div>';
@@ -287,7 +287,7 @@
     b += '<div class="cp"><div class="cp-sec">建筑与文化</div><div class="cp-list">';
     for (var i = 0; i < t.buildings.length; i++) {
       var bd = t.buildings[i];
-      b += '<div class="cp-li">' + esc(bd.name) + '<span class="r">' + esc(bd.year) + ' · ' + esc(bd.area) + '</span></div>';
+      b += '<div class="cp-li">' + esc(bd.name) + '<span class="r">' + esc(bd.year) + '，' + esc(bd.area) + '</span></div>';
     }
     b += '</div></div>';
     b += '<div class="cp"><div class="cp-sec">寺院公告</div><div class="cp-list">';
@@ -296,9 +296,9 @@
     b += '<div class="cp-li">冬季开放时间调整<span class="r">11-01</span></div>';
     b += '</div></div>';
     b += '<div class="cp"><div class="cp-sec">近期活动</div>';
-    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 · 大雄宝殿前广场</div></div>';
+    b += '<div class="cp-card tap" data-act="go:c-act-detail"><div class="t">丙午年新春祈福法会</div><div class="m">12-08 09:00 大雄宝殿前广场</div></div>';
     b += '</div>';
-    return roleHead('信众小程序 · 寺院介绍', '内容来自监管核验的寺院档案', cRoles()) +
+    return roleHead('信众小程序寺院介绍', '内容来自监管核验的寺院档案', cRoles()) +
       phone('寺院介绍', b, { back: 'c-home' });
   }};
 
@@ -307,7 +307,7 @@
     var b = '';
     b += '<div class="cp"><div class="cp-sec" style="margin-top:4px">联系方式</div><div class="cp-list">';
     b += '<div class="cp-li tap" data-act="toast:正在拨打 0591-8888 0001（示例）"><span>客堂电话</span><span class="r">0591-8888 0001 ›</span></div>';
-    b += '<div class="cp-li">客堂位置<span class="r">山门东侧 · 天王殿旁</span></div>';
+    b += '<div class="cp-li">客堂位置<span class="r">山门东侧，天王殿旁</span></div>';
     b += '<div class="cp-li">接待时间<span class="r">07:00 - 17:00</span></div>';
     b += '</div></div>';
 
@@ -320,25 +320,25 @@
 
     b += '<div class="cp"><div class="cp-real">涉及教义讲解、仪轨指导等事项，请到客堂当面咨询或致电客堂，平台不受理线上问答。</div></div>';
     b += '<div style="height:14px"></div>';
-    return roleHead('信众小程序 · 客堂咨询', '联系方式与常见问题', cRoles()) +
+    return roleHead('信众小程序客堂咨询', '联系方式与常见问题', cRoles()) +
       phone('客堂咨询', b, { back: 'c-home' });
   }};
 
   /* ============ 9. 自愿布施 ============ */
   P['c-give'] = { plat: 'c', render: function () {
     var b = '';
-    b += '<div class="cp"><div class="cp-give"><div class="g1">自愿布施 · 随喜功德</div><div class="g2">本平台不代收任何款项<br>布施直接进入寺院对公账户</div></div></div>';
-    b += '<div class="cp"><div class="cp-sec">方式一 · 银行转账</div>';
+    b += '<div class="cp"><div class="cp-give"><div class="g1">自愿布施，随喜功德</div><div class="g2">本平台不代收任何款项<br>布施直接进入寺院对公账户</div></div></div>';
+    b += '<div class="cp"><div class="cp-sec">方式一：银行转账</div>';
     b += '<div class="cp-list">';
     b += '<div class="cp-li">户名<span class="r">福州西禅寺</span></div>';
     b += '<div class="cp-li">开户行<span class="r">中国银行福州鼓楼支行</span></div>';
     b += '<div class="cp-li tap" data-act="toast:账号已复制">账号<span class="r">4188 **** 6621　复制</span></div>';
     b += '</div>';
     b += '<div class="cp-tip" style="text-align:left;margin-top:8px">长按复制账号，转账备注可填写"功德"</div></div>';
-    b += '<div class="cp"><div class="cp-sec">方式二 · 现场功德箱</div>';
+    b += '<div class="cp"><div class="cp-sec">方式二：现场功德箱</div>';
     b += '<div class="cp-p">寺院山门内设有功德箱，开放时间 07:00 - 17:00。现场布施由寺院二人以上共同开箱清点。</div></div>';
     b += '<div class="cp"><div class="cp-real"><b>合规说明：</b>依据《宗教事务条例》及宗教活动场所财务管理相关规定，本平台<b>不提供在线收款、不代收捐赠、不设网络功德箱</b>。所有布施均直接进入寺院单位银行结算账户或线下功德箱。</div></div>';
-    return roleHead('信众小程序 · 自愿布施', '自愿布施，平台不代收任何款项', cRoles()) +
+    return roleHead('信众小程序自愿布施', '自愿布施，平台不代收任何款项', cRoles()) +
       phone('自愿布施', b, { back: 'c-home' });
   }};
 
@@ -363,7 +363,7 @@
       b += '<div class="cp-li tap" data-act="go:c-receipt">2026-10-05 现场功德箱<span class="r">¥ 100.00 ›</span></div>';
       b += '</div></div>';
     }
-    return roleHead('信众小程序 · 我的记录', '查看本人的预约、报名与布施记录', cRoles()) +
+    return roleHead('信众小程序我的记录', '查看本人的预约、报名与布施记录', cRoles()) +
       phone('我的记录', b, { back: 'c-home' });
   }};
 
@@ -381,7 +381,7 @@
     b += '<div class="rfoot">本凭证由寺院根据到账信息开具，平台不代收、不代开</div>';
     b += '</div></div>';
     b += '<div class="cp"><button class="cp-btn ghost" data-act="toast:已保存到相册">保存凭证</button></div>';
-    return roleHead('信众小程序 · 捐赠凭证', '凭证由寺院根据到账信息开具', cRoles()) +
+    return roleHead('信众小程序捐赠凭证', '凭证由寺院根据到账信息开具', cRoles()) +
       phone('电子凭证', b, { back: 'c-records' });
   }};
 
@@ -409,7 +409,7 @@
       b += '<div class="cp-tip">认证通过后可报名活动、查看个人记录</div></div>';
       b += '<div class="cp"><div class="cp-real">活动报名需完成实名认证。</div></div>';
     }
-    return roleHead('信众小程序 · 实名认证', '实名信息仅用于活动报名核验', cRoles()) +
+    return roleHead('信众小程序实名认证', '实名信息仅用于活动报名核验', cRoles()) +
       phone('实名认证', b, { back: 'c-home' });
   }};
 
@@ -418,7 +418,7 @@
     var b = '';
     b += '<div class="cp"><div class="cp-sec" style="margin-top:4px">通知</div>';
     b += '<div class="cp-tl-wrap">';
-    b += tl('报名成功', '丙午年新春祈福法会 · 12-08 09:00', '<div class="cp-mini">凭二维码入场，可提前 15 分钟到</div>');
+    b += tl('报名成功', '丙午年新春祈福法会，12-08 09:00', '<div class="cp-mini">凭二维码入场，可提前 15 分钟到</div>');
     b += tl('活动即将开始', '明天 09:00 开始，记得带好身份证件', '');
     b += tl('预约提醒', '12-08 入寺预约 08:00 - 10:00，别忘记', '');
     b += tl('实名认证通过', '现在可以报名活动了', '');
@@ -428,7 +428,7 @@
     b += '<div class="cp-li">预约提醒<span class="r">已开启</span></div>';
     b += '<div class="cp-li">寺院公告<span class="r">已开启</span></div>';
     b += '</div></div>';
-    return roleHead('信众小程序 · 消息', '活动通知、预约提醒、寺院公告', cRoles()) +
+    return roleHead('信众小程序消息', '活动通知、预约提醒、寺院公告', cRoles()) +
       phone('消息', b, { tab: 'c-msg' });
   }};
 
@@ -441,14 +441,14 @@
     b += '<div class="cp-li">通知授权<span class="r">已授权</span></div>';
     b += '</div></div>';
     b += '<div class="cp"><div class="cp-sec">个人信息</div><div class="cp-list">';
-    b += '<div class="cp-li tap" data-act="go:c-realname">实名信息<span class="r">已认证 · 脱敏展示 ›</span></div>';
+    b += '<div class="cp-li tap" data-act="go:c-realname">实名信息<span class="r">已认证，脱敏展示 ›</span></div>';
     b += '<div class="cp-li tap" data-act="toast:已导出个人数据">导出我的数据<span class="r">›</span></div>';
     b += '</div></div>';
     b += '<div class="cp"><div class="cp-sec">账号</div><div class="cp-list">';
     b += '<div class="cp-li tap danger" data-act="toast:注销需二次确认，7 日内可撤销">注销账号并删除数据<span class="r">›</span></div>';
     b += '</div></div>';
     b += '<div class="cp"><div class="cp-p muted">个人信息加密存储于本地服务器，不向第三方提供；注销后 7 日内可撤销，超期删除。</div></div>';
-    return roleHead('信众小程序 · 隐私与账号', '授权管理、信息脱敏与账号注销', cRoles()) +
+    return roleHead('信众小程序隐私与账号', '授权管理、信息脱敏与账号注销', cRoles()) +
       phone('隐私与账号', b, { back: 'c-home' });
   }};
 
@@ -461,12 +461,12 @@
     b += '<div><div class="cp-uname">' + esc(window.curRole().name) + '</div><div class="cp-uphone">138****6621</div></div>';
     b += '</div></div>';
     b += '<div class="cp"><div class="cp-list">';
-    b += '<div class="cp-li tap" data-act="go:c-records"><span>我的记录</span><span class="r">预约 · 报名 · 布施 ›</span></div>';
+    b += '<div class="cp-li tap" data-act="go:c-records"><span>我的记录</span><span class="r">预约、报名、布施 ›</span></div>';
     b += '<div class="cp-li tap" data-act="go:c-realname">实名认证<span class="r"' + (real ? ' style="color:#07a854"' : '') + '>' + (real ? '已认证' : '未认证') + '</span></div>';
     b += '<div class="cp-li tap" data-act="go:c-privacy">隐私与账号<span class="r">›</span></div>';
     b += '</div></div>';
     b += '<div class="cp"><div class="cp-real"><b>隐私保护：</b>实名信息仅用于活动报名核验，加密存储于本地服务器，不向第三方提供。可随时申请注销账号并删除个人数据。</div></div>';
-    return roleHead('信众小程序 · 我的', '记录查询与隐私管理', cRoles()) +
+    return roleHead('信众小程序我的', '记录查询与隐私管理', cRoles()) +
       phone('我的', b, { tab: 'c-me' });
   }};
 })();
