@@ -10,7 +10,7 @@
 
     h += '<div class="grid g4" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">纳管寺院</div><div class="mv">' + g.templesDone + '<small>/ ' + g.temples + ' 家</small></div><div class="mh">待审核 2 家，已退回 1 家</div></div>';
-    h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + g.acts + '<small>场</small></div><div class="mh">待审核报备 3 场，进行中 5 场</div></div>';
+    h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + g.acts + '<small>场</small></div><div class="mh">待审核报备 1 场，进行中 5 场</div></div>';
     h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">其中资金类 1 条（大额异动）</div></div>';
     h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">各寺上报台账合计</div></div>';
     h += '</div>';
@@ -25,7 +25,7 @@
         '</td><td class="num">' + esc(_t.date.slice(5)) + '</td><td>' + ui.tag('待检查', 'info') +
         '</td><td class="op"><a data-act="toast:检查任务编号 JKT-CHK-' + (1000 + _i) + '">查看</a></td></tr>';
     }
-    h += '<tr><td class="strong">丙午年新春祈福法会事前报备</td><td>福州西禅寺</td><td class="num">11-25 10:12</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="go:g-act-detail">审核</a></td></tr>';
+    h += '<tr><td class="strong">药师佛圣诞祈福法会事前报备</td><td>福州西禅寺</td><td class="num">11-25 18:00</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="openGAct:6">审核</a></td></tr>';
     h += '<tr><td class="strong">福州开元寺场所档案核验</td><td>福州开元寺</td><td class="num">11-26 16:40</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="go:g-temple-detail">核验</a></td></tr>';
     h += '<tr><td class="strong">大额资金异动预警（5 万元）</td><td>福州西禅寺</td><td class="num">11-24 18:02</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="go:g-warn">处置</a></td></tr>';
     h += '<tr><td class="strong">腊八施粥民俗活动报备</td><td>福州西禅寺</td><td class="num">—</td><td>' + ui.tag('寺院未提交', 'mute') + '</td><td class="op"><a data-act="toast:已向寺院发送催办提醒">催办</a></td></tr>';
@@ -167,6 +167,29 @@
     });
   };
 
+  window.MODALS.rejectAct = function () {
+    var a = DB.activities[window.__gActIdx || 0];
+    openForm({
+      title: '退回报备',
+      submit: '确认退回',
+      fields: [
+        { key: 'reason', label: '退回原因', type: 'select', required: true, span: true,
+          opts: ['安全保障方案不完整', '活动方案与实际不符', '场所证明材料过期', '负责人承诺书缺签字'], value: '安全保障方案不完整' },
+        { key: 'mats', label: '需补充的材料', type: 'checks', required: true, span: true,
+          opts: ['活动方案', '安全保障方案', '场所证明材料', '负责人承诺书'], value: ['安全保障方案'] },
+        { key: 'note', label: '具体说明', type: 'textarea', value: '', placeholder: '写清哪份材料缺什么、要求什么时候补齐' }
+      ],
+      onSubmit: function (v) {
+        a.status = '已退回'; a.statusKey = 'reject';
+        a.rejectReason = v.reason; a.rejectMats = v.mats;
+        a.rejectAt = '2026-11-27 15:30';
+        closeModal();
+        toast('已退回，已通知寺院补充「' + (v.mats || []).join('、') + '」');
+        if (window.APP && window.APP.state.page === 'g-act-detail') window.APP.render();
+      }
+    });
+  };
+
   P['g-temple-detail'] = { plat: 'g', render: function () {
     var t = DB.temples[2];
     var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:g-temple">寺院档案核验</a> / <b>' + esc(t.name) + '</b></div>';
@@ -245,22 +268,24 @@
     h += '<table class="tbl"><thead><tr><th>活动名称</th><th>寺院</th><th>举办时间</th><th>预计人数</th><th>报备号</th><th>提交</th><th>状态</th><th></th></tr></thead><tbody>';
     for (var i = 0; i < DB.activities.length; i++) {
       var a = DB.activities[i];
-      var wait = a.id === 'ACT-2026-018';
+      var over24 = a.id === 'ACT-2026-023';
       h += '<tr><td class="strong">' + esc(a.name) + '</td><td>' + esc(a.temple) + '</td><td class="num">' + esc(a.startAt) + '</td>';
       h += '<td class="num">' + a.capacity + ' 人</td><td class="mono">' + esc(a.reportNo) + '</td>';
-      h += '<td class="num">' + esc(a.reportAt) + (wait ? ' <span class="tag tag-danger">超 24h</span>' : '') + '</td>';
+      h += '<td class="num">' + esc(a.reportAt) + (over24 ? ' <span class="tag tag-danger">超 24h</span>' : '') + '</td>';
       h += '<td>' + ui.statusTag(a.status, a.statusKey) + '</td>';
-      h += '<td class="op"><a data-act="go:g-act-detail">' + (a.statusKey === 'wait' ? '审核' : '查看') + '</a></td></tr>';
+      h += '<td class="op"><a data-act="openGAct:' + i + '">' + (a.statusKey === 'wait' ? '审核' : '查看') + '</a></td></tr>';
     }
     h += '</tbody></table></div></div>';
     return h;
   }};
 
   P['g-act-detail'] = { plat: 'g', render: function () {
-    var a = DB.activities[0];
+    var a = DB.activities[window.__gActIdx || 0];
+    var st = a.statusKey;
+    var headTag = st === 'wait' ? ui.tag('待审核', 'warn') : st === 'reject' ? ui.tag('已退回', 'danger') : ui.tag('已通过', 'ok');
+    var headBtn = st === 'wait' ? ui.btn('退回', 'modal:rejectAct') + ui.btn('审核通过', 'approveAct', 'btn-primary') : '';
     var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:g-act">活动报备审核</a> / <b>' + esc(a.name) + '</b></div>';
-    h += ui.pageHead(a.name, a.temple + '　|　报备号 ' + a.reportNo + '　|　' + ui.tag('待审核', 'warn'),
-      ui.btn('退回', 'rejectTemple') + ui.btn('审核通过', 'approveAct', 'btn-primary'));
+    h += ui.pageHead(a.name, a.temple + '　|　报备号 ' + a.reportNo + '　|　' + headTag, headBtn);
     h += '<div class="row"><div class="col-7">';
     h += '<div class="card"><div class="card-head"><h3>活动信息</h3></div><div class="card-body">';
     h += ui.kv([['活动类型', esc(a.type)], ['举办时间', esc(a.startAt) + ' ~ ' + esc(a.endAt)], ['举办地点', esc(a.place)],
@@ -278,21 +303,41 @@
     h += '<div style="font-size:13px;line-height:2.05">';
     var mats = ['活动方案', '安全保障方案', '场所证明材料', '负责人承诺书'];
     for (var mi = 0; mi < mats.length; mi++) {
-      h += '<div>✓ ' + mats[mi] + '　' + ui.tag('已上传', 'ok') + '　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开材料预览">查看</a></div>';
+      var mk = a.rejectMats && a.rejectMats.indexOf(mats[mi]) >= 0;
+      h += '<div>✓ ' + mats[mi] + '　' + (mk ? ui.tag('需补充', 'danger') : ui.tag('审查通过', 'ok')) + '　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开材料预览">查看</a></div>';
     }
     h += '</div></div></div>';
+    if (st === 'reject') {
+      h += '<div class="card"><div class="card-head"><h3>退回意见</h3></div><div class="card-body">';
+      h += ui.kv([['退回原因', esc(a.rejectReason)], ['需补充材料', esc((a.rejectMats || []).join('、'))], ['退回时间', esc(a.rejectAt)], ['报备号', '<span class="mono">' + esc(a.reportNo) + '</span>（不变）']]);
+      h += '</div></div>';
+    }
     h += '</div>';
     h += '<div class="col-5">';
-    h += '<div class="card"><div class="card-head"><h3>审核意见</h3></div><div class="card-body">';
-    h += '<div class="field"><label>审核结论</label><div style="display:flex;gap:8px;margin-bottom:10px">' +
-      '<span class="tag tag-ok" style="padding:5px 12px;cursor:pointer">通过</span>' +
-      '<span class="tag tag-danger" style="padding:5px 12px;cursor:pointer">退回补充</span></div></div>';
-    h += '<div class="field"><label>意见（退回时必填）</label><textarea class="textarea" placeholder="例：安全保障方案需补充医疗救护人员配置"></textarea></div>';
-    h += '</div></div>';
+    if (st === 'wait') {
+      h += '<div class="card"><div class="card-head"><h3>审核意见</h3></div><div class="card-body">';
+      h += '<div class="field"><label>审核结论</label><div style="display:flex;gap:8px;margin-bottom:10px">' +
+        '<span class="tag tag-ok" style="padding:5px 12px;cursor:pointer">通过</span>' +
+        '<span class="tag tag-danger" style="padding:5px 12px;cursor:pointer">退回补充</span></div></div>';
+      h += '<div class="field"><label>意见（退回时必填）</label><textarea class="textarea" placeholder="例：安全保障方案需补充医疗救护人员配置"></textarea></div>';
+      h += '</div></div>';
+    }
     h += '<div class="card"><div class="card-head"><h3>办理轨迹</h3></div><div class="card-body"><div class="timeline">';
-    h += '<div class="tl-item done"><div class="tt">寺院提交事前报备</div><div class="td">2026-11-25 10:12　释某某</div></div>';
-    h += '<div class="tl-item cur"><div class="tt">监管审核中（已等待 49 小时）</div><div class="td">当前节点</div></div>';
-    h += '<div class="tl-item"><div class="tt">寺院发布活动</div><div class="td">待完成</div></div>';
+    h += '<div class="tl-item done"><div class="tt">寺院提交事前报备</div><div class="td">' + esc(a.reportAt) + '　释某某</div></div>';
+    if (st === 'wait') {
+      h += '<div class="tl-item cur"><div class="tt">监管审核中（已等待 49 小时）</div><div class="td">当前节点</div></div>';
+      h += '<div class="tl-item"><div class="tt">寺院发布活动</div><div class="td">待完成</div></div>';
+    } else if (st === 'reject') {
+      h += '<div class="tl-item cur"><div class="tt">已退回，待寺院补充材料</div><div class="td">' + esc(a.rejectAt) + '</div></div>';
+      h += '<div class="tl-item"><div class="tt">寺院重新提交报备</div><div class="td">报备号不变</div></div>';
+    } else if (st === 'done') {
+      h += '<div class="tl-item done"><div class="tt">监管审核通过</div><div class="td">' + esc(a.reportAt) + '　' + esc(a.reviewer) + '</div></div>';
+      h += '<div class="tl-item done"><div class="tt">发布到小程序</div><div class="td">' + esc(a.publishedAt) + '</div></div>';
+      h += '<div class="tl-item done"><div class="tt">活动台账归档</div><div class="td">活动结束后 7 日归档</div></div>';
+    } else {
+      h += '<div class="tl-item done"><div class="tt">监管审核通过</div><div class="td">' + esc(a.reportAt) + '　' + esc(a.reviewer) + '</div></div>';
+      h += '<div class="tl-item cur"><div class="tt">寺院发布活动</div><div class="td">待完成</div></div>';
+    }
     h += '</div></div></div>';
     h += '</div></div>';
     return h;
@@ -385,6 +430,7 @@
     ]);
     h += '</div></div>';
     h += '<div class="card"><div class="card-head"><h3>归档材料</h3></div><div class="card-body"><div class="timeline">';
+    h += '<div class="tl-item done"><div class="tt">报备材料</div><div class="td">活动方案等 4 份，逐份审查结论留档　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开材料预览">调阅</a></div></div>';
     h += '<div class="tl-item done"><div class="tt">签到明细</div><div class="td">468 条实名签到记录，含报名时间、签到时间</div></div>';
     h += '<div class="tl-item done"><div class="tt">处置工单</div><div class="td">GD-2026-0032 人流超限告警，已加派人手分流，处置人 客堂张某某</div></div>';
     h += '<div class="tl-item done"><div class="tt">名单导出</div><div class="td">寺院端已导出报名与签到名单，CSV 留档</div></div>';

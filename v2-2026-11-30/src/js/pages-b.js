@@ -119,11 +119,12 @@
       var a = DB.activities[i];
       if (a.templeId !== 'JKT-FZ-001') continue;
       var pending = window.__actFormVariant === 'wait' && a.needReport && a.statusKey === 'wait';
-      var reportCell = pending ? ui.tag('待审核', 'warn') : (a.needReport ? (a.reportNo === '—' ? ui.tag('未提交', 'danger') : ui.tag('已通过', 'ok')) : ui.tag('无需报备', 'mute'));
+      var reportCell = pending ? ui.tag('待审核', 'warn') : a.statusKey === 'reject' ? ui.tag('已退回', 'danger') : (a.statusKey === 'wait' && a.reportNo !== '—') ? ui.tag('待审核', 'warn') : (a.needReport ? (a.reportNo === '—' ? ui.tag('未提交', 'danger') : ui.tag('已通过', 'ok')) : ui.tag('无需报备', 'mute'));
       h += '<tr><td class="strong">' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td class="num">' + esc(a.startAt) + '</td>';
       h += '<td class="num">' + a.enrolled + ' / ' + a.capacity + '</td><td>' + reportCell + '</td>';
       h += '<td>' + (pending ? ui.statusTag('待审核', 'wait') : ui.statusTag(a.status, a.statusKey)) + '</td>';
       h += '<td class="op"><a data-act="go:b-act-detail">' + (a.statusKey === 'draft' ? '编辑' : '查看') + '</a>' +
+        (a.statusKey === 'reject' ? '<a data-act="resubmitAct">补充材料</a>' : '') +
         (a.statusKey === 'ready' ? '<a data-act="publishAct">发布</a>' : '') + '</td></tr>';
     }
     h += '</tbody></table></div></div>';
@@ -168,14 +169,15 @@
         '<div class="tl-item" data-n="2"><div class="tt">报名 / 扫码签到</div></div>' +
         '<div class="tl-item" data-n="3"><div class="tt">活动台账归档</div></div>';
     var btn = document.querySelector('[data-act="reportAct"]') || document.querySelector('[data-act="publishAct"]');
-    if (btn) { btn.textContent = need ? '提交并报备' : '保存并发布'; btn.setAttribute('data-act', need ? 'reportAct' : 'publishAct'); }
+    if (btn) { var resub = window.__actFormVariant === 'resubmit'; btn.textContent = need ? (resub ? '重新提交报备' : '提交并报备') : '保存并发布'; btn.setAttribute('data-act', need ? 'reportAct' : 'publishAct'); }
   };
 
   P['b-act-new'] = { plat: 'b', render: function () {
     var no = window.__actFormVariant === 'no';
+    var resub = window.__actFormVariant === 'resubmit';
     var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:b-act">活动与法会</a> / <b>新建活动</b></div>';
     h += ui.pageHead('新建活动', '',
-      ui.btn('存草稿', 'toast:已保存为草稿') + (no ? ui.btn('保存并发布', 'publishAct', 'btn-primary') : ui.btn('提交并报备', 'reportAct', 'btn-primary')));
+      ui.btn('存草稿', 'toast:已保存为草稿') + (no ? ui.btn('保存并发布', 'publishAct', 'btn-primary') : (resub ? ui.btn('重新提交报备', 'reportAct', 'btn-primary') : ui.btn('提交并报备', 'reportAct', 'btn-primary'))));
     h += '<div class="row"><div class="col-7">';
     h += '<div class="card"><div class="card-head"><h3>活动信息</h3></div><div class="card-body"><div class="form" id="actNewForm">';
     h += '<div class="field"><label>活动名称<span class="req">*</span></label><input class="input" value="' + (no ? '每周诵经共修' : '丙午年新春祈福法会') + '"></div>';
@@ -815,6 +817,13 @@
       h += '<tr><td class="strong">' + rows[i][0] + '</td><td>' + ui.tag('已实名', 'ok') + '</td><td class="num">' + rows[i][1] + '</td><td class="num">' + rows[i][2] + '</td><td>' + ui.tag('已签到', 'ok') + '</td></tr>';
     }
     h += '</tbody></table></div></div>';
+    h += '<div class="card"><div class="card-head"><h3>报备材料</h3></div><div class="card-body">';
+    h += '<div style="font-size:13px;line-height:2.05">';
+    var mats = ['活动方案', '安全保障方案', '场所证明材料', '负责人承诺书'];
+    for (var mi = 0; mi < mats.length; mi++) {
+      h += '<div>✓ ' + mats[mi] + '　' + ui.tag('审查通过', 'ok') + '　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开材料预览">查看</a></div>';
+    }
+    h += '</div></div></div>';
     return h;
   }};
 

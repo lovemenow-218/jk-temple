@@ -478,6 +478,16 @@
       doExport(v.indexOf('exportX:') === 0 ? v.slice(8) : '');
       return;
     }
+    if (v.indexOf('openGAct:') === 0) { window.__gActIdx = parseInt(v.slice(9), 10) || 0; go('g-act-detail'); return; }
+    if (v === 'resubmitAct') { window.__actFormVariant = 'resubmit'; go('b-act-new'); return; }
+    if (v === 'approveAct') {
+      var ga = DB.activities[window.__gActIdx || 0];
+      ga.status = '待发布'; ga.statusKey = 'ready';
+      if (!ga.reviewer || ga.reviewer === '—') ga.reviewer = '鼓楼区民宗局 王某某';
+      if (window.APP && window.APP.state.page === 'g-act-detail') window.APP.render();
+      toast(REACTIONS.approveAct);
+      return;
+    }
     if (REACTIONS[v]) { toast(REACTIONS[v]); return; }
     toast('该操作暂不可用');
   }
@@ -624,6 +634,13 @@
   function fieldHTML(f) {
     var req = f.required ? '<i>*</i>' : '';
     var id = 'f_' + f.key;
+    if (f.type === 'checks') {
+      var cb = '';
+      for (var ci = 0; ci < (f.opts || []).length; ci++) {
+        cb += '<label style="display:inline-flex;align-items:center;gap:6px;font-weight:normal"><input type="checkbox" name="f_' + f.key + '" value="' + esc(f.opts[ci]) + '"' + ((f.value || []).indexOf(f.opts[ci]) >= 0 ? ' checked' : '') + '> ' + esc(f.opts[ci]) + '</label>';
+      }
+      return '<div class="form-item" style="flex:1 0 100%"><label>' + f.label + req + '</label><div style="display:flex;gap:14px;flex-wrap:wrap;padding:6px 0">' + cb + '</div></div>';
+    }
     if (f.type === 'select') {
       var op = '';
       for (var i = 0; i < (f.opts || []).length; i++) {
@@ -667,6 +684,14 @@
         var vals = {}, bad = null;
         for (var k = 0; k < cfg.fields.length; k++) {
           var fd = cfg.fields[k];
+          if (fd.type === 'checks') {
+            var cbs = mask.querySelectorAll('input[name="f_' + fd.key + '"]:checked');
+            var arr = [];
+            for (var cc = 0; cc < cbs.length; cc++) arr.push(cbs[cc].value);
+            if (fd.required && !arr.length) { if (!bad) bad = fd.label; }
+            vals[fd.key] = arr;
+            continue;
+          }
           var elx = mask.querySelector('#f_' + fd.key);
           if (!elx) continue;
           var v = elx.value.trim();

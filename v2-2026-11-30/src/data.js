@@ -117,6 +117,23 @@ window.DB = {
       needReport: true, status: '已结束', statusKey: 'done',
       reportNo: 'BA-2026-0987', reportAt: '2026-11-10 09:30', reviewer: '晋安区民宗局 张某某',
       publishedAt: '2026-11-11 10:00', desc: '人流峰值 468 人，未超 500 人上限，现场无异常。', enrolled: 468
+    },
+    {
+      id: 'ACT-2026-022', name: '冬至祭祖普佛法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      type: '法会', startAt: '2026-12-21 09:00', endAt: '2026-12-21 11:00',
+      place: '大雄宝殿前广场', capacity: 200, signed: 0,
+      needReport: true, status: '已退回', statusKey: 'reject',
+      reportNo: 'BA-2026-1121', reportAt: '2026-11-28 15:20', reviewer: '鼓楼区民宗局 王某某',
+      rejectReason: '安全保障方案未包含医疗救护配置', rejectMats: ['安全保障方案'], rejectAt: '2026-11-29 10:05',
+      publishedAt: '—', desc: '冬至祭祖普佛，需事前报备。', enrolled: 0
+    },
+    {
+      id: 'ACT-2026-023', name: '药师佛圣诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      type: '法会', startAt: '2026-12-28 09:00', endAt: '2026-12-28 11:30',
+      place: '大雄宝殿前广场', capacity: 300, signed: 0,
+      needReport: true, status: '待审核', statusKey: 'wait',
+      reportNo: 'BA-2026-1128', reportAt: '2026-11-25 18:00', reviewer: '—',
+      publishedAt: '—', desc: '药师佛圣诞祈福法会，预计 300 人。', enrolled: 0
     }
   ],
 
