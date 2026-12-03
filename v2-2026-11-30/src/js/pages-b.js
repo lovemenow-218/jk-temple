@@ -159,14 +159,14 @@
       '<div>场所为<b>' + esc(place) + '</b>（' + (place === '法堂' ? '室内固定场所' : '室外公共区域') + '）</div>';
     var tl = document.querySelector('#actFlowTl');
     if (tl) tl.innerHTML = need
-      ? '<div class="tl-item cur"><div class="tt">① 提交事前报备</div><div class="td">当前</div></div>' +
-        '<div class="tl-item"><div class="tt">② 民宗局审核</div><div class="td">一般 1-3 个工作日</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 发布到小程序</div><div class="td">审核通过后自动解锁</div></div>' +
-        '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>' +
-        '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div><div class="td">结束后自动生成</div></div>'
-      : '<div class="tl-item cur"><div class="tt">① 保存并发布</div><div class="td">当前</div></div>' +
-        '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+      ? '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>' +
+        '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>' +
+        '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>' +
+        '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>' +
+        '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>'
+      : '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>' +
+        '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>' +
+        '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
     var btn = document.querySelector('[data-act="reportAct"]') || document.querySelector('[data-act="publishAct"]');
     if (btn) { btn.textContent = need ? '提交并报备' : '保存并发布'; btn.setAttribute('data-act', need ? 'reportAct' : 'publishAct'); }
   };
@@ -174,7 +174,7 @@
   P['b-act-new'] = { plat: 'b', render: function () {
     var no = window.__actFormVariant === 'no';
     var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:b-act">活动与法会</a> / <b>新建活动</b></div>';
-    h += ui.pageHead('新建活动', '填写后系统自动判断是否需要事前报备',
+    h += ui.pageHead('新建活动', '',
       ui.btn('存草稿', 'toast:已保存为草稿') + (no ? ui.btn('保存并发布', 'publishAct', 'btn-primary') : ui.btn('提交并报备', 'reportAct', 'btn-primary')));
     h += '<div class="row"><div class="col-7">';
     h += '<div class="card"><div class="card-head"><h3>活动信息</h3></div><div class="card-body"><div class="form" id="actNewForm">';
@@ -194,7 +194,7 @@
     h += '<div class="field"><label>活动内容</label><textarea class="textarea">' + (no ? '每周诵经共修，信众随喜参加，不对外招募。' : '礼《药师宝忏》，祈愿国泰民安、风调雨顺。') + '</textarea></div>';
     h += '<div class="field"><label>活动主图</label><div class="uprow"><div class="upthumb">' +
       '<img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="68"><rect width="120" height="68" fill="#8b3a2f"/><circle cx="86" cy="24" r="12" fill="#e8b96a"/><path d="M0 68 L26 38 L52 68 Z" fill="#5e241c"/><path d="M38 68 L68 30 L98 68 Z" fill="#6e2b21"/><path d="M78 68 L104 42 L130 68 Z" fill="#5e241c"/></svg>') + '" alt="活动主图"></div>' +
-      '<div class="upmeta"><span class="tag tag-ok">已上传主图</span><div class="tip">建议 16:9，不超过 2MB，支持 jpg/png；不传则按活动类型使用默认图</div>' +
+      '<div class="upmeta"><span class="tag tag-ok">已上传主图</span><div class="tip">建议 16:9，不超过 2MB，支持 jpg/png</div>' +
       '<div class="upops"><button class="btn btn-sm" data-act="toast:已打开图片选择">更换图片</button><button class="btn btn-sm" data-act="toast:已移除主图，将使用默认图">移除</button></div></div></div></div>';
     h += '</div></div></div>';
 
@@ -221,15 +221,15 @@
     h += '</div></div>';
     h += '<div class="card"><div class="card-head"><h3>流程预览</h3></div><div class="card-body"><div class="timeline" id="actFlowTl">';
     if (no) {
-      h += '<div class="tl-item cur"><div class="tt">① 保存并发布</div><div class="td">当前</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+      h += '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>';
+      h += '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
     } else {
-      h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div><div class="td">当前</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 民宗局审核</div><div class="td">一般 1-3 个工作日</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div><div class="td">审核通过后自动解锁</div></div>';
-      h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>';
-      h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+      h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>';
+      h += '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>';
+      h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>';
+      h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>';
     }
     h += '</div></div></div>';
     h += '</div></div>';

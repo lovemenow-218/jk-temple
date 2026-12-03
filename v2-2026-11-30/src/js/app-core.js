@@ -466,6 +466,14 @@
 
   function handleAct(v, node) {
     if (v.indexOf('modal:') === 0) { openActModal(v.slice(6), node); return; }
+    if (v === 'lampEdit') { window.__lampEdit = 1; go('c-lamp-write'); return; }
+    if (v === 'lampSubmit') {
+      var ed = window.__lampEdit === 1;
+      window.__lampEdit = 0;
+      toast(ed ? '心愿已修改，殿前祈福屏同步更新' : '心愿已写上，殿前祈福屏同步展示');
+      go('c-lamp');
+      return;
+    }
     if (v === 'exportX' || v.indexOf('exportX:') === 0) {
       doExport(v.indexOf('exportX:') === 0 ? v.slice(8) : '');
       return;

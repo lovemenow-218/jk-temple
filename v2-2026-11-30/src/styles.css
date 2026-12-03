@@ -268,7 +268,7 @@ body.anno-on .anno{display:block}
 
 /* ---------- 手机壳：iPhone 18 Pro 机型模拟 ---------- */
 .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;padding:6px 0 10px}
-.phone{width:412px;flex:0 0 412px;position:relative;padding:11px;border-radius:56px;
+.phone{width:375px;flex:0 0 375px;position:relative;padding:11px;border-radius:52px;
   background:linear-gradient(148deg,#eceef0 0%,#c2c6cd 9%,#8b9099 24%,#585d66 40%,#383d45 54%,#5e646d 69%,#a8adb5 82%,#dcdfe3 92%,#8f949c 100%);
   box-shadow:0 26px 54px rgba(12,18,28,.30),0 3px 8px rgba(12,18,28,.20),inset 0 0 1px rgba(255,255,255,.7)}
 .phone::after{content:"";position:absolute;inset:4px;border-radius:52px;border:1px solid rgba(255,255,255,.24);pointer-events:none}
@@ -484,7 +484,7 @@ textarea.inp{height:auto;padding:8px 10px;resize:vertical;line-height:1.6}
 .a-cap{font-size:12.5px;color:var(--t2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
 .a-cap b{display:inline-block;background:#1d2129;color:#fff;border-radius:5px;padding:1px 7px;font-size:11.5px;letter-spacing:.5px}
 .a-frame{border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(20,30,50,.07)}
-.a-frame.c{width:434px;max-width:100%;border:0;background:transparent;overflow:visible}
+.a-frame.c{width:397px;max-width:100%;border:0;background:transparent;overflow:visible}
 .a-frame.c .a-view{overflow:visible}
 .a-bbar{height:26px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#eef0f3;border-bottom:1px solid var(--line)}
 .a-bbar i{width:8px;height:8px;border-radius:50%;background:#d3d7de;display:block}
@@ -493,9 +493,9 @@ textarea.inp{height:auto;padding:8px 10px;resize:vertical;line-height:1.6}
 .a-view{position:relative;overflow:hidden;background:#f2f3f5}
 .a-frame.c .a-view{border-radius:0;background:transparent}
 .a-mock{width:1440px;transform-origin:top left;pointer-events:none;position:relative;background:#f2f3f5}
-.a-mock.mk-c{width:434px;background:transparent;padding:0}
+.a-mock.mk-c{width:397px;background:transparent;padding:0}
 .a-mock.mk-c .phone-wrap{padding:0;gap:0}
-.a-mock.mk-c .phone{width:412px;flex:0 0 412px}
+.a-mock.mk-c .phone{width:375px;flex:0 0 375px}
 .a-mock.mk-c .ph-body{height:auto;max-height:none;overflow:visible}
 .a-mock.mk-c .ph-tabbar{position:static}
 .a-mock.mk-c .ph-key{display:none}
@@ -634,7 +634,7 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .fstep .fbody.c{grid-template-columns:434px minmax(0,1fr)}
 .fstep .fshot{position:relative}
 .fstep .a-frame{width:100%}
-.fstep .fbody.c .a-frame.c{width:434px}
+.fstep .fbody.c .a-frame.c{width:397px}
 .fstep .a-notes{padding-top:0}
 .fstep .a-note.on{display:flex}
 .fstep .a-note{display:none}
@@ -646,7 +646,7 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .fbtn.primary:hover{background:#2b3138}
 @media (max-width:1180px){
   .fstep .fbody,.fstep .fbody.c{grid-template-columns:1fr}
-  .fstep .fbody.c .a-frame.c{width:100%;max-width:434px}
+  .fstep .fbody.c .a-frame.c{width:100%;max-width:397px}
   .flow-page{grid-template-columns:1fr}
   .flow-nav{position:static;max-height:none}
   .fn-list{display:flex;flex-wrap:wrap;gap:4px}
@@ -685,6 +685,33 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   animation:lampFlicker 2.6s ease-in-out infinite}
 .cp-lamp .lm span{position:absolute;bottom:6px;left:-14px;width:62px;font-size:10px;color:rgba(255,225,190,.78);letter-spacing:1px}
 @keyframes lampFlicker{0%,100%{opacity:.75;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+/* 锦书心愿：灯墙加大 + 飘屏（模拟殿前电子屏同步） */
+.cp-lamp-lg{height:238px}
+.cp-lamp-lg .lm{top:34px;bottom:88px}
+.cp-lamp-lg .lm span{bottom:auto;top:30px;left:50%;margin-left:-31px}
+.cp-drift{position:absolute;left:0;right:0;bottom:10px;overflow:hidden}
+.dt-row{display:flex;gap:10px;width:max-content;white-space:nowrap;animation:dtMove 15s linear infinite;margin-bottom:7px}
+.dt-row.r2{animation-duration:21s;animation-delay:-8s}
+.dt{display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border-radius:15px;
+  background:rgba(255,214,140,.13);border:1px solid rgba(255,200,120,.28);color:#ffe3b0;font-size:11px;letter-spacing:1px}
+.dt i{font-style:normal;font-size:9px;color:#ffc07a;border:1px solid rgba(255,192,122,.5);border-radius:8px;padding:0 6px}
+@keyframes dtMove{from{transform:translateX(397px)}to{transform:translateX(-100%)}}
+.cp-lamp-bar{display:flex;align-items:center;justify-content:space-between;padding:0 2px;margin-bottom:10px}
+.cp-lamp-tt{font-size:13px;font-weight:600;color:#2c3036}
+.cp-lamp-ops{display:flex;gap:10px;padding:0 2px;margin-bottom:2px}
+.cp-lamp-ops .cp-btn{flex:1;width:auto}
+.cp-lamp-txt{width:100%;box-sizing:border-box;border:1px solid #e5e7ea;border-radius:10px;padding:10px 12px;
+  font-size:13px;color:#2c3036;resize:none;font-family:inherit;line-height:1.7;min-height:76px}
+.cp-lamp-cnt{font-size:10.5px;color:#a8adb4;margin-top:6px}
+.cp-sign{display:flex;gap:10px;padding:0 2px}
+.cp-sign-it{flex:1;border:1.5px solid #e8e8ea;border-radius:10px;padding:10px 12px;background:#fff}
+.cp-sign-it.on{border-color:#c0392b;background:#fdf3f1}
+.cp-sign-it b{display:block;font-size:13px;color:#2c3036;font-weight:600}
+.cp-sign-it span{display:block;font-size:11px;color:#8b9096;margin-top:2px}
+.cp-lamp-mine{background:#fff;border:1px solid #f0f2f4;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.cp-lamp-mine .mtxt{font-size:13.5px;color:#2c3036;line-height:1.6}
+.cp-lamp-mine .mmeta{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11px;color:#8b9096}
+.cp-lamp-mine .mmeta .lnk{margin-left:auto;color:#c0392b;cursor:pointer;font-size:11.5px}
 .cp-receipt{background:#fff;border:1px solid #f2d8d2;border-radius:12px;padding:16px 14px;position:relative}
 .cp-receipt::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:8px;
   background:radial-gradient(circle at 6px -2px,transparent 6px,#fff 7px) repeat-x;background-size:12px 8px}

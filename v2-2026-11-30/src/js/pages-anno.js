@@ -442,7 +442,7 @@
 
   function drawBox(row, view, mock, notes) {
     var phone = view.getAttribute('data-w') === 'phone';
-    var mockW = phone ? 434 : 1440;
+    var mockW = phone ? 397 : 1440;
     var scale = view.clientWidth / mockW;
     if (!scale || scale <= 0) scale = 1;
     mock.style.transform = 'scale(' + scale + ')';

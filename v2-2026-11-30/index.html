@@ -275,7 +275,7 @@ body.anno-on .anno{display:block}
 
 /* ---------- 手机壳：iPhone 18 Pro 机型模拟 ---------- */
 .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;padding:6px 0 10px}
-.phone{width:412px;flex:0 0 412px;position:relative;padding:11px;border-radius:56px;
+.phone{width:375px;flex:0 0 375px;position:relative;padding:11px;border-radius:52px;
   background:linear-gradient(148deg,#eceef0 0%,#c2c6cd 9%,#8b9099 24%,#585d66 40%,#383d45 54%,#5e646d 69%,#a8adb5 82%,#dcdfe3 92%,#8f949c 100%);
   box-shadow:0 26px 54px rgba(12,18,28,.30),0 3px 8px rgba(12,18,28,.20),inset 0 0 1px rgba(255,255,255,.7)}
 .phone::after{content:"";position:absolute;inset:4px;border-radius:52px;border:1px solid rgba(255,255,255,.24);pointer-events:none}
@@ -491,7 +491,7 @@ textarea.inp{height:auto;padding:8px 10px;resize:vertical;line-height:1.6}
 .a-cap{font-size:12.5px;color:var(--t2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
 .a-cap b{display:inline-block;background:#1d2129;color:#fff;border-radius:5px;padding:1px 7px;font-size:11.5px;letter-spacing:.5px}
 .a-frame{border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(20,30,50,.07)}
-.a-frame.c{width:434px;max-width:100%;border:0;background:transparent;overflow:visible}
+.a-frame.c{width:397px;max-width:100%;border:0;background:transparent;overflow:visible}
 .a-frame.c .a-view{overflow:visible}
 .a-bbar{height:26px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#eef0f3;border-bottom:1px solid var(--line)}
 .a-bbar i{width:8px;height:8px;border-radius:50%;background:#d3d7de;display:block}
@@ -500,9 +500,9 @@ textarea.inp{height:auto;padding:8px 10px;resize:vertical;line-height:1.6}
 .a-view{position:relative;overflow:hidden;background:#f2f3f5}
 .a-frame.c .a-view{border-radius:0;background:transparent}
 .a-mock{width:1440px;transform-origin:top left;pointer-events:none;position:relative;background:#f2f3f5}
-.a-mock.mk-c{width:434px;background:transparent;padding:0}
+.a-mock.mk-c{width:397px;background:transparent;padding:0}
 .a-mock.mk-c .phone-wrap{padding:0;gap:0}
-.a-mock.mk-c .phone{width:412px;flex:0 0 412px}
+.a-mock.mk-c .phone{width:375px;flex:0 0 375px}
 .a-mock.mk-c .ph-body{height:auto;max-height:none;overflow:visible}
 .a-mock.mk-c .ph-tabbar{position:static}
 .a-mock.mk-c .ph-key{display:none}
@@ -641,7 +641,7 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .fstep .fbody.c{grid-template-columns:434px minmax(0,1fr)}
 .fstep .fshot{position:relative}
 .fstep .a-frame{width:100%}
-.fstep .fbody.c .a-frame.c{width:434px}
+.fstep .fbody.c .a-frame.c{width:397px}
 .fstep .a-notes{padding-top:0}
 .fstep .a-note.on{display:flex}
 .fstep .a-note{display:none}
@@ -653,7 +653,7 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .fbtn.primary:hover{background:#2b3138}
 @media (max-width:1180px){
   .fstep .fbody,.fstep .fbody.c{grid-template-columns:1fr}
-  .fstep .fbody.c .a-frame.c{width:100%;max-width:434px}
+  .fstep .fbody.c .a-frame.c{width:100%;max-width:397px}
   .flow-page{grid-template-columns:1fr}
   .flow-nav{position:static;max-height:none}
   .fn-list{display:flex;flex-wrap:wrap;gap:4px}
@@ -692,6 +692,33 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   animation:lampFlicker 2.6s ease-in-out infinite}
 .cp-lamp .lm span{position:absolute;bottom:6px;left:-14px;width:62px;font-size:10px;color:rgba(255,225,190,.78);letter-spacing:1px}
 @keyframes lampFlicker{0%,100%{opacity:.75;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+/* 锦书心愿：灯墙加大 + 飘屏（模拟殿前电子屏同步） */
+.cp-lamp-lg{height:238px}
+.cp-lamp-lg .lm{top:34px;bottom:88px}
+.cp-lamp-lg .lm span{bottom:auto;top:30px;left:50%;margin-left:-31px}
+.cp-drift{position:absolute;left:0;right:0;bottom:10px;overflow:hidden}
+.dt-row{display:flex;gap:10px;width:max-content;white-space:nowrap;animation:dtMove 15s linear infinite;margin-bottom:7px}
+.dt-row.r2{animation-duration:21s;animation-delay:-8s}
+.dt{display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border-radius:15px;
+  background:rgba(255,214,140,.13);border:1px solid rgba(255,200,120,.28);color:#ffe3b0;font-size:11px;letter-spacing:1px}
+.dt i{font-style:normal;font-size:9px;color:#ffc07a;border:1px solid rgba(255,192,122,.5);border-radius:8px;padding:0 6px}
+@keyframes dtMove{from{transform:translateX(397px)}to{transform:translateX(-100%)}}
+.cp-lamp-bar{display:flex;align-items:center;justify-content:space-between;padding:0 2px;margin-bottom:10px}
+.cp-lamp-tt{font-size:13px;font-weight:600;color:#2c3036}
+.cp-lamp-ops{display:flex;gap:10px;padding:0 2px;margin-bottom:2px}
+.cp-lamp-ops .cp-btn{flex:1;width:auto}
+.cp-lamp-txt{width:100%;box-sizing:border-box;border:1px solid #e5e7ea;border-radius:10px;padding:10px 12px;
+  font-size:13px;color:#2c3036;resize:none;font-family:inherit;line-height:1.7;min-height:76px}
+.cp-lamp-cnt{font-size:10.5px;color:#a8adb4;margin-top:6px}
+.cp-sign{display:flex;gap:10px;padding:0 2px}
+.cp-sign-it{flex:1;border:1.5px solid #e8e8ea;border-radius:10px;padding:10px 12px;background:#fff}
+.cp-sign-it.on{border-color:#c0392b;background:#fdf3f1}
+.cp-sign-it b{display:block;font-size:13px;color:#2c3036;font-weight:600}
+.cp-sign-it span{display:block;font-size:11px;color:#8b9096;margin-top:2px}
+.cp-lamp-mine{background:#fff;border:1px solid #f0f2f4;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.cp-lamp-mine .mtxt{font-size:13.5px;color:#2c3036;line-height:1.6}
+.cp-lamp-mine .mmeta{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11px;color:#8b9096}
+.cp-lamp-mine .mmeta .lnk{margin-left:auto;color:#c0392b;cursor:pointer;font-size:11.5px}
 .cp-receipt{background:#fff;border:1px solid #f2d8d2;border-radius:12px;padding:16px 14px;position:relative}
 .cp-receipt::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:8px;
   background:radial-gradient(circle at 6px -2px,transparent 6px,#fff 7px) repeat-x;background-size:12px 8px}
@@ -1431,6 +1458,14 @@ window.DB = {
 
   function handleAct(v, node) {
     if (v.indexOf('modal:') === 0) { openActModal(v.slice(6), node); return; }
+    if (v === 'lampEdit') { window.__lampEdit = 1; go('c-lamp-write'); return; }
+    if (v === 'lampSubmit') {
+      var ed = window.__lampEdit === 1;
+      window.__lampEdit = 0;
+      toast(ed ? '心愿已修改，殿前祈福屏同步更新' : '心愿已写上，殿前祈福屏同步展示');
+      go('c-lamp');
+      return;
+    }
     if (v === 'exportX' || v.indexOf('exportX:') === 0) {
       doExport(v.indexOf('exportX:') === 0 ? v.slice(8) : '');
       return;
@@ -2385,14 +2420,14 @@ window.DB = {
       '<div>场所为<b>' + esc(place) + '</b>（' + (place === '法堂' ? '室内固定场所' : '室外公共区域') + '）</div>';
     var tl = document.querySelector('#actFlowTl');
     if (tl) tl.innerHTML = need
-      ? '<div class="tl-item cur"><div class="tt">① 提交事前报备</div><div class="td">当前</div></div>' +
-        '<div class="tl-item"><div class="tt">② 民宗局审核</div><div class="td">一般 1-3 个工作日</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 发布到小程序</div><div class="td">审核通过后自动解锁</div></div>' +
-        '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>' +
-        '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div><div class="td">结束后自动生成</div></div>'
-      : '<div class="tl-item cur"><div class="tt">① 保存并发布</div><div class="td">当前</div></div>' +
-        '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>' +
-        '<div class="tl-item"><div class="tt">③ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+      ? '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>' +
+        '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>' +
+        '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>' +
+        '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>' +
+        '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>'
+      : '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>' +
+        '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>' +
+        '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
     var btn = document.querySelector('[data-act="reportAct"]') || document.querySelector('[data-act="publishAct"]');
     if (btn) { btn.textContent = need ? '提交并报备' : '保存并发布'; btn.setAttribute('data-act', need ? 'reportAct' : 'publishAct'); }
   };
@@ -2400,7 +2435,7 @@ window.DB = {
   P['b-act-new'] = { plat: 'b', render: function () {
     var no = window.__actFormVariant === 'no';
     var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:b-act">活动与法会</a> / <b>新建活动</b></div>';
-    h += ui.pageHead('新建活动', '填写后系统自动判断是否需要事前报备',
+    h += ui.pageHead('新建活动', '',
       ui.btn('存草稿', 'toast:已保存为草稿') + (no ? ui.btn('保存并发布', 'publishAct', 'btn-primary') : ui.btn('提交并报备', 'reportAct', 'btn-primary')));
     h += '<div class="row"><div class="col-7">';
     h += '<div class="card"><div class="card-head"><h3>活动信息</h3></div><div class="card-body"><div class="form" id="actNewForm">';
@@ -2420,7 +2455,7 @@ window.DB = {
     h += '<div class="field"><label>活动内容</label><textarea class="textarea">' + (no ? '每周诵经共修，信众随喜参加，不对外招募。' : '礼《药师宝忏》，祈愿国泰民安、风调雨顺。') + '</textarea></div>';
     h += '<div class="field"><label>活动主图</label><div class="uprow"><div class="upthumb">' +
       '<img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="68"><rect width="120" height="68" fill="#8b3a2f"/><circle cx="86" cy="24" r="12" fill="#e8b96a"/><path d="M0 68 L26 38 L52 68 Z" fill="#5e241c"/><path d="M38 68 L68 30 L98 68 Z" fill="#6e2b21"/><path d="M78 68 L104 42 L130 68 Z" fill="#5e241c"/></svg>') + '" alt="活动主图"></div>' +
-      '<div class="upmeta"><span class="tag tag-ok">已上传主图</span><div class="tip">建议 16:9，不超过 2MB，支持 jpg/png；不传则按活动类型使用默认图</div>' +
+      '<div class="upmeta"><span class="tag tag-ok">已上传主图</span><div class="tip">建议 16:9，不超过 2MB，支持 jpg/png</div>' +
       '<div class="upops"><button class="btn btn-sm" data-act="toast:已打开图片选择">更换图片</button><button class="btn btn-sm" data-act="toast:已移除主图，将使用默认图">移除</button></div></div></div></div>';
     h += '</div></div></div>';
 
@@ -2447,15 +2482,15 @@ window.DB = {
     h += '</div></div>';
     h += '<div class="card"><div class="card-head"><h3>流程预览</h3></div><div class="card-body"><div class="timeline" id="actFlowTl">';
     if (no) {
-      h += '<div class="tl-item cur"><div class="tt">① 保存并发布</div><div class="td">当前</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+      h += '<div class="tl-item cur"><div class="tt">① 保存并发布</div></div>';
+      h += '<div class="tl-item"><div class="tt">② 报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item"><div class="tt">③ 活动台账归档</div></div>';
     } else {
-      h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div><div class="td">当前</div></div>';
-      h += '<div class="tl-item"><div class="tt">② 民宗局审核</div><div class="td">一般 1-3 个工作日</div></div>';
-      h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div><div class="td">审核通过后自动解锁</div></div>';
-      h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div><div class="td">实时人数上报</div></div>';
-      h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div><div class="td">结束后自动生成</div></div>';
+      h += '<div class="tl-item cur"><div class="tt">① 提交事前报备</div></div>';
+      h += '<div class="tl-item"><div class="tt">② 民宗局审核</div></div>';
+      h += '<div class="tl-item"><div class="tt">③ 发布到小程序</div></div>';
+      h += '<div class="tl-item"><div class="tt">④ 报名 / 扫码签到</div></div>';
+      h += '<div class="tl-item"><div class="tt">⑤ 活动台账归档</div></div>';
     }
     h += '</div></div></div>';
     h += '</div></div>';
@@ -3354,16 +3389,68 @@ window.DB = {
   /* ============ 7. 祈福灯（仅文化展示） ============ */
   P['c-lamp'] = { plat: 'c', render: function () {
     var b = '';
-    b += '<div class="cp"><div class="cp-lamp-hd">祈福灯文化展示</div>';
-    b += '<div class="cp-lamp">' +
-      '<div class="lm" style="left:18%"><i style="animation-delay:0s"></i><span>国泰民安</span></div>' +
-      '<div class="lm" style="left:44%"><i style="animation-delay:.8s"></i><span>风调雨顺</span></div>' +
-      '<div class="lm" style="left:70%"><i style="animation-delay:1.6s"></i><span>阖家安康</span></div>' +
+    b += '<div class="cp"><div class="cp-lamp-hd">祈福灯 · 锦书心愿</div>';
+    b += '<div class="cp-lamp cp-lamp-lg">' +
+      '<div class="lm" style="left:7%"><i style="animation-delay:0s"></i><span>国泰民安</span></div>' +
+      '<div class="lm" style="left:29%"><i style="animation-delay:.7s"></i><span>风调雨顺</span></div>' +
+      '<div class="lm" style="left:51%"><i style="animation-delay:1.4s"></i><span>阖家安康</span></div>' +
+      '<div class="lm" style="left:73%"><i style="animation-delay:2.1s"></i><span>诸事顺遂</span></div>' +
+      '<div class="cp-drift"><div class="dt-row">' +
+        '<span class="dt">愿家人身体健康<i>线下</i></span>' +
+        '<span class="dt">愿考生金榜题名</span>' +
+        '<span class="dt">愿母亲早日康复<i>线下</i></span>' +
+        '<span class="dt">愿岁岁常安</span>' +
+      '</div><div class="dt-row r2">' +
+        '<span class="dt">愿事业顺遂</span>' +
+        '<span class="dt">愿新生儿平安长大<i>线下</i></span>' +
+        '<span class="dt">愿全家和睦</span>' +
+        '<span class="dt">愿旅途平安<i>线下</i></span>' +
+      '</div></div>';
+    b += '</div>';
+    b += '<div class="cp-lamp-bar"><span class="cp-lamp-tt">心愿灯墙</span><span class="tag tag-ok">殿前电子屏同步</span></div>';
+    b += '<div class="cp-lamp-ops">' +
+      '<button class="cp-btn" data-act="go:c-lamp-write">写心愿</button>' +
+      '<button class="cp-btn gray" data-act="go:c-lamp-mine">我的心愿</button>' +
       '</div>';
     b += '<div class="cp-tip" style="text-align:left;padding:0 2px">灯为寺院文化展示，不含任何付费、打赏、排行或积分功能。</div></div>';
     b += '<div class="cp"><div class="cp-sec">关于祈福灯</div><div class="cp-p">寺院在法会期间于殿前点灯，线上仅作文化展示与介绍，供信众了解，不提供线上点灯付费服务。</div></div>';
-    return roleHead('信众小程序祈福灯', '寺院文化展示内容', cRoles()) +
+    return roleHead('信众小程序祈福灯', '锦书心愿 · 文化展示', cRoles()) +
       phone('祈福灯', b, { back: 'c-home' });
+  }};
+
+  /* 锦书心愿：写心愿（文字心愿，实名 / 匿名，10 日内可修改） */
+  P['c-lamp-write'] = { plat: 'c', render: function () {
+    var ed = window.__lampEdit === 1;
+    var b = '';
+    b += '<div class="cp"><div class="cp-sec">心愿内容</div>';
+    b += '<textarea class="cp-lamp-txt" rows="3">愿家人平安顺遂</textarea>';
+    b += '<div class="cp-lamp-cnt">25 字内，写上后 10 日内可修改</div>';
+    b += '</div>';
+    b += '<div class="cp"><div class="cp-sec">署名</div><div class="cp-sign">' +
+      '<div class="cp-sign-it on"><b>实名</b><span>王某某</span></div>' +
+      '<div class="cp-sign-it"><b>匿名</b><span>不显示姓名</span></div>' +
+      '</div></div>';
+    b += '<div style="padding:2px 16px"><button class="cp-btn" data-act="lampSubmit">' + (ed ? '保存修改' : '写上心愿') + '</button></div>';
+    return roleHead('信众小程序写心愿', '锦书心愿 · 文字心愿', cRoles()) +
+      phone(ed ? '修改心愿' : '写心愿', b, { back: 'c-lamp' });
+  }};
+
+  /* 锦书心愿：我的心愿（10 日内可改，过期只读） */
+  P['c-lamp-mine'] = { plat: 'c', render: function () {
+    function mineRow(txt, sign, date, st, stk, canEdit) {
+      return '<div class="cp-lamp-mine"><div class="mtxt">' + txt + '</div><div class="mmeta">' +
+        '<span>' + sign + '</span><span>' + date + '</span><span class="tag tag-' + stk + '">' + st + '</span>' +
+        (canEdit ? '<a class="lnk" data-act="lampEdit">修改</a>' : '') +
+        '</div></div>';
+    }
+    var b = '';
+    b += '<div class="cp"><div class="cp-sec">心愿记录</div>';
+    b += mineRow('愿家人平安顺遂', '实名', '12-01 写下', '展示中', 'ok', true);
+    b += mineRow('愿考运顺遂', '匿名', '11-28 写下', '展示中', 'ok', true);
+    b += mineRow('愿工作顺利', '实名', '11-15 写下', '已过 10 日', 'mute', false);
+    b += '</div>';
+    return roleHead('信众小程序我的心愿', '锦书心愿记录', cRoles()) +
+      phone('我的心愿', b, { back: 'c-lamp' });
   }};
 
   /* ============ 8. 寺院介绍 ============ */
@@ -4283,12 +4370,35 @@ window.DB = {
   });
 
   S.push({
-    role: 'c', code: 'C10', group: '我的与服务', page: 'c-lamp', cap: '祈福灯（文化展示）', addr: '微信小程序 祈福灯',
-    tip: '只做文化展示：不付费、不打赏、不排行、不积分。这一屏用来证明我们清楚边界在哪。',
+    role: 'c', code: 'C10', group: '我的与服务', page: 'c-lamp', cap: '祈福灯 · 锦书心愿', addr: '微信小程序 祈福灯',
+    tip: '只做文字心愿与文化展示：不付费、不打赏、不排行、不积分，不含宗教仪轨。',
     notes: [
-      { on: '国泰民安', k: '三盏灯', html: '三盏灯<b>只是文案与动效</b>，点不开任何付费入口；灯名可换，但不接受任何形式的线上供奉。' },
+      { on: '国泰民安', k: '灯与心愿', html: '灯与心愿<b>只是文字与动效展示</b>，点不开任何付费入口；心愿可实名或匿名，不接受任何形式的线上供奉。' },
+      { on: '写心愿', k: '线上写心愿', html: '线上<b>只写文字心愿</b>：实名或匿名，25 字内，不涉及宗教仪轨与付费。' },
+      { on: '殿前电子屏同步', k: '线下同步', html: '心愿灯墙与<b>殿前祈福电子屏同步展示</b>；线下锦书心愿处写的心愿带「线下」标记一起上屏。' },
+      { on: '我的心愿', k: '心愿记录', html: '信众可查看<b>自己写过的心愿</b>；写下 10 日内可自行修改，超过 10 日只读。' },
       { on: '不含任何付费', k: '合规声明', html: '页面<b>明确写不含付费、打赏、排行、积分</b>，让评审看到边界，而不是留后门。' },
       { on: '不提供线上点灯付费服务', k: '线下对照', html: '<b>线下点灯</b>由寺院自行组织，线上只介绍；任何形式的线上收费都会被监管端拦下。' }
+    ]
+  });
+
+  S.push({
+    role: 'c', code: 'C17', group: '我的与服务', page: 'c-lamp-write', cap: '锦书心愿 · 写心愿', addr: '微信小程序 写心愿',
+    tip: '线上只收文字心愿：实名或匿名署名，不涉宗教仪轨、不付费。',
+    notes: [
+      { on: '25 字内', k: '内容规则', html: '心愿为<b>纯文字，25 字内</b>；写上后进入灯墙，与殿前电子屏同步展示。' },
+      { on: '实名', k: '署名可选', html: '署名<b>实名或匿名自选</b>：实名显示认证姓名，匿名只展示心愿内容。' },
+      { on: '写上心愿', k: '上墙规则', html: '提交后<b>系统先做文字合规校验</b>，通过即上墙同步电子屏；写上 10 日内可自行修改。' }
+    ]
+  });
+
+  S.push({
+    role: 'c', code: 'C18', group: '我的与服务', page: 'c-lamp-mine', cap: '锦书心愿 · 我的心愿', addr: '微信小程序 我的心愿',
+    tip: '自己的心愿自己管：10 日内可改，过期只读。',
+    notes: [
+      { on: '心愿记录', k: '本人可见', html: '心愿记录<b>仅本人可见</b>；未实名不能写心愿，与记录页口径一致。' },
+      { on: '修改', k: '10 日可改', html: '写下 <b>10 日内可自行修改</b>；修改后电子屏同步更新。' },
+      { on: '已过 10 日', k: '到期只读', html: '写下超过 10 日后<b>不能再修改</b>，心愿仍可留档查看。' }
     ]
   });
 
@@ -4398,7 +4508,7 @@ window.DB = {
     c: [
       { t: '首页与入口', icon: '⌂', codes: ['C1'] },
       { t: '预约与活动', icon: '◷', codes: ['C2', 'C3', 'C4', 'C5', 'C6'] },
-      { t: '我的与服务', icon: '☺', codes: ['C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16'] }
+      { t: '我的与服务', icon: '☺', codes: ['C7', 'C8', 'C9', 'C10', 'C17', 'C18', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16'] }
     ]
   };
   var byCode = {};
@@ -5135,7 +5245,7 @@ window.DB = {
 
   function drawBox(row, view, mock, notes) {
     var phone = view.getAttribute('data-w') === 'phone';
-    var mockW = phone ? 434 : 1440;
+    var mockW = phone ? 397 : 1440;
     var scale = view.clientWidth / mockW;
     if (!scale || scale <= 0) scale = 1;
     mock.style.transform = 'scale(' + scale + ')';

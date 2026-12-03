@@ -260,16 +260,68 @@
   /* ============ 7. 祈福灯（仅文化展示） ============ */
   P['c-lamp'] = { plat: 'c', render: function () {
     var b = '';
-    b += '<div class="cp"><div class="cp-lamp-hd">祈福灯文化展示</div>';
-    b += '<div class="cp-lamp">' +
-      '<div class="lm" style="left:18%"><i style="animation-delay:0s"></i><span>国泰民安</span></div>' +
-      '<div class="lm" style="left:44%"><i style="animation-delay:.8s"></i><span>风调雨顺</span></div>' +
-      '<div class="lm" style="left:70%"><i style="animation-delay:1.6s"></i><span>阖家安康</span></div>' +
+    b += '<div class="cp"><div class="cp-lamp-hd">祈福灯 · 锦书心愿</div>';
+    b += '<div class="cp-lamp cp-lamp-lg">' +
+      '<div class="lm" style="left:7%"><i style="animation-delay:0s"></i><span>国泰民安</span></div>' +
+      '<div class="lm" style="left:29%"><i style="animation-delay:.7s"></i><span>风调雨顺</span></div>' +
+      '<div class="lm" style="left:51%"><i style="animation-delay:1.4s"></i><span>阖家安康</span></div>' +
+      '<div class="lm" style="left:73%"><i style="animation-delay:2.1s"></i><span>诸事顺遂</span></div>' +
+      '<div class="cp-drift"><div class="dt-row">' +
+        '<span class="dt">愿家人身体健康<i>线下</i></span>' +
+        '<span class="dt">愿考生金榜题名</span>' +
+        '<span class="dt">愿母亲早日康复<i>线下</i></span>' +
+        '<span class="dt">愿岁岁常安</span>' +
+      '</div><div class="dt-row r2">' +
+        '<span class="dt">愿事业顺遂</span>' +
+        '<span class="dt">愿新生儿平安长大<i>线下</i></span>' +
+        '<span class="dt">愿全家和睦</span>' +
+        '<span class="dt">愿旅途平安<i>线下</i></span>' +
+      '</div></div>';
+    b += '</div>';
+    b += '<div class="cp-lamp-bar"><span class="cp-lamp-tt">心愿灯墙</span><span class="tag tag-ok">殿前电子屏同步</span></div>';
+    b += '<div class="cp-lamp-ops">' +
+      '<button class="cp-btn" data-act="go:c-lamp-write">写心愿</button>' +
+      '<button class="cp-btn gray" data-act="go:c-lamp-mine">我的心愿</button>' +
       '</div>';
     b += '<div class="cp-tip" style="text-align:left;padding:0 2px">灯为寺院文化展示，不含任何付费、打赏、排行或积分功能。</div></div>';
     b += '<div class="cp"><div class="cp-sec">关于祈福灯</div><div class="cp-p">寺院在法会期间于殿前点灯，线上仅作文化展示与介绍，供信众了解，不提供线上点灯付费服务。</div></div>';
-    return roleHead('信众小程序祈福灯', '寺院文化展示内容', cRoles()) +
+    return roleHead('信众小程序祈福灯', '锦书心愿 · 文化展示', cRoles()) +
       phone('祈福灯', b, { back: 'c-home' });
+  }};
+
+  /* 锦书心愿：写心愿（文字心愿，实名 / 匿名，10 日内可修改） */
+  P['c-lamp-write'] = { plat: 'c', render: function () {
+    var ed = window.__lampEdit === 1;
+    var b = '';
+    b += '<div class="cp"><div class="cp-sec">心愿内容</div>';
+    b += '<textarea class="cp-lamp-txt" rows="3">愿家人平安顺遂</textarea>';
+    b += '<div class="cp-lamp-cnt">25 字内，写上后 10 日内可修改</div>';
+    b += '</div>';
+    b += '<div class="cp"><div class="cp-sec">署名</div><div class="cp-sign">' +
+      '<div class="cp-sign-it on"><b>实名</b><span>王某某</span></div>' +
+      '<div class="cp-sign-it"><b>匿名</b><span>不显示姓名</span></div>' +
+      '</div></div>';
+    b += '<div style="padding:2px 16px"><button class="cp-btn" data-act="lampSubmit">' + (ed ? '保存修改' : '写上心愿') + '</button></div>';
+    return roleHead('信众小程序写心愿', '锦书心愿 · 文字心愿', cRoles()) +
+      phone(ed ? '修改心愿' : '写心愿', b, { back: 'c-lamp' });
+  }};
+
+  /* 锦书心愿：我的心愿（10 日内可改，过期只读） */
+  P['c-lamp-mine'] = { plat: 'c', render: function () {
+    function mineRow(txt, sign, date, st, stk, canEdit) {
+      return '<div class="cp-lamp-mine"><div class="mtxt">' + txt + '</div><div class="mmeta">' +
+        '<span>' + sign + '</span><span>' + date + '</span><span class="tag tag-' + stk + '">' + st + '</span>' +
+        (canEdit ? '<a class="lnk" data-act="lampEdit">修改</a>' : '') +
+        '</div></div>';
+    }
+    var b = '';
+    b += '<div class="cp"><div class="cp-sec">心愿记录</div>';
+    b += mineRow('愿家人平安顺遂', '实名', '12-01 写下', '展示中', 'ok', true);
+    b += mineRow('愿考运顺遂', '匿名', '11-28 写下', '展示中', 'ok', true);
+    b += mineRow('愿工作顺利', '实名', '11-15 写下', '已过 10 日', 'mute', false);
+    b += '</div>';
+    return roleHead('信众小程序我的心愿', '锦书心愿记录', cRoles()) +
+      phone('我的心愿', b, { back: 'c-lamp' });
   }};
 
   /* ============ 8. 寺院介绍 ============ */
