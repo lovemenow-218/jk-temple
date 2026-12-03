@@ -815,5 +815,13 @@
     render();
     if (location.hash === '#tour') tourStart(0);
   });
+
+  /* 新建活动表单：类型/人数/场所变化时联动报备判断 */
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el && el.getAttribute && el.getAttribute('data-report-role') && typeof window.syncActReport === 'function') {
+      window.syncActReport();
+    }
+  });
 })();
 
