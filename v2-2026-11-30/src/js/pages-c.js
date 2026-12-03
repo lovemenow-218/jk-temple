@@ -251,7 +251,7 @@
     b += '<div class="cp"><div class="cp-sec">扫码签到</div>';
     b += '<div class="cp-scan"><div class="cp-qr"></div><div class="cp-scan-t">把寺院现场二维码放进框内</div></div>';
     b += '<button class="cp-btn" data-act="checkin">模拟扫到二维码</button>';
-    b += '<div class="cp-tip">二维码 30 秒刷新一次，同一活动每人只计一次</div></div>';
+    b += '<div class="cp-tip">请扫现场张贴或大屏展示的二维码；同一活动每人只计一次</div></div>';
     b += '<div class="cp"><div class="cp-sec">签到说明</div><div class="cp-p">签到成功后现场人数实时上报寺院与监管端；人数超过上限 90% 时自动推送提示。</div></div>';
     return roleHead('信众小程序扫码签到', '现场扫码签到，实时上报在场人数', cRoles()) +
       phone('扫码签到', b, { back: 'c-home' });

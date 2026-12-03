@@ -393,6 +393,7 @@
     _mask = null;
   }
   window.closeModal = closeModal;
+  window.openModal = openModal;
 
   /* 把某个弹窗渲染进指定容器（批注版静态稿复用真实弹窗 DOM），渲染完断开全局引用 */
   window.renderModalInto = function (key, node, host) {

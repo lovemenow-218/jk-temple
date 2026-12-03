@@ -774,3 +774,15 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 @media (max-width:1500px){.brand .sub{display:none}.brand{font-size:15px}}
 @media (max-width:1330px){.badge-proto{display:none}}
 @media (max-width:1180px){.plat-tab{padding:6px 10px;font-size:12px}}
+
+/* ---------- 现场二维码弹窗 ---------- */
+.qr-wrap{display:flex;justify-content:center;padding:4px 0 2px}
+.qr-svg{border:1px solid var(--line);border-radius:10px;display:block}
+.qr-meta{text-align:center;margin:10px 0 14px}
+.qr-meta b{display:block;font-size:15px;color:var(--t1)}
+.qr-meta span{font-size:12px;color:var(--t3)}
+.qr-ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qr-way{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.qr-way .qw-t{font-weight:600;font-size:13px;color:var(--t1)}
+.qr-way .qw-d{font-size:12px;color:var(--t2);line-height:1.7;flex:1}
+@media (max-width:760px){.qr-ways{grid-template-columns:1fr}}

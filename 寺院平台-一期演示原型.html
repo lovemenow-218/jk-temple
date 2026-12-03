@@ -781,6 +781,18 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 @media (max-width:1500px){.brand .sub{display:none}.brand{font-size:15px}}
 @media (max-width:1330px){.badge-proto{display:none}}
 @media (max-width:1180px){.plat-tab{padding:6px 10px;font-size:12px}}
+
+/* ---------- 现场二维码弹窗 ---------- */
+.qr-wrap{display:flex;justify-content:center;padding:4px 0 2px}
+.qr-svg{border:1px solid var(--line);border-radius:10px;display:block}
+.qr-meta{text-align:center;margin:10px 0 14px}
+.qr-meta b{display:block;font-size:15px;color:var(--t1)}
+.qr-meta span{font-size:12px;color:var(--t3)}
+.qr-ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qr-way{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.qr-way .qw-t{font-weight:600;font-size:13px;color:var(--t1)}
+.qr-way .qw-d{font-size:12px;color:var(--t2);line-height:1.7;flex:1}
+@media (max-width:760px){.qr-ways{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-p="cover">
@@ -1416,6 +1428,7 @@ window.DB = {
     _mask = null;
   }
   window.closeModal = closeModal;
+  window.openModal = openModal;
 
   /* 把某个弹窗渲染进指定容器（批注版静态稿复用真实弹窗 DOM），渲染完断开全局引用 */
   window.renderModalInto = function (key, node, host) {
@@ -2157,7 +2170,7 @@ window.DB = {
   window.MODALS.batchApprove = function () {
     var waits = [], i;
     for (i = 0; i < DB.activities.length; i++) {
-      if (DB.activities[i].statusKey === 'wait') waits.push(DB.activities[i]);
+      if (DB.activities[i].status === '待审核') waits.push(DB.activities[i]);
     }
     if (!waits.length) { toast('当前没有待审核的报备'); return; }
     var html = '<table class="tbl compact"><thead><tr><th>活动</th><th>寺院</th><th>举办时间</th></tr></thead><tbody>';
@@ -2189,7 +2202,7 @@ window.DB = {
     var h = ui.pageHead('活动报备审核', '事前报备 → 审核 → 发布 → 事后归档',
       ui.btn('批量通过', 'modal:batchApprove', 'btn'));
     var waitN = 0;
-    for (var wi = 0; wi < DB.activities.length; wi++) if (DB.activities[wi].statusKey === 'wait') waitN++;
+    for (var wi = 0; wi < DB.activities.length; wi++) if (DB.activities[wi].status === '待审核') waitN++;
     h += '<div class="card"><div class="card-head"><h3>待审核 ' + waitN + '</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>活动名称</th><th>寺院</th><th>举办时间</th><th>预计人数</th><th>报备号</th><th>提交</th><th>状态</th><th></th></tr></thead><tbody>';
     for (var i = 0; i < DB.activities.length; i++) {
@@ -2199,7 +2212,7 @@ window.DB = {
       h += '<td class="num">' + a.capacity + ' 人</td><td class="mono">' + esc(a.reportNo) + '</td>';
       h += '<td class="num">' + esc(a.reportAt) + (over24 ? ' <span class="tag tag-danger">超 24h</span>' : '') + '</td>';
       h += '<td>' + ui.statusTag(a.status, a.statusKey) + '</td>';
-      h += '<td class="op"><a data-act="openGAct:' + i + '">' + (a.statusKey === 'wait' ? '审核' : '查看') + '</a></td></tr>';
+      h += '<td class="op"><a data-act="openGAct:' + i + '">' + (a.status === '待审核' ? '审核' : '查看') + '</a></td></tr>';
     }
     h += '</tbody></table></div></div>';
     return h;
@@ -2739,9 +2752,57 @@ window.DB = {
     return h;
   }};
 
+  /* 演示用伪码图：按活动 id 生成固定图形，真实系统由发布活动时生成可扫描二维码 */
+  function qrSvg(text, px) {
+    var seed = 0;
+    for (var i = 0; i < text.length; i++) seed = (seed * 131 + text.charCodeAt(i)) % 2147483647;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var N = 21, grid = [];
+    for (var y = 0; y < N; y++) { grid[y] = []; for (var x = 0; x < N; x++) grid[y][x] = rnd() < 0.45; }
+    function finder(cx, cy) {
+      for (var yy = -1; yy <= 7; yy++) for (var xx = -1; xx <= 7; xx++) {
+        var gx = cx + xx, gy = cy + yy;
+        if (gx < 0 || gy < 0 || gx >= N || gy >= N) continue;
+        grid[gy][gx] = (xx >= 0 && xx <= 6 && yy >= 0 && yy <= 6 &&
+          (xx === 0 || xx === 6 || yy === 0 || yy === 6 || (xx >= 2 && xx <= 4 && yy >= 2 && yy <= 4)));
+      }
+    }
+    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+    var cells = '';
+    for (var y2 = 0; y2 < N; y2++) for (var x2 = 0; x2 < N; x2++) {
+      if (grid[y2][x2]) cells += '<rect x="' + x2 + '" y="' + y2 + '" width="1" height="1"/>';
+    }
+    return '<svg class="qr-svg" viewBox="-1 -1 ' + (N + 2) + ' ' + (N + 2) + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges"><rect x="-1" y="-1" width="' + (N + 2) + '" height="' + (N + 2) + '" fill="#fff"/><g fill="#1d2129">' + cells + '</g></svg>';
+  }
+
+  /* 现场二维码：发布活动时自动生成，可下载打印张贴，也可投屏展示动态码 */
+  window.MODALS.showQr = function () {
+    var a = DB.activities[0];
+    var body =
+      '<div class="qr-wrap">' + qrSvg('CHECKIN|' + a.id + '|' + a.templeId, 176) + '</div>' +
+      '<div class="qr-meta"><b>' + esc(a.name) + '</b><span>' + esc(a.startAt) + ' · ' + esc(a.place) + '</span></div>' +
+      '<div class="qr-ways">' +
+        '<div class="qr-way"><div class="qw-t">打印张贴</div>' +
+        '<div class="qw-d">下载图片打印，贴在活动现场入口。信众扫码进签到页，签到时校验本人已报名、且为活动当天，截图转发给别人签不了。</div>' +
+        '<button class="btn" id="qrDownload">下载二维码图片</button></div>' +
+        '<div class="qr-way"><div class="qw-t">投屏展示</div>' +
+        '<div class="qw-d">现场大屏或平板打开动态码页面，二维码 30 秒自动刷新，防止截图外传，适合有屏幕条件的场地。</div>' +
+        '<button class="btn" id="qrScreen">打开投屏页</button></div>' +
+      '</div>';
+    var footer = '<button class="btn" data-close>关闭</button>';
+    openModal('<div class="modal-hd"><h3>现场二维码</h3><button class="modal-x" data-close>×</button></div>' +
+      '<div class="modal-bd">' + body + '</div>' +
+      '<div class="modal-ft">' + footer + '</div>', { width: 560, onMount: function (mask) {
+        var d = mask.querySelector('#qrDownload');
+        if (d) d.onclick = function () { toast('已下载现场二维码图片，可打印张贴在活动现场入口'); };
+        var s = mask.querySelector('#qrScreen');
+        if (s) s.onclick = function () { toast('已打开动态码投屏页，二维码每 30 秒自动刷新'); };
+      }});
+  };
+
   P['b-sign'] = { plat: 'b', render: function () {
     var h = ui.pageHead('报名与签到', '扫码签到，实时人数，超限告警',
-      ui.btn('导出名单', 'exportX:checkinList') + ui.btn('处置工单', 'go:b-order') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
+      ui.btn('导出名单', 'exportX:checkinList') + ui.btn('处置工单', 'go:b-order') + ui.btn('现场二维码', 'modal:showQr') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
     h += '<div class="grid g3" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">已报名</div><div class="mv">186<small>/ 300</small></div><div class="mh">丙午年新春祈福法会</div></div>';
     h += '<div class="metric"><div class="ml">已签到</div><div class="mv">2<small>人</small></div><div class="mh">活动当天 09:03 起签到</div></div>';
@@ -3506,7 +3567,7 @@ window.DB = {
     b += '<div class="cp"><div class="cp-sec">扫码签到</div>';
     b += '<div class="cp-scan"><div class="cp-qr"></div><div class="cp-scan-t">把寺院现场二维码放进框内</div></div>';
     b += '<button class="cp-btn" data-act="checkin">模拟扫到二维码</button>';
-    b += '<div class="cp-tip">二维码 30 秒刷新一次，同一活动每人只计一次</div></div>';
+    b += '<div class="cp-tip">请扫现场张贴或大屏展示的二维码；同一活动每人只计一次</div></div>';
     b += '<div class="cp"><div class="cp-sec">签到说明</div><div class="cp-p">签到成功后现场人数实时上报寺院与监管端；人数超过上限 90% 时自动推送提示。</div></div>';
     return roleHead('信众小程序扫码签到', '现场扫码签到，实时上报在场人数', cRoles()) +
       phone('扫码签到', b, { back: 'c-home' });
@@ -4057,7 +4118,7 @@ window.DB = {
         { on: '保存修改', k: '保存结果', html: '点「保存修改」：详情页<b>立即刷新</b>；已报备的活动改时间地点会重新进入待审核，报备号不变。' }
       ]},
       { kind: 'action', label: '发布活动', cap: '动作：发布活动', text: '已发布，小程序端立即可见', notes: [
-        { on: '立即可见', k: '发布后果', html: '点「发布」：同时生成<b>签到二维码</b>，信众端活动页出现「立即报名」按钮。' }
+        { on: '立即可见', k: '发布后果', html: '点「发布」：同时生成<b>签到二维码</b>，信众端活动页出现「立即报名」按钮；现场二维码在寺院端「报名与签到」页查看，可下载打印或投屏。' }
       ]}
     ]
   });
@@ -4069,9 +4130,14 @@ window.DB = {
       { on: '实时在场', k: '在场算法', html: '<b>实时在场 = 已签到 - 已离场</b>；演示只做签到，所以数字与已签到一致。' },
       { on: '已实名', k: '实名校验', html: '未实名的人<b>不能报名需实名的活动</b>，名单实名列显示「未实名」并禁止签到；入寺预约不需要实名。' },
       { on: '打开扫码', k: '扫码签到', html: '点「打开扫码」用摄像头扫信众签到码；<b>同一活动每人只计一次</b>，重复扫提示「已签到」。' },
+      { on: '现场二维码', k: '二维码生成与使用', html: '点「发布」自动生成现场二维码，点「现场二维码」查看：<b>下载图片打印张贴</b>，签到时校验本人已报名且为活动当天；或投屏展示<b>动态码，30 秒刷新</b>，防截图外传。' },
       { on: '导出名单', k: '导出', html: '点「导出名单」下载 CSV（<b>姓名、手机、实名、报名时间、签到时间、状态</b>），用于现场点名与事后归档。' }
     ],
     layers: [
+      { kind: 'modal', key: 'showQr', label: '现场二维码', cap: '弹窗：现场二维码', notes: [
+        { on: '打印张贴', k: '静态码用法', html: '下载图片打印贴在活动现场入口；<b>签到时校验本人已报名、且为活动当天</b>，截图转发给别人签不了。' },
+        { on: '投屏展示', k: '动态码用法', html: '现场大屏或平板打开动态码页面，<b>二维码 30 秒自动刷新</b>，防止截图外传，适合有屏幕条件的场地。' }
+      ]},
       { kind: 'action', label: '扫码签到', cap: '动作：扫码签到', text: '签到成功，已计入现场人数', notes: [
         { on: '签到成功', k: '签到结果', html: '点「扫码签到」成功即<b>计入在场人数</b>；重复扫只提示已签到；离线先本地缓存，联网后补传。' }
       ]},
@@ -4424,7 +4490,7 @@ window.DB = {
     role: 'c', code: 'C6', group: '预约与活动', page: 'c-checkin', cap: '扫码签到', addr: '微信小程序 扫码签到',
     tip: '现场扫码：一活动一人一次，重复扫不计数。签到即上报在场人数，超 90% 自动提示。',
     notes: [
-      { on: '把寺院现场二维码放进框内', k: '扫码交互', html: '把二维码放进框内自动扫描：<b>二维码 30 秒刷新一次</b>，过期需重扫，防止截图外传。' },
+      { on: '把寺院现场二维码放进框内', k: '扫码交互', html: '把二维码放进框内自动扫描。现场码由寺院发布活动时生成：<b>投屏的是动态码，30 秒刷新</b>，过期需重扫；<b>打印张贴的是静态码</b>，签到时校验本人已报名且为活动当天，截图给别人签不了。' },
       { on: '同一活动每人只计一次', k: '去重规则', html: '<b>同一活动每人只计一次</b>：重复扫提示「已签到」；跨活动不互斥，一天可签多场。' },
       { on: '实时上报', k: '上报时机', html: '签到成功<b>即刻上报</b>：寺院端与监管端同时看到在场人数；网络差先本地缓存，联网后补传。' },
       { on: '超过上限 90%', k: '超限预警', html: '在场人数<b>超过上限 90%</b> 自动推送提示给寺院与监管端，用于限流；不会自动拒绝签到。' }
@@ -4737,7 +4803,7 @@ window.DB = {
       { code: 'C6', title: '⑬ 现场扫码签到，回流到寺院与监管', who: '信众 → 寺院 / 民宗局',
         tip: '签到即上报在场人数，寺院端与监管端同时看到；签到不是终点，后面还有名单归档。',
         notes: [
-          { on: '把寺院现场二维码放进框内', k: '扫码', html: '<b>二维码 30 秒刷新一次</b>，过期需重扫，防止截图外传；同一活动每人只计一次。' },
+          { on: '把寺院现场二维码放进框内', k: '扫码', html: '现场码由寺院发布时生成：<b>投屏动态码 30 秒刷新</b>，防截图外传；打印的静态码靠<b>报名与实名校验</b>防冒签；同一活动每人只计一次。' },
           { on: '超过上限 90%', k: '限流联动', html: '在场<b>超过上限 90%</b> 自动推送提示给寺院与监管端，用于现场限流；不自动拒绝签到。' }
         ]},
       { code: 'B6', title: '⑭ 活动结束：导出报名与签到名单', who: '寺院客堂',

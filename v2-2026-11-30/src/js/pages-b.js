@@ -370,9 +370,57 @@
     return h;
   }};
 
+  /* 演示用伪码图：按活动 id 生成固定图形，真实系统由发布活动时生成可扫描二维码 */
+  function qrSvg(text, px) {
+    var seed = 0;
+    for (var i = 0; i < text.length; i++) seed = (seed * 131 + text.charCodeAt(i)) % 2147483647;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var N = 21, grid = [];
+    for (var y = 0; y < N; y++) { grid[y] = []; for (var x = 0; x < N; x++) grid[y][x] = rnd() < 0.45; }
+    function finder(cx, cy) {
+      for (var yy = -1; yy <= 7; yy++) for (var xx = -1; xx <= 7; xx++) {
+        var gx = cx + xx, gy = cy + yy;
+        if (gx < 0 || gy < 0 || gx >= N || gy >= N) continue;
+        grid[gy][gx] = (xx >= 0 && xx <= 6 && yy >= 0 && yy <= 6 &&
+          (xx === 0 || xx === 6 || yy === 0 || yy === 6 || (xx >= 2 && xx <= 4 && yy >= 2 && yy <= 4)));
+      }
+    }
+    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+    var cells = '';
+    for (var y2 = 0; y2 < N; y2++) for (var x2 = 0; x2 < N; x2++) {
+      if (grid[y2][x2]) cells += '<rect x="' + x2 + '" y="' + y2 + '" width="1" height="1"/>';
+    }
+    return '<svg class="qr-svg" viewBox="-1 -1 ' + (N + 2) + ' ' + (N + 2) + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges"><rect x="-1" y="-1" width="' + (N + 2) + '" height="' + (N + 2) + '" fill="#fff"/><g fill="#1d2129">' + cells + '</g></svg>';
+  }
+
+  /* 现场二维码：发布活动时自动生成，可下载打印张贴，也可投屏展示动态码 */
+  window.MODALS.showQr = function () {
+    var a = DB.activities[0];
+    var body =
+      '<div class="qr-wrap">' + qrSvg('CHECKIN|' + a.id + '|' + a.templeId, 176) + '</div>' +
+      '<div class="qr-meta"><b>' + esc(a.name) + '</b><span>' + esc(a.startAt) + ' · ' + esc(a.place) + '</span></div>' +
+      '<div class="qr-ways">' +
+        '<div class="qr-way"><div class="qw-t">打印张贴</div>' +
+        '<div class="qw-d">下载图片打印，贴在活动现场入口。信众扫码进签到页，签到时校验本人已报名、且为活动当天，截图转发给别人签不了。</div>' +
+        '<button class="btn" id="qrDownload">下载二维码图片</button></div>' +
+        '<div class="qr-way"><div class="qw-t">投屏展示</div>' +
+        '<div class="qw-d">现场大屏或平板打开动态码页面，二维码 30 秒自动刷新，防止截图外传，适合有屏幕条件的场地。</div>' +
+        '<button class="btn" id="qrScreen">打开投屏页</button></div>' +
+      '</div>';
+    var footer = '<button class="btn" data-close>关闭</button>';
+    openModal('<div class="modal-hd"><h3>现场二维码</h3><button class="modal-x" data-close>×</button></div>' +
+      '<div class="modal-bd">' + body + '</div>' +
+      '<div class="modal-ft">' + footer + '</div>', { width: 560, onMount: function (mask) {
+        var d = mask.querySelector('#qrDownload');
+        if (d) d.onclick = function () { toast('已下载现场二维码图片，可打印张贴在活动现场入口'); };
+        var s = mask.querySelector('#qrScreen');
+        if (s) s.onclick = function () { toast('已打开动态码投屏页，二维码每 30 秒自动刷新'); };
+      }});
+  };
+
   P['b-sign'] = { plat: 'b', render: function () {
     var h = ui.pageHead('报名与签到', '扫码签到，实时人数，超限告警',
-      ui.btn('导出名单', 'exportX:checkinList') + ui.btn('处置工单', 'go:b-order') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
+      ui.btn('导出名单', 'exportX:checkinList') + ui.btn('处置工单', 'go:b-order') + ui.btn('现场二维码', 'modal:showQr') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
     h += '<div class="grid g3" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">已报名</div><div class="mv">186<small>/ 300</small></div><div class="mh">丙午年新春祈福法会</div></div>';
     h += '<div class="metric"><div class="ml">已签到</div><div class="mv">2<small>人</small></div><div class="mh">活动当天 09:03 起签到</div></div>';

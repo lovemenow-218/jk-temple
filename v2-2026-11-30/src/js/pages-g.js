@@ -231,7 +231,7 @@
   window.MODALS.batchApprove = function () {
     var waits = [], i;
     for (i = 0; i < DB.activities.length; i++) {
-      if (DB.activities[i].statusKey === 'wait') waits.push(DB.activities[i]);
+      if (DB.activities[i].status === '待审核') waits.push(DB.activities[i]);
     }
     if (!waits.length) { toast('当前没有待审核的报备'); return; }
     var html = '<table class="tbl compact"><thead><tr><th>活动</th><th>寺院</th><th>举办时间</th></tr></thead><tbody>';
@@ -263,7 +263,7 @@
     var h = ui.pageHead('活动报备审核', '事前报备 → 审核 → 发布 → 事后归档',
       ui.btn('批量通过', 'modal:batchApprove', 'btn'));
     var waitN = 0;
-    for (var wi = 0; wi < DB.activities.length; wi++) if (DB.activities[wi].statusKey === 'wait') waitN++;
+    for (var wi = 0; wi < DB.activities.length; wi++) if (DB.activities[wi].status === '待审核') waitN++;
     h += '<div class="card"><div class="card-head"><h3>待审核 ' + waitN + '</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>活动名称</th><th>寺院</th><th>举办时间</th><th>预计人数</th><th>报备号</th><th>提交</th><th>状态</th><th></th></tr></thead><tbody>';
     for (var i = 0; i < DB.activities.length; i++) {
@@ -273,7 +273,7 @@
       h += '<td class="num">' + a.capacity + ' 人</td><td class="mono">' + esc(a.reportNo) + '</td>';
       h += '<td class="num">' + esc(a.reportAt) + (over24 ? ' <span class="tag tag-danger">超 24h</span>' : '') + '</td>';
       h += '<td>' + ui.statusTag(a.status, a.statusKey) + '</td>';
-      h += '<td class="op"><a data-act="openGAct:' + i + '">' + (a.statusKey === 'wait' ? '审核' : '查看') + '</a></td></tr>';
+      h += '<td class="op"><a data-act="openGAct:' + i + '">' + (a.status === '待审核' ? '审核' : '查看') + '</a></td></tr>';
     }
     h += '</tbody></table></div></div>';
     return h;
