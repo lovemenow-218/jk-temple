@@ -395,7 +395,7 @@
 
   /* 现场二维码：发布活动时自动生成，可下载打印张贴，也可投屏展示动态码 */
   window.MODALS.showQr = function () {
-    var a = DB.activities[0];
+    var a = DB.activities[window.__signIdx || 0];
     var body =
       '<div class="qr-wrap">' + qrSvg('CHECKIN|' + a.id + '|' + a.templeId, 176) + '</div>' +
       '<div class="qr-meta"><b>' + esc(a.name) + '</b><span>' + esc(a.startAt) + ' · ' + esc(a.place) + '</span></div>' +
@@ -418,18 +418,61 @@
       }});
   };
 
+  /* 报名与签到：先选场次，再进现场 */
   P['b-sign'] = { plat: 'b', render: function () {
-    var h = ui.pageHead('报名与签到', '扫码签到，实时人数，超限告警',
+    var h = ui.pageHead('报名与签到', '先选场次再进现场；扫码签到，实时人数，超限告警');
+    h += '<div class="card"><div class="card-head"><h3>活动场次</h3><span class="hint">已发布与已结束的活动出现在这里</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>活动名称</th><th>举办时间</th><th>地点</th><th>报名 / 上限</th><th>已签到</th><th>状态</th><th></th></tr></thead><tbody>';
+    for (var i = 0; i < DB.activities.length; i++) {
+      var a = DB.activities[i];
+      if (a.templeId !== 'JKT-FZ-001') continue;
+      if (a.statusKey !== 'ready' && a.statusKey !== 'live' && a.statusKey !== 'done') continue;
+      var checked = signChecked(a);
+      h += '<tr><td class="strong">' + esc(a.name) + '</td><td class="num">' + esc(a.startAt) + '</td><td>' + esc(a.place) + '</td>';
+      h += '<td class="num">' + a.enrolled + ' / ' + a.capacity + '</td><td class="num">' + checked + '</td>';
+      h += '<td>' + ui.statusTag(a.status, a.statusKey) + '</td>';
+      h += '<td class="op"><a data-act="signOpen:' + i + '">' + (a.statusKey === 'done' ? '查看名单' : '进入签到') + '</a><a data-act="signQr:' + i + '">二维码</a></td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  /* 演示：各场次已签到数与名单行 */
+  function signChecked(a) {
+    if (a.id === 'ACT-2026-018') return 2;
+    return a.statusKey === 'done' ? Math.round(a.enrolled * 0.95) : 0;
+  }
+  function signRows(a) {
+    if (a.id === 'ACT-2026-018') return DB.enrollments;
+    var pool = [['王某某', '136****2201'], ['刘某某', '138****7745'], ['张某某', '139****3328'], ['周某某', '135****9014'], ['林某某', '137****6683']];
+    var day = a.startAt.slice(0, 10);
+    var out = [];
+    for (var i = 0; i < pool.length; i++) {
+      var checked = a.statusKey === 'done';
+      out.push({ name: pool[i][0], phone: pool[i][1], real: true, at: '2026-11-26 0' + (8 + i) + ':1' + i, checked: checked, checkAt: checked ? day + ' 09:' + (10 + i * 3) : '—' });
+    }
+    return out;
+  }
+
+  /* 报名与签到：单场活动现场页（从列表「进入签到」进入） */
+  P['b-sign-live'] = { plat: 'b', render: function () {
+    var a = DB.activities[window.__signIdx || 0];
+    var checked = signChecked(a);
+    var since = a.id === 'ACT-2026-018' ? '活动当天 09:03 起签到'
+      : a.statusKey === 'done' ? '活动已结束，名单已归档' : '签到未开启，活动当天开始';
+    var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:b-sign">报名与签到</a> / <b>' + esc(a.name) + '</b></div>';
+    h += ui.pageHead(a.name, esc(a.startAt) + '　|　' + esc(a.place) + '　|　上限 ' + a.capacity + ' 人',
       ui.btn('导出名单', 'exportX:checkinList') + ui.btn('处置工单', 'go:b-order') + ui.btn('现场二维码', 'modal:showQr') + ui.btn('打开扫码', 'checkin', 'btn-primary'));
     h += '<div class="grid g3" style="margin-bottom:14px">';
-    h += '<div class="metric acc"><div class="ml">已报名</div><div class="mv">186<small>/ 300</small></div><div class="mh">丙午年新春祈福法会</div></div>';
-    h += '<div class="metric"><div class="ml">已签到</div><div class="mv">2<small>人</small></div><div class="mh">活动当天 09:03 起签到</div></div>';
-    h += '<div class="metric"><div class="ml">实时在场</div><div class="mv">2<small>人</small></div><div class="mh">上限 300，安全</div></div>';
+    h += '<div class="metric acc"><div class="ml">已报名</div><div class="mv">' + a.enrolled + '<small>/ ' + a.capacity + '</small></div><div class="mh">' + esc(a.startAt) + '</div></div>';
+    h += '<div class="metric"><div class="ml">已签到</div><div class="mv">' + checked + '<small>人</small></div><div class="mh">' + since + '</div></div>';
+    h += '<div class="metric"><div class="ml">实时在场</div><div class="mv">' + checked + '<small>人</small></div><div class="mh">' + (a.enrolled > a.capacity * 0.9 ? '超过上限 90%，注意限流' : '上限 ' + a.capacity + '，安全') + '</div></div>';
     h += '</div>';
-    h += '<div class="card"><div class="card-head"><h3>报名名单</h3><span class="hint">186 条，显示前 5 条</span><div class="card-actions"><span class="tag tag-mute">已实名筛选项</span></div></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>报名名单</h3><span class="hint">' + a.enrolled + ' 条，显示前 5 条</span><div class="card-actions"><span class="tag tag-mute">已实名筛选项</span></div></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>姓名</th><th>手机</th><th>实名</th><th>报名时间</th><th>签到时间</th><th>状态</th></tr></thead><tbody>';
-    for (var i = 0; i < DB.enrollments.length; i++) {
-      var e = DB.enrollments[i];
+    var rows = signRows(a);
+    for (var i = 0; i < rows.length; i++) {
+      var e = rows[i];
       h += '<tr><td class="strong">' + esc(e.name) + '</td><td class="mono small">' + esc(e.phone) + '</td><td>' + ui.tag('已实名', 'ok') + '</td><td class="num">' + esc(e.at) + '</td><td class="num">' + esc(e.checkAt) + '</td><td>' + ui.tag(e.checked ? '已签到' : '未签到', e.checked ? 'ok' : 'mute') + '</td></tr>';
     }
     h += '</tbody></table></div></div>';

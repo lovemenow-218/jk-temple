@@ -109,7 +109,7 @@
   });
 
   S.push({
-    role: 'g', code: 'A6', group: '场所与活动', page: 'g-act-detail', cap: '活动报备：审核详情', addr: 'mzj.fuzhou.gov.cn/activity/detail',
+    role: 'g', code: 'A6', group: '场所与活动', page: 'g-act-detail', resetIdx: true, cap: '活动报备：审核详情', addr: 'mzj.fuzhou.gov.cn/activity/detail',
     tip: '审核看两件事：安全方案是否落实（人员、消防、应急），以及规模是否触发更高级别报备。',
     notes: [
       { on: '安全保障', k: '审核要点', html: '<b>五项安全措施逐条核对</b>：安保人数、消防器材、疏散通道、医疗应急、人流上限；缺项应退回而不是通过。' },
@@ -283,7 +283,24 @@
   });
 
   S.push({
-    role: 'b', code: 'B6', group: '法务', page: 'b-sign', cap: '报名与签到', addr: 'oa.xichansi.org.cn/sign',
+    role: 'b', code: 'B18', group: '法务', page: 'b-sign', cap: '报名与签到 · 场次列表', addr: 'oa.xichansi.org.cn/sign',
+    tip: '先选场次再进现场：只有已发布与已结束的活动在列表里，草稿、待审核、已退回的不进。',
+    notes: [
+      { on: '进入签到', k: '选场次', html: '点「进入签到」进该场的<b>现场签到页</b>：三块屏（报名、签到、在场）与名单都随所选场次切换；面包屑可返回列表换场。' },
+      { on: '已签到', k: '进度列', html: '已签到列<b>与现场页同源实时刷新</b>；活动未开始显示 0，已结束的为最终签到数。' },
+      { on: '二维码', k: '快捷取码', html: '不进现场页也能取码：点「二维码」直接打开<b>本场的现场二维码</b>，下载打印或投屏都行。' },
+      { on: '查看名单', k: '已结束场次', html: '已结束的活动按钮变「<b>查看名单</b>」：现场签到已关闭，只读查看名单并导出，用于归档与核查。' }
+    ],
+    layers: [
+      { kind: 'modal', key: 'showQr', label: '现场二维码', cap: '弹窗：现场二维码', notes: [
+        { on: '打印张贴', k: '静态码用法', html: '下载图片打印贴在活动现场入口；<b>签到时校验本人已报名、且为活动当天</b>，截图转发给别人签不了。' },
+        { on: '投屏展示', k: '动态码用法', html: '现场大屏或平板打开动态码页面，<b>二维码 30 秒自动刷新</b>，防止截图外传，适合有屏幕条件的场地。' }
+      ]}
+    ]
+  });
+
+  S.push({
+    role: 'b', code: 'B6', group: '法务', page: 'b-sign-live', resetIdx: true, cap: '报名与签到 · 现场', addr: 'oa.xichansi.org.cn/sign/丙午年新春祈福法会',
     tip: '现场三块屏：报名数、已签到、实时在场。扫码一人计一次，超过上限 90% 就会提示。',
     notes: [
       { on: '实时在场', k: '在场算法', html: '<b>实时在场 = 已签到 - 已离场</b>；演示只做签到，所以数字与已签到一致。' },

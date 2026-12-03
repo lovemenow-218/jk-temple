@@ -119,6 +119,14 @@ window.DB = {
       publishedAt: '2026-11-11 10:00', desc: '人流峰值 468 人，未超 500 人上限，现场无异常。', enrolled: 468
     },
     {
+      id: 'ACT-2026-010', name: '观音诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      type: '法会', startAt: '2026-11-08 09:00', endAt: '2026-11-08 11:30',
+      place: '大雄宝殿前广场', capacity: 300, signed: 254,
+      needReport: true, status: '已结束', statusKey: 'done',
+      reportNo: 'BA-2026-1055', reportAt: '2026-10-30 14:20', reviewer: '鼓楼区民宗局 王某某',
+      publishedAt: '2026-11-01 09:00', desc: '观音诞辰祈福法会，已结束并归档。', enrolled: 254
+    },
+    {
       id: 'ACT-2026-022', name: '冬至祭祖普佛法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-12-21 09:00', endAt: '2026-12-21 11:00',
       place: '大雄宝殿前广场', capacity: 200, signed: 0,

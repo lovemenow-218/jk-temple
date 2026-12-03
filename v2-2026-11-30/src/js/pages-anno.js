@@ -34,6 +34,7 @@
     var plat = meta.plat, savedP = st.p, savedPage = st.page, savedRole = st.role[plat], html;
     var savedVariant = window.__actFormVariant;
     window.__actFormVariant = s.variant || '';
+    if (s.resetIdx) { window.__gActIdx = 0; window.__signIdx = 0; }
     st.p = plat; st.page = s.page;
     if (s.asRole && s.asRole[plat]) st.role[plat] = s.asRole[plat];
     try { html = meta.render(); } catch (e) { html = '<div style="padding:40px;color:#c00">渲染失败：' + s.page + '</div>'; }
