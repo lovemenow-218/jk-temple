@@ -359,7 +359,7 @@
     publishAct: '已发布，小程序端立即可见',
     enroll: '报名成功，凭二维码入场',
     needReal: '需先完成实名认证才能报名',
-    give: '平台不代收：已跳转寺院对公账户信息',
+    give: '已跳转寺院对公账户信息',
     checkin: '签到成功',
     saveLedger: '已保存，流水待对账',
     reconcile: '已标记为已对账',

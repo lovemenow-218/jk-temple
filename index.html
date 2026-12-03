@@ -1365,7 +1365,7 @@ window.DB = {
     publishAct: '已发布，小程序端立即可见',
     enroll: '报名成功，凭二维码入场',
     needReal: '需先完成实名认证才能报名',
-    give: '平台不代收：已跳转寺院对公账户信息',
+    give: '已跳转寺院对公账户信息',
     checkin: '签到成功',
     saveLedger: '已保存，流水待对账',
     reconcile: '已标记为已对账',
@@ -1896,7 +1896,7 @@ window.DB = {
     h += '<div class="metric acc"><div class="ml">纳管寺院</div><div class="mv">' + g.templesDone + '<small>/ ' + g.temples + ' 家</small></div><div class="mh">待审核 2 家，已退回 1 家</div></div>';
     h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + g.acts + '<small>场</small></div><div class="mh">待审核报备 3 场，进行中 5 场</div></div>';
     h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">其中资金类 1 条（大额异动）</div></div>';
-    h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">口径：各寺上报台账合计（平台不代收）</div></div>';
+    h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">各寺上报台账合计</div></div>';
     h += '</div>';
 
     h += '<div class="row"><div class="col-7">';
@@ -2177,7 +2177,7 @@ window.DB = {
   }};
 
   P['g-cash'] = { plat: 'g', render: function () {
-    var h = ui.pageHead('资金流水查阅', '只读。平台不代收、不沉淀、不改寺院原始账。',
+    var h = ui.pageHead('资金流水查阅', '',
       ui.btn('导出流水', 'exportX:ledger'));
     h += '<div class="grid g3" style="margin:14px 0">';
     h += '<div class="metric"><div class="ml">本月合计（全市）</div><div class="mv">' + (DB.gov.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">较上月 +12.4%</div></div>';
@@ -2376,7 +2376,7 @@ window.DB = {
     h += '</tbody></table></div></div>';
     h += '<div class="card"><div class="card-head"><h3>对公账户</h3></div><div class="card-body">';
     if (window.can('finance')) {
-      h += ui.kv([['开户行', '中国银行福州鼓楼支行'], ['账号', '<span class="mono">4188 **** 6621</span>'], ['户名', '福州西禅寺'], ['资金隔离', ui.tag('已隔离，平台不代收', 'ok')]]);
+      h += ui.kv([['开户行', '中国银行福州鼓楼支行'], ['账号', '<span class="mono">4188 **** 6621</span>'], ['户名', '福州西禅寺'], ['资金隔离', ui.tag('已隔离', 'ok')]]);
     } else {
       h += '<div class="alert alert-warn"><span class="ai">!</span><div>当前身份（' + esc(window.curRole().name) + '）<b>无权查看</b>对公账户信息。</div></div>';
     }
@@ -2662,7 +2662,7 @@ window.DB = {
   }};
 
   P['b-ledger'] = { plat: 'b', perm: 'finance', render: function () {
-    var h = ui.pageHead('功德台账', '电子功德簿　|　平台不代收、不沉淀资金',
+    var h = ui.pageHead('功德台账', '电子功德簿',
       ui.btn('导入银行流水', 'modal:importBank') + ui.btn('登记一笔', 'modal:addLedger', 'btn-primary'));
     h += '<div class="grid g4" style="margin:14px 0">';
     h += '<div class="metric"><div class="ml">本月合计</div><div class="mv">8.6<small>万元</small></div><div class="mh">较上月 +11.2%</div></div>';
@@ -3530,7 +3530,7 @@ window.DB = {
   /* ============ 9. 自愿布施 ============ */
   P['c-give'] = { plat: 'c', render: function () {
     var b = '';
-    b += '<div class="cp"><div class="cp-give"><div class="g1">自愿布施，随喜功德</div><div class="g2">本平台不代收任何款项<br>布施直接进入寺院对公账户</div></div></div>';
+    b += '<div class="cp"><div class="cp-give"><div class="g1">自愿布施，随喜功德</div><div class="g2">布施直接进入寺院对公账户</div></div></div>';
     b += '<div class="cp"><div class="cp-sec">方式一：银行转账</div>';
     b += '<div class="cp-list">';
     b += '<div class="cp-li">户名<span class="r">福州西禅寺</span></div>';
@@ -3540,8 +3540,7 @@ window.DB = {
     b += '<div class="cp-tip" style="text-align:left;margin-top:8px">长按复制账号，转账备注可填写"功德"</div></div>';
     b += '<div class="cp"><div class="cp-sec">方式二：现场功德箱</div>';
     b += '<div class="cp-p">寺院山门内设有功德箱，开放时间 07:00 - 17:00。现场布施由寺院二人以上共同开箱清点。</div></div>';
-    b += '<div class="cp"><div class="cp-real"><b>合规说明：</b>依据《宗教事务条例》及宗教活动场所财务管理相关规定，本平台<b>不提供在线收款、不代收捐赠、不设网络功德箱</b>。所有布施均直接进入寺院单位银行结算账户或线下功德箱。</div></div>';
-    return roleHead('信众小程序自愿布施', '自愿布施，平台不代收任何款项', cRoles()) +
+    return roleHead('信众小程序自愿布施', '自愿布施', cRoles()) +
       phone('自愿布施', b, { back: 'c-home' });
   }};
 
@@ -3581,7 +3580,7 @@ window.DB = {
     b += '<div class="rl"><span>金额</span><b class="amt">¥ 500.00</b></div>';
     b += '<div class="rl"><span>方式</span><b>对公账户转账</b></div>';
     b += '<div class="rl"><span>时间</span><b>2026-11-20 10:24</b></div>';
-    b += '<div class="rfoot">本凭证由寺院根据到账信息开具，平台不代收、不代开</div>';
+    b += '<div class="rfoot">本凭证由寺院根据到账信息开具</div>';
     b += '</div></div>';
     b += '<div class="cp"><button class="cp-btn ghost" data-act="toast:已保存到相册">保存凭证</button></div>';
     return roleHead('信众小程序捐赠凭证', '凭证由寺院根据到账信息开具', cRoles()) +
@@ -3809,7 +3808,7 @@ window.DB = {
     role: 'g', code: 'A7', group: '资金与预警', page: 'g-cash', cap: '资金流水查阅', addr: 'mzj.fuzhou.gov.cn/fund',
     tip: '监管看的是台账汇总，不是寺院的钱包：平台不代收、不沉淀资金，只做上报数据的比对与异常发现。',
     notes: [
-      { on: '平台不代收', k: '资金边界', html: '所有金额来自寺院按月上报的台账：平台<b>不接支付通道、不持有资金、不做分账</b>。' },
+      { on: '流水明细', k: '资金边界', html: '所有金额来自寺院按月上报的台账：平台<b>不接支付通道、不持有资金、不做分账</b>；监管端只读查阅。' },
       { on: '导出', k: '导出行为', html: '点「导出」下载台账 CSV，含<b>日期、类型、渠道、金额、经办人</b>；导出不改变任何记录。' },
       { on: '本月合计', k: '统计口径', html: '收入按<b>到账日</b>、支出按<b>支付日</b>记；跨月补录的按原发生日期归月，避免月度报表对不上。' }
     ],
@@ -3981,7 +3980,7 @@ window.DB = {
     role: 'b', code: 'B7', group: '财务', page: 'b-ledger', cap: '功德台账', addr: 'oa.xichansi.org.cn/ledger',
     tip: '电子功德簿，不是收款码。每笔钱都在寺院对公户，平台只记流水、做对账，不碰资金。',
     notes: [
-      { on: '平台不代收、不沉淀资金', k: '资金边界', html: '平台<b>不接支付通道、不留存资金、不做分账</b>；台账记对公户实际到账，由财务手工登记或导入银行流水。' },
+      { on: '电子功德簿', k: '资金边界', html: '平台<b>不接支付通道、不留存资金、不做分账</b>；台账记对公户实际到账，由财务手工登记或导入银行流水。' },
       { on: '对账', k: '对账规则', html: '导入银行流水后系统按<b>金额与日期自动匹配</b>台账：匹配上的标已对账，对不上的留在待对账人工核。' },
       { on: '导入银行流水', k: '导入入口', html: '点「导入银行流水」上传 CSV，选账户、填说明；<b>格式不对会提示哪一行有问题</b>。' },
       { on: '登记一笔', k: '手工登记', html: '点「登记一笔」手工登现金流水；<b>类型、渠道、金额、日期</b>四项必填。' }
@@ -4334,10 +4333,9 @@ window.DB = {
     role: 'c', code: 'C7', group: '我的与服务', page: 'c-give', cap: '自愿布施', addr: '微信小程序 自愿布施',
     tip: '这一屏是全项目合规红线：平台不代收、不设网络功德箱。信众看到的是寺院对公账户，不是支付按钮。',
     notes: [
-      { on: '本平台不代收任何款项', k: '合规红线', html: '依据《宗教事务条例》：平台<b>不提供在线收款、不代收捐赠、不设网络功德箱</b>；布施直接进寺院对公账户或线下功德箱。' },
+      { on: '布施直接进入寺院对公账户', k: '资金去向', html: '布施<b>直接进寺院对公账户</b>：线上只展示账户信息供转账核对，不做在线收款。' },
       { on: '复制', k: '复制账号', html: '点账号行<b>复制对公账号</b>并提示「账号已复制」；只复制，不跳转支付，不生成订单。' },
       { on: '现场功德箱', k: '线下方式', html: '<b>现场功德箱</b>由寺院二人以上共同开箱清点，收入计入功德台账；平台不参与，只接收上报数据。' },
-      { on: '合规说明', k: '条款依据', html: '合规声明写明<b>依据哪条法规、平台做了什么、不做什么</b>，给评审和监管看。' }
     ],
     layers: [
       { kind: 'toast', label: '复制账号', cap: '提示：复制对公账号', text: '账号已复制', notes: [
@@ -4444,7 +4442,7 @@ window.DB = {
     tip: '凭证是寺院开的，不是平台开的。编号、金额、时间都能对上台账，用于报销或留档。',
     notes: [
       { on: '凭证编号', k: '编号规则', html: '<b>FZ-XCS-日期-流水四位</b>；一证一号，与功德台账流水号一一对应，可据此倒查。' },
-      { on: '平台不代收、不代开', k: '开具主体', html: '凭证<b>由寺院开具</b>：平台不代收、不代开，只做展示与保存，不具票据效力。' },
+      { on: '本凭证由寺院根据到账信息开具', k: '开具主体', html: '凭证<b>由寺院开具</b>，平台只做展示与保存，不具票据效力。' },
       { on: '保存凭证', k: '保存', html: '点「保存凭证」存到相册（演示为提示）；<b>不重复开具、不改变金额</b>。' }
     ],
     layers: [

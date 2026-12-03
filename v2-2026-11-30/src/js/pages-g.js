@@ -12,7 +12,7 @@
     h += '<div class="metric acc"><div class="ml">纳管寺院</div><div class="mv">' + g.templesDone + '<small>/ ' + g.temples + ' 家</small></div><div class="mh">待审核 2 家，已退回 1 家</div></div>';
     h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + g.acts + '<small>场</small></div><div class="mh">待审核报备 3 场，进行中 5 场</div></div>';
     h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">其中资金类 1 条（大额异动）</div></div>';
-    h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">口径：各寺上报台账合计（平台不代收）</div></div>';
+    h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">各寺上报台账合计</div></div>';
     h += '</div>';
 
     h += '<div class="row"><div class="col-7">';
@@ -293,7 +293,7 @@
   }};
 
   P['g-cash'] = { plat: 'g', render: function () {
-    var h = ui.pageHead('资金流水查阅', '只读。平台不代收、不沉淀、不改寺院原始账。',
+    var h = ui.pageHead('资金流水查阅', '',
       ui.btn('导出流水', 'exportX:ledger'));
     h += '<div class="grid g3" style="margin:14px 0">';
     h += '<div class="metric"><div class="ml">本月合计（全市）</div><div class="mv">' + (DB.gov.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">较上月 +12.4%</div></div>';

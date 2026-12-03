@@ -101,7 +101,7 @@
     h += '</tbody></table></div></div>';
     h += '<div class="card"><div class="card-head"><h3>对公账户</h3></div><div class="card-body">';
     if (window.can('finance')) {
-      h += ui.kv([['开户行', '中国银行福州鼓楼支行'], ['账号', '<span class="mono">4188 **** 6621</span>'], ['户名', '福州西禅寺'], ['资金隔离', ui.tag('已隔离，平台不代收', 'ok')]]);
+      h += ui.kv([['开户行', '中国银行福州鼓楼支行'], ['账号', '<span class="mono">4188 **** 6621</span>'], ['户名', '福州西禅寺'], ['资金隔离', ui.tag('已隔离', 'ok')]]);
     } else {
       h += '<div class="alert alert-warn"><span class="ai">!</span><div>当前身份（' + esc(window.curRole().name) + '）<b>无权查看</b>对公账户信息。</div></div>';
     }
@@ -387,7 +387,7 @@
   }};
 
   P['b-ledger'] = { plat: 'b', perm: 'finance', render: function () {
-    var h = ui.pageHead('功德台账', '电子功德簿　|　平台不代收、不沉淀资金',
+    var h = ui.pageHead('功德台账', '电子功德簿',
       ui.btn('导入银行流水', 'modal:importBank') + ui.btn('登记一笔', 'modal:addLedger', 'btn-primary'));
     h += '<div class="grid g4" style="margin:14px 0">';
     h += '<div class="metric"><div class="ml">本月合计</div><div class="mv">8.6<small>万元</small></div><div class="mh">较上月 +11.2%</div></div>';

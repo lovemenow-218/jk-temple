@@ -378,7 +378,7 @@
   /* ============ 9. 自愿布施 ============ */
   P['c-give'] = { plat: 'c', render: function () {
     var b = '';
-    b += '<div class="cp"><div class="cp-give"><div class="g1">自愿布施，随喜功德</div><div class="g2">本平台不代收任何款项<br>布施直接进入寺院对公账户</div></div></div>';
+    b += '<div class="cp"><div class="cp-give"><div class="g1">自愿布施，随喜功德</div><div class="g2">布施直接进入寺院对公账户</div></div></div>';
     b += '<div class="cp"><div class="cp-sec">方式一：银行转账</div>';
     b += '<div class="cp-list">';
     b += '<div class="cp-li">户名<span class="r">福州西禅寺</span></div>';
@@ -388,8 +388,7 @@
     b += '<div class="cp-tip" style="text-align:left;margin-top:8px">长按复制账号，转账备注可填写"功德"</div></div>';
     b += '<div class="cp"><div class="cp-sec">方式二：现场功德箱</div>';
     b += '<div class="cp-p">寺院山门内设有功德箱，开放时间 07:00 - 17:00。现场布施由寺院二人以上共同开箱清点。</div></div>';
-    b += '<div class="cp"><div class="cp-real"><b>合规说明：</b>依据《宗教事务条例》及宗教活动场所财务管理相关规定，本平台<b>不提供在线收款、不代收捐赠、不设网络功德箱</b>。所有布施均直接进入寺院单位银行结算账户或线下功德箱。</div></div>';
-    return roleHead('信众小程序自愿布施', '自愿布施，平台不代收任何款项', cRoles()) +
+    return roleHead('信众小程序自愿布施', '自愿布施', cRoles()) +
       phone('自愿布施', b, { back: 'c-home' });
   }};
 
@@ -429,7 +428,7 @@
     b += '<div class="rl"><span>金额</span><b class="amt">¥ 500.00</b></div>';
     b += '<div class="rl"><span>方式</span><b>对公账户转账</b></div>';
     b += '<div class="rl"><span>时间</span><b>2026-11-20 10:24</b></div>';
-    b += '<div class="rfoot">本凭证由寺院根据到账信息开具，平台不代收、不代开</div>';
+    b += '<div class="rfoot">本凭证由寺院根据到账信息开具</div>';
     b += '</div></div>';
     b += '<div class="cp"><button class="cp-btn ghost" data-act="toast:已保存到相册">保存凭证</button></div>';
     return roleHead('信众小程序捐赠凭证', '凭证由寺院根据到账信息开具', cRoles()) +
