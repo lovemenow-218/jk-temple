@@ -274,6 +274,13 @@
     h += '<div>✓ 人流控制：分时段入场，单时段上限 120 人</div>';
     h += '<div>✓ 应急预案：已制定，含踩踏、火情、极端天气三类</div>';
     h += '</div></div></div>';
+    h += '<div class="card"><div class="card-head"><h3>报备材料</h3></div><div class="card-body">';
+    h += '<div style="font-size:13px;line-height:2.05">';
+    var mats = ['活动方案', '安全保障方案', '场所证明材料', '负责人承诺书'];
+    for (var mi = 0; mi < mats.length; mi++) {
+      h += '<div>✓ ' + mats[mi] + '　' + ui.tag('已上传', 'ok') + '　<a style="color:var(--accent);cursor:pointer" data-act="toast:已打开材料预览">查看</a></div>';
+    }
+    h += '</div></div></div>';
     h += '</div>';
     h += '<div class="col-5">';
     h += '<div class="card"><div class="card-head"><h3>审核意见</h3></div><div class="card-body">';
@@ -281,7 +288,6 @@
       '<span class="tag tag-ok" style="padding:5px 12px;cursor:pointer">通过</span>' +
       '<span class="tag tag-danger" style="padding:5px 12px;cursor:pointer">退回补充</span></div></div>';
     h += '<div class="field"><label>意见（退回时必填）</label><textarea class="textarea" placeholder="例：安全保障方案需补充医疗救护人员配置"></textarea></div>';
-    h += '<div class="tip" style="font-size:11.5px;color:var(--t3);margin-top:8px">审核通过后，寺院端才可发布活动；发布后小程序端立即可见。</div>';
     h += '</div></div>';
     h += '<div class="card"><div class="card-head"><h3>办理轨迹</h3></div><div class="card-body"><div class="timeline">';
     h += '<div class="tl-item done"><div class="tt">寺院提交事前报备</div><div class="td">2026-11-25 10:12　释某某</div></div>';
