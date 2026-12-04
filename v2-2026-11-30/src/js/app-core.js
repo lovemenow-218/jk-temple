@@ -67,7 +67,7 @@
   var NAV = {
     g: [
       { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }] },
-      { k: 'org',  t: '场所与活动', icon: '⛩', items: [{ id: 'g-temple', name: '寺院档案核验', num: '2' }, { id: 'g-act', name: '活动报备审核', num: '3' }] },
+      { k: 'org',  t: '场所与活动', icon: '⛩', items: [{ id: 'g-temple', name: '寺院档案核验', num: '2' }, { id: 'g-temple-manage', name: '寺院管理' }, { id: 'g-act', name: '活动报备审核', num: '3' }] },
       { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '2' }] },
       { k: 'stat', t: '统计',       icon: '▤', items: [{ id: 'g-report', name: '报表与上报' }, { id: 'g-archive', name: '事后追溯与归档' }] }
     ],
@@ -480,6 +480,7 @@
       return;
     }
     if (v.indexOf('openGAct:') === 0) { window.__gActIdx = parseInt(v.slice(9), 10) || 0; go('g-act-detail'); return; }
+    if (v.indexOf('openMgmt:') === 0) { window.__mgmtIdx = parseInt(v.slice(9), 10) || 0; go('g-temple-manage-detail'); return; }
     if (v.indexOf('signOpen:') === 0) { window.__signIdx = parseInt(v.slice(9), 10) || 0; go('b-sign-live'); return; }
     if (v.indexOf('signQr:') === 0) { window.__signIdx = parseInt(v.slice(7), 10) || 0; openActModal('showQr', node); return; }
     if (v === 'resubmitAct') { window.__actFormVariant = 'resubmit'; go('b-act-new'); return; }

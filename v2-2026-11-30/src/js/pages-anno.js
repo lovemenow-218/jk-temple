@@ -34,7 +34,7 @@
     var plat = meta.plat, savedP = st.p, savedPage = st.page, savedRole = st.role[plat], html;
     var savedVariant = window.__actFormVariant;
     window.__actFormVariant = s.variant || '';
-    if (s.resetIdx) { window.__gActIdx = 0; window.__signIdx = 0; }
+    if (s.resetIdx) { window.__gActIdx = 0; window.__signIdx = 0; window.__mgmtIdx = 0; }
     st.p = plat; st.page = s.page;
     if (s.asRole && s.asRole[plat]) st.role[plat] = s.asRole[plat];
     try { html = meta.render(); } catch (e) { html = '<div style="padding:40px;color:#c00">渲染失败：' + s.page + '</div>'; }
@@ -47,7 +47,7 @@
   var RAIL = {
     g: { t: '民宗事务监管平台', items: [
       ['总览', '监管工作台', 'g-home'], ['总览', '辖区总览', 'g-map'],
-      ['场所与活动', '寺院档案核验', 'g-temple'], ['场所与活动', '活动报备审核', 'g-act'],
+      ['场所与活动', '寺院档案核验', 'g-temple'], ['场所与活动', '寺院管理', 'g-temple-manage'], ['场所与活动', '活动报备审核', 'g-act'],
       ['资金与预警', '资金流水查阅', 'g-cash'], ['资金与预警', '预警处置', 'g-warn'],
       ['统计', '报表与上报', 'g-report']] },
     b: { t: '寺院运营管理平台', items: [

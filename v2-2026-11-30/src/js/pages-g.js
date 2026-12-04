@@ -66,7 +66,9 @@
   P['g-temple'] = { plat: 'g', render: function () {
     var h = ui.pageHead('寺院档案核验', '一寺一档：证照、建筑、教职人员三类底数',
       ui.btn('导出寺院名录', 'exportX:templeList'));
-    h += '<div class="card"><div class="card-head"><h3>待审核 2</h3></div><div class="card-body tight">';
+    var waitT = 0;
+    for (var w = 0; w < DB.temples.length; w++) if (DB.temples[w].statusKey === 'wait') waitT++;
+    h += '<div class="card"><div class="card-head"><h3>待审核 ' + waitT + '</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>寺院</th><th>所属辖区</th><th>级别</th><th>提交时间</th><th>证照</th><th>状态</th><th></th></tr></thead><tbody>';
     for (var i = 0; i < DB.temples.length; i++) {
       var t = DB.temples[i];
@@ -227,6 +229,162 @@
     h += '</div></div>';
     return h;
   }};
+
+  /* ============ 寺院管理：场所账号与在册人员（按场所编号归集） ============ */
+  function mgmtOf(t) { return (DB.templeMgmt || {})[t.id] || { account: { status: '待核验', phone: '—', openedAt: '—', holder: t.legal }, people: [], logs: [] }; }
+
+  P['g-temple-manage'] = { plat: 'g', render: function () {
+    var h = ui.pageHead('寺院管理', '按场所维度管理主账号、住持与在册人员；人员名册监管只读',
+      ui.btn('新增寺院', 'modal:addTemple', 'btn-primary'));
+    var done = 0, opened = 0, people = 0;
+    for (var q = 0; q < DB.temples.length; q++) {
+      var tq = DB.temples[q], mq = mgmtOf(tq);
+      if (tq.statusKey === 'done') done++;
+      if (mq.account.status === '已开通') opened++;
+      people += mq.people.length;
+    }
+    h += '<div class="grid g4" style="margin:14px 0">';
+    h += '<div class="metric"><div class="ml">纳管寺院</div><div class="mv">' + done + '<small>家</small></div><div class="mh">本辖区已核验建档</div></div>';
+    h += '<div class="metric"><div class="ml">主账号已开通</div><div class="mv">' + opened + '<small>家</small></div><div class="mh">档案核验通过后系统生成</div></div>';
+    h += '<div class="metric warn"><div class="ml">待核验 / 停用</div><div class="mv">' + (DB.temples.length - opened) + '<small>家</small></div><div class="mh">暂不能登录寺院端</div></div>';
+    h += '<div class="metric"><div class="ml">在册人员</div><div class="mv">' + people + '<small>人</small></div><div class="mh">住持 / 教职人员 / 工作人员</div></div>';
+    h += '</div>';
+    h += '<div class="card"><div class="card-head"><h3>寺院名录</h3><span class="hint">点「管理」查看该寺账号与在册人员</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>场所编号</th><th>寺院名称</th><th>所属辖区</th><th>档案状态</th><th>主账号</th><th>住持</th><th>开通时间</th><th></th></tr></thead><tbody>';
+    for (var i = 0; i < DB.temples.length; i++) {
+      var t = DB.temples[i], m = mgmtOf(t);
+      h += '<tr><td class="mono small">' + esc(t.id) + '</td><td class="strong">' + esc(t.name) + '</td><td>' + esc(t.district) + '</td>';
+      h += '<td>' + ui.statusTag(t.status, t.statusKey) + '</td>';
+      h += '<td>' + ui.tag(m.account.status, m.account.status === '已开通' ? 'ok' : m.account.status === '停用' ? 'danger' : 'warn') + '</td>';
+      h += '<td>' + esc(m.account.holder === '—' ? '—' : m.account.holder) + '</td><td class="num">' + esc(m.account.openedAt) + '</td>';
+      h += '<td class="op"><a data-act="openMgmt:' + i + '">管理</a></td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  P['g-temple-manage-detail'] = { plat: 'g', render: function () {
+    var i = window.__mgmtIdx || 0, t = DB.temples[i], m = mgmtOf(t), a = m.account;
+    var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:g-temple-manage">寺院管理</a> / <b>' + esc(t.name) + '</b></div>';
+    h += ui.pageHead(t.name, t.id + '　|　' + t.district + '　|　' + t.grade,
+      ui.btn('住持变更', 'modal:changeHolder') + ui.btn(a.status === '停用' ? '恢复账号' : '停用账号', 'modal:toggleAccount', 'btn-primary'));
+    h += '<div class="row"><div class="col-7">';
+    h += '<div class="card"><div class="card-head"><h3>场所与账号</h3></div><div class="card-body">';
+    h += ui.kv([['场所名称', esc(t.name)], ['场所编号', '<span class="mono">' + esc(t.id) + '</span>'],
+      ['所属辖区', esc(t.district)], ['场所地址', esc(t.addr)],
+      ['电子档案号', t.statusKey === 'done' ? '<span class="mono">' + esc(t.id) + '</span>' : '— 未生成 —'],
+      ['档案状态', ui.statusTag(t.status, t.statusKey)],
+      ['主账号状态', ui.tag(a.status, a.status === '已开通' ? 'ok' : a.status === '停用' ? 'danger' : 'warn')],
+      ['绑定手机', '<span class="mono">' + esc(a.phone) + '</span>'],
+      ['账号开通时间', esc(a.openedAt)], ['当前住持', esc(a.holder)]]);
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>在册人员</h3><span class="hint">' + m.people.length + ' 人，监管只读；手机号脱敏</span></div><div class="card-body tight">';
+    h += '<table class="tbl compact"><thead><tr><th>姓名</th><th>类别</th><th>职务</th><th>教职人员证号</th><th>手机号</th><th>账号状态</th><th>备案状态</th></tr></thead><tbody>';
+    if (!m.people.length) h += '<tr><td colspan="7" class="muted" style="text-align:center">该场所暂无在册人员</td></tr>';
+    for (var k = 0; k < m.people.length; k++) {
+      var p = m.people[k];
+      h += '<tr><td class="strong">' + esc(p.name) + '</td><td>' + esc(p.kind) + '</td><td>' + esc(p.role) + '</td>';
+      h += '<td class="mono small">' + esc(p.cert) + '</td><td class="mono small">' + esc(p.phone) + '</td>';
+      h += '<td>' + ui.tag(p.acct, p.acct === '已开通' ? 'ok' : 'warn') + '</td><td>' + ui.tag(p.state, p.state === '在职' ? 'ok' : 'mute') + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '</div><div class="col-5">';
+    h += '<div class="card"><div class="card-head"><h3>业务概览</h3></div><div class="card-body">';
+    h += '<div class="small muted" style="line-height:2">本场所报备活动 3 场、功德台账月报 1 份、预警处置 0 条；<br>业务数据按场所编号归集，与其他寺院互不可见。</div>';
+    h += '</div></div>';
+    h += '<div class="card"><div class="card-head"><h3>办理轨迹</h3></div><div class="card-body"><div class="timeline">';
+    for (var g = 0; g < m.logs.length; g++) {
+      h += '<div class="tl-item ' + (g === 0 ? 'cur' : 'done') + '"><div class="tt">' + esc(m.logs[g].t) + '</div><div class="td">' + esc(m.logs[g].d) + '</div></div>';
+    }
+    h += '</div></div></div>';
+    h += '</div></div>';
+    return h;
+  }};
+
+  window.MODALS.addTemple = function () {
+    openForm({
+      title: '新增寺院（录入档案）',
+      submit: '提交核验',
+      width: 620,
+      fields: [
+        { key: 'name', label: '场所名称', required: true, value: '', placeholder: '按场所登记证原文填写' },
+        { key: 'regno', label: '场所登记证号', required: true, value: '', placeholder: '闽宗场字第 xxxx 号' },
+        { key: 'grade', label: '场所级别', type: 'select', opts: ['一般寺院', '省重点寺院', '全国重点寺院'], value: '一般寺院' },
+        { key: 'district', label: '所属辖区', type: 'select', opts: ['鼓楼区', '台江区', '仓山区', '晋安区', '马尾区', '长乐区'], value: '鼓楼区' },
+        { key: 'addr', label: '详细地址', required: true, span: true, value: '', placeholder: '用于现场核查与监管派单' },
+        { key: 'legal', label: '负责人姓名', required: true, value: '', placeholder: '与教职人员证一致' },
+        { key: 'cert', label: '教职人员证号', required: true, value: '', placeholder: '宗教教职人员证 xxxxxxxx' },
+        { key: 'phone', label: '负责人手机', required: true, value: '', placeholder: '主账号核验码发送号码' },
+        { key: 'note', label: '录入说明', type: 'textarea', value: '', placeholder: '写清信息来源，如日常排查发现、名录初始化' }
+      ],
+      onSubmit: function (v) {
+        var id = 'JKT-FZ-' + String(DB.temples.length + 1).padStart(3, '0');
+        DB.temples.push({
+          id: id, name: v.name, short: v.name.slice(-3), grade: v.grade, district: v.district, addr: v.addr,
+          legal: v.legal, legalPhone: v.phone, founded: '—', area: '—',
+          status: '待审核', statusKey: 'wait', registeredAt: '2026-12-04', verifiedBy: '—',
+          certs: [{ name: '宗教活动场所登记证', no: v.regno, exp: '—', state: '待核验' }],
+          buildings: [], staff: [], finance: { account: '未登记', accountName: '—', isolated: false }
+        });
+        DB.templeMgmt[id] = {
+          account: { status: '待核验', phone: '138****' + v.phone.slice(-4), openedAt: '—', holder: v.legal },
+          people: [{ name: v.legal, kind: '住持', role: '场所负责人', cert: v.cert, phone: '138****' + v.phone.slice(-4), acct: '待核验', state: '待核验' }],
+          logs: [{ t: '监管录入场所档案', d: '2026-12-04 10:50　核验通过后生成电子档案号与主账号' }]
+        };
+        closeModal();
+        toast('已录入「' + v.name + '」，进入待核验队列；核验通过后生成档案号与主账号');
+        if (window.APP.state.page === 'g-temple-manage') window.APP.render();
+      }
+    });
+  };
+
+  window.MODALS.changeHolder = function () {
+    var i = window.__mgmtIdx || 0, t = DB.temples[i], m = mgmtOf(t);
+    openForm({
+      title: '住持变更 · ' + t.name,
+      submit: '提交核验',
+      fields: [
+        { key: 'name', label: '新住持姓名', required: true, value: '', placeholder: '与教职人员证一致' },
+        { key: 'cert', label: '教职人员证号', required: true, value: '', placeholder: '宗教教职人员证 xxxxxxxx' },
+        { key: 'phone', label: '核验手机', required: true, value: '', placeholder: '主账号核验码发送号码' },
+        { key: 'why', label: '变更原因', type: 'select', opts: ['离任移交', '岗位调整', '其他'], value: '离任移交' },
+        { key: 'at', label: '生效日期', type: 'date', value: '2026-12-04' },
+        { key: 'note', label: '说明', type: 'textarea', value: '', placeholder: '写明交接情况与备案材料' }
+      ],
+      onSubmit: function (v) {
+        m.account.holder = v.name;
+        m.account.phone = '138****' + v.phone.slice(-4);
+        m.people.unshift({ name: v.name, kind: '住持', role: '场所负责人', cert: v.cert, phone: m.account.phone, acct: m.account.status, state: '待核验' });
+        m.logs.unshift({ t: '住持变更 · ' + v.name, d: v.at + '　' + v.why + '，新住持备案核验通过后重新绑定主账号' });
+        t.legal = v.name;
+        closeModal();
+        toast('住持变更已提交核验，通过后重新绑定主账号');
+        if (window.APP.state.page === 'g-temple-manage-detail') window.APP.render();
+      }
+    });
+  };
+
+  window.MODALS.toggleAccount = function () {
+    var i = window.__mgmtIdx || 0, t = DB.temples[i], m = mgmtOf(t), off = m.account.status === '停用';
+    openConfirm({
+      title: off ? '恢复主账号' : '停用主账号',
+      hint: off ? '恢复后住持可用原账号登录寺院端，人员备案与数据权限不变。' : '停用后该寺院全部账号无法登录，已报备活动不受影响；需写明原因并留痕。',
+      html: '<div class="form-row"><div class="form-item"><label>操作原因<i>*</i></label>' +
+        '<input class="inp" id="acctWhy" value="' + (off ? '整改完成，恢复使用' : '场所整改中，暂停平台权限') + '"></div></div>' +
+        '<div class="form-row"><div class="form-item"><label>经办人</label><input class="inp" id="acctBy" value="鼓楼区民宗局 李某某"></div></div>',
+      submit: off ? '确认恢复' : '确认停用',
+      onSubmit: function (mask) {
+        var why = mask.querySelector('#acctWhy').value.trim() || '未填写原因';
+        var by = mask.querySelector('#acctBy').value.trim() || '—';
+        m.account.status = off ? '已开通' : '停用';
+        for (var k = 0; k < m.people.length; k++) m.people[k].acct = off ? '已开通' : '停用';
+        m.logs.unshift({ t: off ? '主账号恢复' : '主账号停用', d: '2026-12-04 10:50　' + by + '　' + why });
+        closeModal();
+        toast(off ? '主账号已恢复，住持可正常登录' : '主账号已停用，该寺院账号无法登录');
+        if (window.APP.state.page === 'g-temple-manage-detail') window.APP.render();
+      }
+    });
+  };
 
   window.MODALS.batchApprove = function () {
     var waits = [], i;
