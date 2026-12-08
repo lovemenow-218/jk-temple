@@ -595,30 +595,56 @@
   }};
 
   window.MODALS.addDevice = function () {
-    openForm({
-      title: '新增设备',
-      submit: '保存并接入',
-      width: 620,
-      fields: [
-        { key: 'id', label: '设备编号', required: true, value: 'IOT-FZ-01' + (DB.devices.length + 1), placeholder: 'IOT-FZ-0107' },
-        { key: 'type', label: '设备类型', type: 'select', required: true, opts: ['人流计数', '消防监测'], value: '人流计数' },
-        { key: 'loc', label: '安装位置', required: true, value: '', placeholder: '如 山门入口' },
-        { key: 'model', label: '设备型号', value: '', placeholder: '如 客流统计一体机' },
-        { key: 'comm', label: '通信方式', type: 'select', required: true, opts: ['NB-IoT', '4G', 'WiFi'], value: 'NB-IoT' },
-        { key: 'bind', label: '绑定对象', type: 'select', opts: ['—', '丙午年新春祈福法会', '周末禅修体验'], value: '—' },
-        { key: 'note', label: '备注', type: 'textarea', value: '', placeholder: '安装与调试说明' }
-      ],
-      onSubmit: function (v) {
+    var pool = DB.iotCandidates || [];
+    function joined(id) {
+      for (var i = 0; i < DB.devices.length; i++) if (DB.devices[i].id === id) return true;
+      return false;
+    }
+    function pickRows() {
+      var h = '', first = false;
+      if (!pool.length) return '<tr><td colspan="6" class="small muted">接口未返回可接入设备</td></tr>';
+      for (var i = 0; i < pool.length; i++) {
+        var c = pool[i], yes = joined(c.id), chk = '';
+        if (!yes && !first) { chk = ' checked'; first = true; }
+        h += '<tr' + (yes ? ' class="muted"' : '') + '><td><input type="radio" name="iotPick" value="' + esc(c.id) + '"' + (yes ? ' disabled' : '') + chk + '></td>' +
+          '<td class="mono small">' + esc(c.id) + '</td><td>' + esc(c.type) + '</td><td class="small">' + esc(c.model) +
+          '</td><td class="small">' + esc(c.comm) + '</td><td>' + (yes ? ui.tag('已接入', 'mute') : ui.tag('可接入', 'ok')) + '</td></tr>';
+      }
+      return h;
+    }
+    var body = '<div class="small muted" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">' +
+      '<span>设备列表来自物联网平台接口，一次接入一台；已接入的设备不可重复选。</span>' +
+      '<button class="btn" id="iotRefresh" type="button">重新获取</button></div>' +
+      '<table class="tbl"><thead><tr><th></th><th>设备编号</th><th>类型</th><th>型号</th><th>通信方式</th><th>接口状态</th></tr></thead>' +
+      '<tbody id="iotPool">' + pickRows() + '</tbody></table>' +
+      '<div class="form-row" style="margin-top:14px">' +
+      '<div class="form-item"><label>安装位置<i>*</i></label><input class="inp" id="f_loc" placeholder="如 山门入口"></div>' +
+      '<div class="form-item"><label>绑定对象</label><select class="inp" id="f_bind"><option>—</option><option>丙午年新春祈福法会</option><option>周末禅修体验</option></select></div>' +
+      '</div>';
+    var footer = '<button class="btn" data-close>取消</button><button class="btn btn-primary" id="fSubmit">接入选中设备</button>';
+    openModal(modalShell('从物联网平台接入设备', body, footer), { width: 780, onMount: function (mask) {
+      mask.querySelector('#iotRefresh').onclick = function () {
+        mask.querySelector('#iotPool').innerHTML = pickRows();
+        toast('已从物联网平台重新获取设备列表');
+      };
+      mask.querySelector('#fSubmit').onclick = function () {
+        var pick = mask.querySelector('input[name="iotPick"]:checked');
+        if (!pick) { toast('请先选择一台可接入设备'); return; }
+        var loc = mask.querySelector('#f_loc').value.trim();
+        if (!loc) { mask.querySelector('#f_loc').classList.add('inp-err'); toast('请填写安装位置'); return; }
+        var cand = null;
+        for (var i = 0; i < pool.length; i++) if (pool[i].id === pick.value) cand = pool[i];
+        if (!cand || joined(cand.id)) { toast('该设备已接入，请重新选择'); return; }
         DB.devices.push({
-          id: v.id, temple: '福州西禅寺', type: v.type, model: v.model || '—', loc: v.loc,
-          bind: v.bind, comm: v.comm, status: '在线', last: '2026-11-27 15:30',
+          id: cand.id, temple: '福州西禅寺', type: cand.type, model: cand.model, loc: loc,
+          bind: mask.querySelector('#f_bind').value, comm: cand.comm, status: '在线', last: cand.lastSeen,
           reading: '刚接入，等待首条上报', reports: [], alarms: []
         });
         closeModal();
         toast('设备已接入，等待首条数据上报');
         if (window.APP && window.APP.state.page === 'b-device') window.APP.render();
-      }
-    });
+      };
+    } });
   };
 
   P['b-device-detail'] = { plat: 'b', render: function () {

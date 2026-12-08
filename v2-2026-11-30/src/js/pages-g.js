@@ -63,21 +63,23 @@
     return h;
   }};
 
-  /* 设备监控：监管端只读，看辖区设备在线率、离线设备与设备告警 */
+  /* 设备预警：监管端只读，接告警、看处置留痕，不维护设备、不看监控画面 */
   P['g-device'] = { plat: 'g', render: function () {
     var all = DB.devices || [];
-    var onN = 0, offN = 0, badN = 0, alarms = [];
+    var onN = 0, offN = 0, badN = 0, alarms = [], doneN = 0;
     for (var i = 0; i < all.length; i++) {
       var d = all[i];
       if (d.status === '在线') onN++;
       else if (d.status === '离线') offN++;
       else badN++;
       for (var j = 0; j < d.alarms.length; j++) {
-        if (d.alarms[j].state === '待处置') alarms.push({ d: d, a: d.alarms[j] });
+        alarms.push({ d: d, a: d.alarms[j] });
+        if (d.alarms[j].state === '已处置') doneN++;
       }
     }
+    alarms.sort(function (x, y) { return x.a.state === y.a.state ? 0 : (x.a.state === '待处置' ? -1 : 1); });
     var rate = all.length ? (onN / all.length * 100).toFixed(1) : '0.0';
-    var h = ui.pageHead('设备监控', '辖区物联网设备接入与运行状态　|　只读',
+    var h = ui.pageHead('设备预警', '辖区设备告警接收与处置留痕　|　只读',
       ui.btn('导出设备台账', 'exportX:deviceLedger'));
     h += '<div class="grid g4" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">接入设备</div><div class="mv">' + all.length + '<small>台</small></div><div class="mh">覆盖 ' + (all.length ? '3' : '0') + ' 家寺院</div></div>';
@@ -98,12 +100,14 @@
     }
     h += '</tbody></table></div></div>';
     h += '</div><div class="col-5">';
-    h += '<div class="card"><div class="card-head"><h3>设备告警</h3><span class="hint">待处置 ' + alarms.length + '</span></div><div class="card-body tight">';
-    h += '<table class="tbl"><thead><tr><th>寺院</th><th>告警</th><th>状态</th></tr></thead><tbody>';
-    if (!alarms.length) h += '<tr><td colspan="3" class="small muted">无待处置告警</td></tr>';
+    h += '<div class="card"><div class="card-head"><h3>告警与处置留痕</h3><span class="hint">待处置 ' + alarms.length + ' / 已处置 ' + doneN + '</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>寺院</th><th>告警</th><th>状态</th><th>处置留痕</th></tr></thead><tbody>';
+    if (!alarms.length) h += '<tr><td colspan="4" class="small muted">暂无告警记录</td></tr>';
     for (var m = 0; m < alarms.length; m++) {
-      h += '<tr><td class="small">' + esc(alarms[m].d.temple) + '</td><td class="small">' + esc(alarms[m].a.text) +
-        '</td><td>' + ui.tag(alarms[m].a.state, 'warn') + '</td></tr>';
+      var a = alarms[m].a;
+      var trace = a.state === '已处置' ? esc(a.doneAt || '—') + '<br><span class="muted">' + esc(a.by || '寺院处置') + '</span>' : '<span class="muted">待寺院处置</span>';
+      h += '<tr><td class="small">' + esc(alarms[m].d.temple) + '</td><td class="small">' + esc(a.text) +
+        '</td><td>' + ui.tag(a.state, a.state === '已处置' ? 'ok' : 'warn') + '</td><td class="small">' + trace + '</td></tr>';
     }
     h += '</tbody></table></div></div>';
     h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>按类型分布</h3></div><div class="card-body"><div class="kv">';

@@ -208,7 +208,7 @@ window.DB = {
   devices: [
     { id: 'IOT-FZ-0101', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '山门入口', bind: '丙午年新春祈福法会', comm: '4G', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 186 人 / 上限 300 人', reports: [
       { at: '2026-11-27 15:29', text: '在场人数 186' }, { at: '2026-11-27 15:28', text: '在场人数 183' }, { at: '2026-11-27 15:27', text: '在场人数 179' }],
-      alarms: [{ at: '2026-11-20 11:02', text: '接近上限 90%，提示分流', state: '已处置' }] },
+      alarms: [{ at: '2026-11-20 11:02', text: '接近上限 90%，提示分流', state: '已处置', by: '西禅寺 法务组 释明安', doneAt: '2026-11-20 11:35' }] },
     { id: 'IOT-FZ-0102', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '大雄宝殿', bind: '丙午年新春祈福法会', comm: '4G', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 74 人 / 上限 200 人', reports: [
       { at: '2026-11-27 15:29', text: '在场人数 74' }, { at: '2026-11-27 15:28', text: '在场人数 71' }], alarms: [] },
     { id: 'IOT-FZ-0103', temple: '福州西禅寺', type: '人流计数', model: '闸机客流传感器', loc: '天王殿侧门', bind: '—', comm: 'NB-IoT', status: '离线', last: '2026-11-27 13:42', reading: '设备离线，最后数据：在场 12 人', reports: [
@@ -226,6 +226,16 @@ window.DB = {
       alarms: [{ at: '2026-11-27 09:18', text: '设备离线超过 30 分钟', state: '待处置' }] },
     { id: 'IOT-DZ-0101', temple: '福州地藏寺', type: '人流计数', model: '客流统计一体机', loc: '山门入口', bind: '—', comm: '4G', status: '在线', last: '2026-11-27 15:28', reading: '当前在场 23 人 / 上限 150 人', reports: [
       { at: '2026-11-27 15:28', text: '在场人数 23' }], alarms: [] }
+  ],
+
+  /* 物联网平台接口返回的可接入设备，寺院端点新增时拉取 */
+  iotCandidates: [
+    { id: 'IOT-FZ-0101', type: '人流计数', model: '客流统计一体机', comm: '4G', lastSeen: '2026-11-27 15:29' },
+    { id: 'IOT-FZ-0105', type: '人流计数', model: '客流统计一体机', comm: '4G', lastSeen: '2026-11-27 15:27' },
+    { id: 'IOT-FZ-0106', type: '人流计数', model: '闸机客流传感器', comm: 'NB-IoT', lastSeen: '2026-11-27 15:26' },
+    { id: 'IOT-FZ-0203', type: '消防监测', model: '无线烟感探测器', comm: 'NB-IoT', lastSeen: '2026-11-27 15:25' },
+    { id: 'IOT-FZ-0204', type: '消防监测', model: '消防水压传感器', comm: 'NB-IoT', lastSeen: '2026-11-27 15:24' },
+    { id: 'IOT-FZ-0205', type: '消防监测', model: '智能烟感探测器', comm: 'WiFi', lastSeen: '2026-11-27 15:22' }
   ],
 
   /* ============ 监管看板 ============ */
