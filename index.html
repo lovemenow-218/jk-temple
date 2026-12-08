@@ -796,6 +796,18 @@ svg.alinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 
 /* ---------- 设备详情实时读数 ---------- */
 .reading-big{font-size:22px;font-weight:600;letter-spacing:-.3px;line-height:1.5;color:var(--t1)}
+
+/* ---------- 设备监控画面 ---------- */
+.cam-wrap{max-width:640px;margin:0 auto}
+.cam{position:relative;width:100%;aspect-ratio:640/300;background:#2b3a4a;border-radius:8px;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cam svg{width:100%;height:100%;display:block}
+.cam-scan{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.16);box-shadow:0 0 14px rgba(255,255,255,.14);animation:camsweep 4s linear infinite}
+@keyframes camsweep{0%{top:0}100%{top:100%}}
+.cam-tl,.cam-tr,.cam-bl,.cam-br{position:absolute;color:rgba(255,255,255,.92);font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.8);line-height:1.4}
+.cam-tl{top:10px;left:12px}.cam-tr{top:10px;right:12px}
+.cam-bl{bottom:10px;left:12px}.cam-br{bottom:10px;right:12px;text-align:right;max-width:60%}
+.cam-rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4f;margin-right:6px;box-shadow:0 0 8px #ff4d4f;animation:camrec 1.4s ease-in-out infinite}
+@keyframes camrec{50%{opacity:.25}}
 </style>
 </head>
 <body data-p="cover">
@@ -1181,7 +1193,8 @@ window.DB = {
     ],
     b: [
       { k: 'own',   t: '本寺',       icon: '⛩', items: [{ id: 'b-home', name: '工作台' }, { id: 'b-temple', name: '寺院档案' }] },
-      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }, { id: 'b-device', name: '设备接入' }] },
+      { k: 'device',t: '设备管理',   icon: '◉', items: [{ id: 'b-device', name: '设备接入' }] },
+      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }] },
       { k: 'fin',   t: '财务',       icon: '¥', items: [{ id: 'b-ledger', name: '功德台账', perm: 'finance' }, { id: 'b-report', name: '月度报表', perm: 'finance' }] },
       { k: 'misc',  t: '其他',       icon: '▤', items: [{ id: 'b-asset', name: '物资资产', perm: 'asset' }, { id: 'b-staff', name: '人员备案' }] },
       { k: 'sys',   t: '系统管理',   icon: '⚙', items: [
@@ -1227,11 +1240,14 @@ window.DB = {
   }
 
   /* 菜单展开状态：默认展开「当前页所在的一级模块」，可点击折叠/展开 */
+  /* 详情页归到所属列表项，保证侧栏高亮与展开落在正确模块 */
+  var PAGE_PARENT = { 'b-device-detail': 'b-device' };
+  function pageKey() { return PAGE_PARENT[state.page] || state.page; }
   function groupOpen(k, nav) {
     if (state.menu && state.menu[k] != null) return state.menu[k];
     for (var i = 0; i < nav.length; i++) {
       if (nav[i].k !== k) continue;
-      for (var j = 0; j < nav[i].items.length; j++) if (nav[i].items[j].id === state.page) return true;
+      for (var j = 0; j < nav[i].items.length; j++) if (nav[i].items[j].id === pageKey()) return true;
     }
     return false;
   }
@@ -1256,7 +1272,7 @@ window.DB = {
       if (!vis.length) continue;
       var opened = groupOpen(g.k, nav);
       var activeIn = false;
-      for (var m = 0; m < vis.length; m++) if (vis[m].id === state.page) activeIn = true;
+      for (var m = 0; m < vis.length; m++) if (vis[m].id === pageKey()) activeIn = true;
       h += '<div class="menu-group' + (opened ? ' open' : '') + (activeIn ? ' active' : '') + '" data-group="' + g.k + '">';
       h += '<div class="gt" data-group-head="' + g.k + '"><span class="gi">' + (g.icon || '') + '</span>' +
         '<span class="gname">' + esc(g.t) + '</span>' +
@@ -1265,7 +1281,7 @@ window.DB = {
       h += '<div class="gbody">';
       for (var n2 = 0; n2 < vis.length; n2++) {
         var it = vis[n2];
-        h += '<div class="menu-item' + (state.page === it.id ? ' on' : '') + '" data-page="' + it.id + '">' +
+        h += '<div class="menu-item' + (pageKey() === it.id ? ' on' : '') + '" data-page="' + it.id + '">' +
           '<span class="mi">' + esc(it.name) + '</span>' +
           (it.num ? '<span class="num">' + it.num + '</span>' : '') + '</div>';
       }
@@ -2700,6 +2716,47 @@ window.DB = {
 (function () {
   var P = window.PAGES, ui = window.ui, esc = window.esc, DB = window.DB;
 
+  /* 设备监控画面：人流设备画山门现场，消防设备画管网；带录制角标、时间码与扫描线 */
+  function monitorScene(d) {
+    var fire = d.type.indexOf('消防') >= 0;
+    var s = '<div class="cam">';
+    s += '<svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">';
+    s += '<defs><linearGradient id="camSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a4a"/><stop offset="1" stop-color="#4b5b63"/></linearGradient></defs>';
+    s += '<rect width="640" height="300" fill="url(#camSky)"/>';
+    if (!fire) {
+      s += '<rect x="0" y="205" width="640" height="95" fill="#7d7a70"/>';
+      s += '<polygon points="205,205 320,120 435,205" fill="#4a3f3a"/>';
+      s += '<rect x="232" y="150" width="176" height="55" fill="#6b5244"/>';
+      s += '<rect x="232" y="150" width="14" height="55" fill="#8a6b52"/><rect x="394" y="150" width="14" height="55" fill="#8a6b52"/>';
+      s += '<rect x="300" y="172" width="40" height="33" fill="#2f2925"/>';
+      s += '<polygon points="214,152 320,104 426,152" fill="#3d3630"/>';
+      s += '<polygon points="240,148 320,112 400,148" fill="#4e4339"/>';
+      for (var pi = 0; pi < 6; pi++) {
+        var px = 268 + pi * 25, py = 218 + (pi % 2) * 12;
+        s += '<circle cx="' + px + '" cy="' + (py - 16) + '" r="4" fill="#2d2a26"/>';
+        s += '<rect x="' + (px - 4) + '" y="' + (py - 12) + '" width="8" height="16" rx="3" fill="#33302b"/>';
+      }
+    } else {
+      s += '<rect x="0" y="0" width="640" height="300" fill="#39434a"/>';
+      s += '<rect x="60" y="50" width="520" height="210" fill="#4b565d" stroke="#6b7880" stroke-width="3"/>';
+      s += '<rect x="95" y="88" width="450" height="10" fill="#6e7b83"/>';
+      s += '<rect x="300" y="88" width="12" height="150" fill="#66747c"/>';
+      s += '<circle cx="215" cy="140" r="16" fill="#d9dde0" stroke="#8d9aa2" stroke-width="3"/>';
+      s += '<circle cx="215" cy="140" r="5" fill="#b5bec4"/>';
+      s += '<circle cx="430" cy="205" r="26" fill="#e8eaec" stroke="#8d9aa2" stroke-width="4"/>';
+      s += '<line x1="430" y1="205" x2="448" y2="190" stroke="#c0392b" stroke-width="3"/>';
+      s += '<circle cx="430" cy="205" r="3" fill="#333"/>';
+    }
+    s += '</svg>';
+    s += '<div class="cam-scan"></div>';
+    s += '<div class="cam-tl"><span class="cam-rec"></span>REC　' + esc(d.id) + '</div>';
+    s += '<div class="cam-tr">' + esc(d.last) + '</div>';
+    s += '<div class="cam-bl">' + esc(d.loc) + '　' + esc(d.comm) + '</div>';
+    s += '<div class="cam-br">' + esc(d.reading) + '</div>';
+    s += '</div>';
+    return s;
+  }
+
   P['b-home'] = { plat: 'b', render: function () {
     var r = window.curRole();
     var isFin = window.can('finance');
@@ -3287,7 +3344,7 @@ window.DB = {
     h += ui.pageHead(d.id + '　' + ui.tag(d.status, sk), '安装位置 ' + esc(d.loc) + '　|　最后上报 ' + esc(d.last),
       ui.btn('解绑', 'unbindDevice:' + k) + ui.btn(d.status === '停用' ? '启用设备' : '停用设备', 'toggleDevice:' + k, 'btn-primary'));
 
-    h += '<div class="card" style="margin-bottom:14px"><div class="card-head"><h3>实时读数</h3><span class="hint">' + esc(d.type) + '　' + esc(d.model) + '</span></div><div class="card-body"><div class="reading-big">' + esc(d.reading) + '</div></div></div>';
+    h += '<div class="card" style="margin-bottom:14px"><div class="card-head"><h3>监控画面</h3><span class="hint">' + esc(d.type) + '　' + esc(d.model) + '</span></div><div class="card-body"><div class="cam-wrap">' + monitorScene(d) + '</div><div class="reading-big" style="margin-top:12px">' + esc(d.reading) + '</div></div></div>';
 
     h += '<div class="row"><div class="col-5">';
     h += '<div class="card"><div class="card-head"><h3>设备信息</h3></div><div class="card-body"><div class="kv">' +
@@ -4611,7 +4668,8 @@ window.DB = {
     role: 'b', code: 'B20', group: '法务', page: 'b-device-detail', resetIdx: true, cap: '设备接入 · 设备详情', addr: 'oa.xichansi.org.cn/device/IOT-FZ-0101',
     tip: '点设备进独立详情页：看实时读数、设备信息、上报与告警记录，可停用或解绑；面包屑返回设备列表。',
     notes: [
-      { on: '实时读数', k: '数据来源', html: '读数来自设备<b>最近一次上报</b>；人流设备显示当前在场人数，消防设备显示烟感或水压状态。' },
+      { on: '监控画面', k: '现场视图', html: '页面顶部是设备对应的<b>现场监控画面</b>：人流设备看山门/殿堂进出，消防设备看管网与仪表；四角角标是编号、时间、位置与当前读数。' },
+      { on: '当前在场 186 人', k: '数据来源', html: '画面下方读数来自设备<b>最近一次上报</b>；人流设备显示当前在场人数，消防设备显示烟感或水压状态。' },
       { on: '设备信息', k: '设备档案', html: '编号、类型、型号、位置、绑定对象、通信方式、状态都在这里；<b>绑定对象</b>决定读数进哪场活动的在场人数。' },
       { on: '上报记录', k: '留痕', html: '每次上报都留时间与水值，可回溯；离线期间的空档不补数。' },
       { on: '告警记录', k: '告警闭环', html: '接近人数上限、水压低于阈值、设备离线都生成告警；处置后在记录里标已处置。' },
@@ -5248,7 +5306,8 @@ window.DB = {
     ],
     b: [
       { t: '本寺', icon: '⛩', codes: ['B1', 'B2'] },
-      { t: '法务', icon: '☸', codes: ['B3', 'B4', 'B5', 'B6', 'B15', 'B16', 'B17', 'B19', 'B20'] },
+      { t: '设备管理', icon: '◉', codes: ['B19', 'B20'] },
+      { t: '法务', icon: '☸', codes: ['B3', 'B4', 'B5', 'B6', 'B15', 'B16', 'B17'] },
       { t: '财务', icon: '¥', codes: ['B7', 'B8'] },
       { t: '其他', icon: '▤', codes: ['B9', 'B10'] },
       { t: '系统管理', icon: '⚙', codes: ['B11', 'B12', 'B13', 'B14'] }
@@ -5610,7 +5669,8 @@ window.DB = {
       ['统计', '报表与上报', 'g-report']] },
     b: { t: '寺院运营管理平台', items: [
       ['本寺', '工作台', 'b-home'], ['本寺', '寺院档案', 'b-temple'],
-      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'], ['法务', '设备接入', 'b-device'], ['法务', '设备详情', 'b-device-detail'],
+      ['设备管理', '设备接入', 'b-device'],
+      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'],
       ['财务', '功德台账', 'b-ledger'], ['财务', '月度报表', 'b-report'],
       ['其他', '物资资产', 'b-asset'], ['其他', '人员备案', 'b-staff'],
       ['系统管理', '横幅管理', 'b-banner'], ['系统管理', '权限管理', 'b-perm'],

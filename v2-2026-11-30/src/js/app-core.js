@@ -73,7 +73,8 @@
     ],
     b: [
       { k: 'own',   t: '本寺',       icon: '⛩', items: [{ id: 'b-home', name: '工作台' }, { id: 'b-temple', name: '寺院档案' }] },
-      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }, { id: 'b-device', name: '设备接入' }] },
+      { k: 'device',t: '设备管理',   icon: '◉', items: [{ id: 'b-device', name: '设备接入' }] },
+      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }] },
       { k: 'fin',   t: '财务',       icon: '¥', items: [{ id: 'b-ledger', name: '功德台账', perm: 'finance' }, { id: 'b-report', name: '月度报表', perm: 'finance' }] },
       { k: 'misc',  t: '其他',       icon: '▤', items: [{ id: 'b-asset', name: '物资资产', perm: 'asset' }, { id: 'b-staff', name: '人员备案' }] },
       { k: 'sys',   t: '系统管理',   icon: '⚙', items: [
@@ -119,11 +120,14 @@
   }
 
   /* 菜单展开状态：默认展开「当前页所在的一级模块」，可点击折叠/展开 */
+  /* 详情页归到所属列表项，保证侧栏高亮与展开落在正确模块 */
+  var PAGE_PARENT = { 'b-device-detail': 'b-device' };
+  function pageKey() { return PAGE_PARENT[state.page] || state.page; }
   function groupOpen(k, nav) {
     if (state.menu && state.menu[k] != null) return state.menu[k];
     for (var i = 0; i < nav.length; i++) {
       if (nav[i].k !== k) continue;
-      for (var j = 0; j < nav[i].items.length; j++) if (nav[i].items[j].id === state.page) return true;
+      for (var j = 0; j < nav[i].items.length; j++) if (nav[i].items[j].id === pageKey()) return true;
     }
     return false;
   }
@@ -148,7 +152,7 @@
       if (!vis.length) continue;
       var opened = groupOpen(g.k, nav);
       var activeIn = false;
-      for (var m = 0; m < vis.length; m++) if (vis[m].id === state.page) activeIn = true;
+      for (var m = 0; m < vis.length; m++) if (vis[m].id === pageKey()) activeIn = true;
       h += '<div class="menu-group' + (opened ? ' open' : '') + (activeIn ? ' active' : '') + '" data-group="' + g.k + '">';
       h += '<div class="gt" data-group-head="' + g.k + '"><span class="gi">' + (g.icon || '') + '</span>' +
         '<span class="gname">' + esc(g.t) + '</span>' +
@@ -157,7 +161,7 @@
       h += '<div class="gbody">';
       for (var n2 = 0; n2 < vis.length; n2++) {
         var it = vis[n2];
-        h += '<div class="menu-item' + (state.page === it.id ? ' on' : '') + '" data-page="' + it.id + '">' +
+        h += '<div class="menu-item' + (pageKey() === it.id ? ' on' : '') + '" data-page="' + it.id + '">' +
           '<span class="mi">' + esc(it.name) + '</span>' +
           (it.num ? '<span class="num">' + it.num + '</span>' : '') + '</div>';
       }

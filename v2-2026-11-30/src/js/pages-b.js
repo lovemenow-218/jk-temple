@@ -2,6 +2,47 @@
 (function () {
   var P = window.PAGES, ui = window.ui, esc = window.esc, DB = window.DB;
 
+  /* 设备监控画面：人流设备画山门现场，消防设备画管网；带录制角标、时间码与扫描线 */
+  function monitorScene(d) {
+    var fire = d.type.indexOf('消防') >= 0;
+    var s = '<div class="cam">';
+    s += '<svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">';
+    s += '<defs><linearGradient id="camSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a4a"/><stop offset="1" stop-color="#4b5b63"/></linearGradient></defs>';
+    s += '<rect width="640" height="300" fill="url(#camSky)"/>';
+    if (!fire) {
+      s += '<rect x="0" y="205" width="640" height="95" fill="#7d7a70"/>';
+      s += '<polygon points="205,205 320,120 435,205" fill="#4a3f3a"/>';
+      s += '<rect x="232" y="150" width="176" height="55" fill="#6b5244"/>';
+      s += '<rect x="232" y="150" width="14" height="55" fill="#8a6b52"/><rect x="394" y="150" width="14" height="55" fill="#8a6b52"/>';
+      s += '<rect x="300" y="172" width="40" height="33" fill="#2f2925"/>';
+      s += '<polygon points="214,152 320,104 426,152" fill="#3d3630"/>';
+      s += '<polygon points="240,148 320,112 400,148" fill="#4e4339"/>';
+      for (var pi = 0; pi < 6; pi++) {
+        var px = 268 + pi * 25, py = 218 + (pi % 2) * 12;
+        s += '<circle cx="' + px + '" cy="' + (py - 16) + '" r="4" fill="#2d2a26"/>';
+        s += '<rect x="' + (px - 4) + '" y="' + (py - 12) + '" width="8" height="16" rx="3" fill="#33302b"/>';
+      }
+    } else {
+      s += '<rect x="0" y="0" width="640" height="300" fill="#39434a"/>';
+      s += '<rect x="60" y="50" width="520" height="210" fill="#4b565d" stroke="#6b7880" stroke-width="3"/>';
+      s += '<rect x="95" y="88" width="450" height="10" fill="#6e7b83"/>';
+      s += '<rect x="300" y="88" width="12" height="150" fill="#66747c"/>';
+      s += '<circle cx="215" cy="140" r="16" fill="#d9dde0" stroke="#8d9aa2" stroke-width="3"/>';
+      s += '<circle cx="215" cy="140" r="5" fill="#b5bec4"/>';
+      s += '<circle cx="430" cy="205" r="26" fill="#e8eaec" stroke="#8d9aa2" stroke-width="4"/>';
+      s += '<line x1="430" y1="205" x2="448" y2="190" stroke="#c0392b" stroke-width="3"/>';
+      s += '<circle cx="430" cy="205" r="3" fill="#333"/>';
+    }
+    s += '</svg>';
+    s += '<div class="cam-scan"></div>';
+    s += '<div class="cam-tl"><span class="cam-rec"></span>REC　' + esc(d.id) + '</div>';
+    s += '<div class="cam-tr">' + esc(d.last) + '</div>';
+    s += '<div class="cam-bl">' + esc(d.loc) + '　' + esc(d.comm) + '</div>';
+    s += '<div class="cam-br">' + esc(d.reading) + '</div>';
+    s += '</div>';
+    return s;
+  }
+
   P['b-home'] = { plat: 'b', render: function () {
     var r = window.curRole();
     var isFin = window.can('finance');
@@ -589,7 +630,7 @@
     h += ui.pageHead(d.id + '　' + ui.tag(d.status, sk), '安装位置 ' + esc(d.loc) + '　|　最后上报 ' + esc(d.last),
       ui.btn('解绑', 'unbindDevice:' + k) + ui.btn(d.status === '停用' ? '启用设备' : '停用设备', 'toggleDevice:' + k, 'btn-primary'));
 
-    h += '<div class="card" style="margin-bottom:14px"><div class="card-head"><h3>实时读数</h3><span class="hint">' + esc(d.type) + '　' + esc(d.model) + '</span></div><div class="card-body"><div class="reading-big">' + esc(d.reading) + '</div></div></div>';
+    h += '<div class="card" style="margin-bottom:14px"><div class="card-head"><h3>监控画面</h3><span class="hint">' + esc(d.type) + '　' + esc(d.model) + '</span></div><div class="card-body"><div class="cam-wrap">' + monitorScene(d) + '</div><div class="reading-big" style="margin-top:12px">' + esc(d.reading) + '</div></div></div>';
 
     h += '<div class="row"><div class="col-5">';
     h += '<div class="card"><div class="card-head"><h3>设备信息</h3></div><div class="card-body"><div class="kv">' +
