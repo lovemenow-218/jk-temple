@@ -204,6 +204,30 @@ window.DB = {
 
   budget: { month: 186420.00, lastMonth: 152300.00, count: 1284, avg: 145.2 },
 
+  /* ============ 物联网设备（演示数据） ============ */
+  devices: [
+    { id: 'IOT-FZ-0101', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '山门入口', bind: '丙午年新春祈福法会', comm: '4G', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 186 人 / 上限 300 人', reports: [
+      { at: '2026-11-27 15:29', text: '在场人数 186' }, { at: '2026-11-27 15:28', text: '在场人数 183' }, { at: '2026-11-27 15:27', text: '在场人数 179' }],
+      alarms: [{ at: '2026-11-20 11:02', text: '接近上限 90%，提示分流', state: '已处置' }] },
+    { id: 'IOT-FZ-0102', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '大雄宝殿', bind: '丙午年新春祈福法会', comm: '4G', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 74 人 / 上限 200 人', reports: [
+      { at: '2026-11-27 15:29', text: '在场人数 74' }, { at: '2026-11-27 15:28', text: '在场人数 71' }], alarms: [] },
+    { id: 'IOT-FZ-0103', temple: '福州西禅寺', type: '人流计数', model: '闸机客流传感器', loc: '天王殿侧门', bind: '—', comm: 'NB-IoT', status: '离线', last: '2026-11-27 13:42', reading: '设备离线，最后数据：在场 12 人', reports: [
+      { at: '2026-11-27 13:42', text: '在场人数 12' }, { at: '2026-11-27 13:41', text: '在场人数 12' }],
+      alarms: [{ at: '2026-11-27 13:42', text: '设备离线超过 30 分钟', state: '待处置' }] },
+    { id: 'IOT-FZ-0201', temple: '福州西禅寺', type: '消防监测', model: '无线烟感探测器', loc: '大雄宝殿', bind: '—', comm: 'NB-IoT', status: '在线', last: '2026-11-27 15:28', reading: '烟雾浓度正常，电量为 82%', reports: [
+      { at: '2026-11-27 15:28', text: '烟雾 0.3 %obs/m，正常' }, { at: '2026-11-27 14:28', text: '烟雾 0.3 %obs/m，正常' }], alarms: [] },
+    { id: 'IOT-FZ-0202', temple: '福州西禅寺', type: '消防监测', model: '消防水压传感器', loc: '藏经楼', bind: '—', comm: 'NB-IoT', status: '故障', last: '2026-11-27 11:05', reading: '水压 0.18 MPa，低于阈值', reports: [
+      { at: '2026-11-27 11:05', text: '水压 0.18 MPa' }, { at: '2026-11-27 10:05', text: '水压 0.21 MPa' }],
+      alarms: [{ at: '2026-11-27 11:05', text: '水压低于 0.20 MPa 阈值', state: '待处置' }] },
+    { id: 'IOT-FZ-0104', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '法堂', bind: '周末禅修体验', comm: 'WiFi', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 41 人 / 上限 60 人', reports: [
+      { at: '2026-11-27 15:29', text: '在场人数 41' }, { at: '2026-11-27 15:28', text: '在场人数 40' }], alarms: [] },
+    { id: 'IOT-YQ-0201', temple: '福州涌泉寺', type: '消防监测', model: '无线烟感探测器', loc: '藏经阁', bind: '—', comm: 'NB-IoT', status: '离线', last: '2026-11-27 09:18', reading: '设备离线，最后数据：烟雾正常', reports: [
+      { at: '2026-11-27 09:18', text: '烟雾 0.2 %obs/m，正常' }],
+      alarms: [{ at: '2026-11-27 09:18', text: '设备离线超过 30 分钟', state: '待处置' }] },
+    { id: 'IOT-DZ-0101', temple: '福州地藏寺', type: '人流计数', model: '客流统计一体机', loc: '山门入口', bind: '—', comm: '4G', status: '在线', last: '2026-11-27 15:28', reading: '当前在场 23 人 / 上限 150 人', reports: [
+      { at: '2026-11-27 15:28', text: '在场人数 23' }], alarms: [] }
+  ],
+
   /* ============ 监管看板 ============ */
   gov: {
     temples: 10, templesDone: 7, templesWait: 2, templesReject: 1,

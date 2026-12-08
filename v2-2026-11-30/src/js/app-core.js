@@ -66,14 +66,14 @@
 
   var NAV = {
     g: [
-      { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }] },
+      { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }, { id: 'g-device', name: '设备监控' }] },
       { k: 'org',  t: '场所与活动', icon: '⛩', items: [{ id: 'g-temple', name: '寺院档案核验', num: '2' }, { id: 'g-temple-manage', name: '寺院管理' }, { id: 'g-act', name: '活动报备审核', num: '3' }] },
       { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '2' }] },
       { k: 'stat', t: '统计',       icon: '▤', items: [{ id: 'g-report', name: '报表与上报' }, { id: 'g-archive', name: '事后追溯与归档' }] }
     ],
     b: [
       { k: 'own',   t: '本寺',       icon: '⛩', items: [{ id: 'b-home', name: '工作台' }, { id: 'b-temple', name: '寺院档案' }] },
-      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }] },
+      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }, { id: 'b-device', name: '设备接入' }] },
       { k: 'fin',   t: '财务',       icon: '¥', items: [{ id: 'b-ledger', name: '功德台账', perm: 'finance' }, { id: 'b-report', name: '月度报表', perm: 'finance' }] },
       { k: 'misc',  t: '其他',       icon: '▤', items: [{ id: 'b-asset', name: '物资资产', perm: 'asset' }, { id: 'b-staff', name: '人员备案' }] },
       { k: 'sys',   t: '系统管理',   icon: '⚙', items: [
@@ -365,7 +365,9 @@
     reconcile: '已标记为已对账',
     ackWarn: '已处置并留痕',
     scanIn: '签到成功，已计入现场人数',
-    copyAcct: '账号已复制'
+    copyAcct: '账号已复制',
+    toggleDevice: '设备状态已变更',
+    unbindDevice: '已解绑，设备停止向本寺上报数据'
   };
 
   /* ---------- 弹层 ---------- */
@@ -483,6 +485,18 @@
     if (v.indexOf('openMgmt:') === 0) { window.__mgmtIdx = parseInt(v.slice(9), 10) || 0; go('g-temple-manage-detail'); return; }
     if (v.indexOf('signOpen:') === 0) { window.__signIdx = parseInt(v.slice(9), 10) || 0; go('b-sign-live'); return; }
     if (v.indexOf('signQr:') === 0) { window.__signIdx = parseInt(v.slice(7), 10) || 0; openActModal('showQr', node); return; }
+    if (v.indexOf('openDevice:') === 0) { window.__devIdx = parseInt(v.slice(11), 10) || 0; openActModal('deviceDetail', node); return; }
+    if (v.indexOf('toggleDevice:') === 0) {
+      var di = parseInt(v.slice(13), 10) || 0;
+      if (DB.devices[di]) DB.devices[di].status = DB.devices[di].status === '停用' ? '在线' : '停用';
+      closeModal(); toast(REACTIONS.toggleDevice);
+      if (window.APP && window.APP.state.page === 'b-device') window.APP.render();
+      return;
+    }
+    if (v.indexOf('unbindDevice:') === 0) {
+      closeModal(); toast(REACTIONS.unbindDevice);
+      return;
+    }
     if (v === 'resubmitAct') { window.__actFormVariant = 'resubmit'; go('b-act-new'); return; }
     if (v === 'approveAct') {
       var ga = DB.activities[window.__gActIdx || 0];
@@ -530,6 +544,17 @@
         rows2.push([t[i].id, t[i].name, t[i].grade || '—', t[i].district || '—', t[i].status || '—', t[i].registeredAt || '—']);
       }
       downloadTableRows('寺院名录-' + todayStamp() + '.csv', rows2);
+      return;
+    }
+    if (kind === 'deviceList' || kind === 'deviceLedger') {
+      var dr = [['设备编号', '寺院', '设备类型', '型号', '安装位置', '绑定对象', '通信方式', '状态', '最后上报']];
+      var dv = DB.devices || [];
+      for (var di = 0; di < dv.length; di++) {
+        if (kind === 'deviceList' && dv[di].temple !== '福州西禅寺') continue;
+        dr.push([dv[di].id, dv[di].temple, dv[di].type, dv[di].model, dv[di].loc,
+          dv[di].bind, dv[di].comm, dv[di].status, dv[di].last]);
+      }
+      downloadTableRows('设备' + (kind === 'deviceList' ? '清单' : '台账') + '-' + todayStamp() + '.csv', dr);
       return;
     }
     if (kind === 'ledger') {

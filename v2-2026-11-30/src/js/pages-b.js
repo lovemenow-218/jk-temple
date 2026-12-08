@@ -521,6 +521,92 @@
     return h;
   }};
 
+  /* 物联网设备接入：本寺设备列表、新增、详情 */
+  P['b-device'] = { plat: 'b', render: function () {
+    var list = [];
+    for (var i = 0; i < DB.devices.length; i++) if (DB.devices[i].temple === '福州西禅寺') list.push(DB.devices[i]);
+    var onN = 0, offN = 0, badN = 0;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].status === '在线') onN++;
+      else if (list[j].status === '离线') offN++;
+      else badN++;
+    }
+    var h = ui.pageHead('设备接入', '人流计数与消防监测　|　实时上报与状态',
+      ui.btn('导出设备清单', 'exportX:deviceList') + ui.btn('新增设备', 'modal:addDevice', 'btn-primary'));
+    h += '<div class="grid g4" style="margin-bottom:14px">';
+    h += '<div class="metric acc"><div class="ml">设备总数</div><div class="mv">' + list.length + '<small>台</small></div><div class="mh">人流计数与消防监测</div></div>';
+    h += '<div class="metric"><div class="ml">在线</div><div class="mv">' + onN + '<small>台</small></div><div class="mh">数据正常上报</div></div>';
+    h += '<div class="metric warn"><div class="ml">离线</div><div class="mv">' + offN + '<small>台</small></div><div class="mh">超过 30 分钟未上报</div></div>';
+    h += '<div class="metric"><div class="ml">故障</div><div class="mv">' + badN + '<small>台</small></div><div class="mh">读数异常待检修</div></div>';
+    h += '</div>';
+    h += '<div class="card"><div class="card-head"><h3>设备列表</h3><span class="hint">本寺已接入 ' + list.length + ' 台</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>设备编号</th><th>类型</th><th>安装位置</th><th>绑定对象</th><th>通信方式</th><th>状态</th><th>最后上报</th><th></th></tr></thead><tbody>';
+    for (var k = 0; k < list.length; k++) {
+      var d = list[k];
+      var st = d.status === '在线' ? 'ok' : (d.status === '离线' ? 'warn' : 'danger');
+      h += '<tr><td class="mono small">' + esc(d.id) + '</td><td>' + esc(d.type) + '</td><td>' + esc(d.loc) +
+        '</td><td class="small">' + esc(d.bind) + '</td><td class="small">' + esc(d.comm) +
+        '</td><td>' + ui.tag(d.status, st) + '</td><td class="num small">' + esc(d.last) +
+        '</td><td class="op"><a data-act="openDevice:' + k + '">查看详情</a></td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  window.MODALS.addDevice = function () {
+    openForm({
+      title: '新增设备',
+      submit: '保存并接入',
+      width: 620,
+      fields: [
+        { key: 'id', label: '设备编号', required: true, value: 'IOT-FZ-01' + (DB.devices.length + 1), placeholder: 'IOT-FZ-0107' },
+        { key: 'type', label: '设备类型', type: 'select', required: true, opts: ['人流计数', '消防监测'], value: '人流计数' },
+        { key: 'loc', label: '安装位置', required: true, value: '', placeholder: '如 山门入口' },
+        { key: 'model', label: '设备型号', value: '', placeholder: '如 客流统计一体机' },
+        { key: 'comm', label: '通信方式', type: 'select', required: true, opts: ['NB-IoT', '4G', 'WiFi'], value: 'NB-IoT' },
+        { key: 'bind', label: '绑定对象', type: 'select', opts: ['—', '丙午年新春祈福法会', '周末禅修体验'], value: '—' },
+        { key: 'note', label: '备注', type: 'textarea', value: '', placeholder: '安装与调试说明' }
+      ],
+      onSubmit: function (v) {
+        DB.devices.push({
+          id: v.id, temple: '福州西禅寺', type: v.type, model: v.model || '—', loc: v.loc,
+          bind: v.bind, comm: v.comm, status: '在线', last: '2026-11-27 15:30',
+          reading: '刚接入，等待首条上报', reports: [], alarms: []
+        });
+        closeModal();
+        toast('设备已接入，等待首条数据上报');
+        if (window.APP && window.APP.state.page === 'b-device') window.APP.render();
+      }
+    });
+  };
+
+  window.MODALS.deviceDetail = function (node) {
+    var k = parseInt((node && node.getAttribute('data-dev')) || window.__devIdx || '0', 10) || 0;
+    var d = DB.devices[k];
+    if (!d) { toast('设备不存在'); return; }
+    var body = '<div class="kv">' +
+      '<div class="k">设备编号</div><div class="v mono">' + esc(d.id) + '</div>' +
+      '<div class="k">设备类型</div><div class="v">' + esc(d.type) + '　' + esc(d.model) + '</div>' +
+      '<div class="k">安装位置</div><div class="v">' + esc(d.loc) + '</div>' +
+      '<div class="k">绑定对象</div><div class="v">' + esc(d.bind) + '</div>' +
+      '<div class="k">通信方式</div><div class="v">' + esc(d.comm) + '</div>' +
+      '<div class="k">当前状态</div><div class="v">' + ui.tag(d.status, d.status === '在线' ? 'ok' : (d.status === '离线' ? 'warn' : 'danger')) + '</div>' +
+      '<div class="k">最后上报</div><div class="v">' + esc(d.last) + '</div>' +
+      '</div>';
+    body += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>实时读数</h3></div><div class="card-body"><div style="font-size:15px;font-weight:600">' + esc(d.reading) + '</div></div></div>';
+    body += '<div class="card" style="margin-top:12px"><div class="card-head"><h3>上报记录</h3><span class="hint">最近 3 条</span></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>内容</th></tr></thead><tbody>';
+    if (!d.reports.length) body += '<tr><td colspan="2" class="small muted">暂无上报记录</td></tr>';
+    for (var i = 0; i < d.reports.length; i++) body += '<tr><td class="num small">' + esc(d.reports[i].at) + '</td><td class="small">' + esc(d.reports[i].text) + '</td></tr>';
+    body += '</tbody></table></div></div>';
+    body += '<div class="card" style="margin-top:12px"><div class="card-head"><h3>告警记录</h3></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>告警</th><th>状态</th></tr></thead><tbody>';
+    if (!d.alarms.length) body += '<tr><td colspan="3" class="small muted">无告警</td></tr>';
+    for (var j = 0; j < d.alarms.length; j++) body += '<tr><td class="num small">' + esc(d.alarms[j].at) + '</td><td class="small">' + esc(d.alarms[j].text) + '</td><td>' + ui.tag(d.alarms[j].state, d.alarms[j].state === '待处置' ? 'warn' : 'ok') + '</td></tr>';
+    body += '</tbody></table></div></div>';
+    var footer = ui.btn('停用设备', 'toggleDevice:' + k, '') + ui.btn('解绑', 'unbindDevice:' + k, '') + '<button class="btn" data-close>关闭</button>';
+    openModal('<div class="modal-hd"><h3>设备详情　' + esc(d.id) + '</h3><button class="modal-x" data-close>×</button></div>' +
+      '<div class="modal-bd">' + body + '</div><div class="modal-ft">' + footer + '</div>', { width: 640 });
+  };
+
   P['b-asset'] = { plat: 'b', perm: 'asset', render: function () {
     var h = ui.pageHead('物资资产', '出入库登记　|　二期功能，本期仅占位');
     h += '<div class="card"><div class="card-body"><div class="empty"><div class="ei">○</div>物资资产模块属于<b>二期</b>，本期仅保留入口。</div></div></div>';

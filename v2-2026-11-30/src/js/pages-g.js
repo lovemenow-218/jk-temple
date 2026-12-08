@@ -63,6 +63,59 @@
     return h;
   }};
 
+  /* 设备监控：监管端只读，看辖区设备在线率、离线设备与设备告警 */
+  P['g-device'] = { plat: 'g', render: function () {
+    var all = DB.devices || [];
+    var onN = 0, offN = 0, badN = 0, alarms = [];
+    for (var i = 0; i < all.length; i++) {
+      var d = all[i];
+      if (d.status === '在线') onN++;
+      else if (d.status === '离线') offN++;
+      else badN++;
+      for (var j = 0; j < d.alarms.length; j++) {
+        if (d.alarms[j].state === '待处置') alarms.push({ d: d, a: d.alarms[j] });
+      }
+    }
+    var rate = all.length ? (onN / all.length * 100).toFixed(1) : '0.0';
+    var h = ui.pageHead('设备监控', '辖区物联网设备接入与运行状态　|　只读',
+      ui.btn('导出设备台账', 'exportX:deviceLedger'));
+    h += '<div class="grid g4" style="margin-bottom:14px">';
+    h += '<div class="metric acc"><div class="ml">接入设备</div><div class="mv">' + all.length + '<small>台</small></div><div class="mh">覆盖 ' + (all.length ? '3' : '0') + ' 家寺院</div></div>';
+    h += '<div class="metric"><div class="ml">在线率</div><div class="mv">' + rate + '<small>%</small></div><div class="mh">在线 ' + onN + ' 台</div></div>';
+    h += '<div class="metric warn"><div class="ml">离线设备</div><div class="mv">' + offN + '<small>台</small></div><div class="mh">超过 30 分钟未上报</div></div>';
+    h += '<div class="metric"><div class="ml">故障设备</div><div class="mv">' + badN + '<small>台</small></div><div class="mh">读数异常待检修</div></div>';
+    h += '</div>';
+
+    h += '<div class="row"><div class="col-7">';
+    h += '<div class="card"><div class="card-head"><h3>设备台账</h3><span class="hint">全区 ' + all.length + ' 台</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>设备编号</th><th>寺院</th><th>类型</th><th>安装位置</th><th>状态</th><th>最后上报</th></tr></thead><tbody>';
+    for (var k = 0; k < all.length; k++) {
+      var x = all[k];
+      var st = x.status === '在线' ? 'ok' : (x.status === '离线' ? 'warn' : 'danger');
+      h += '<tr><td class="mono small">' + esc(x.id) + '</td><td>' + esc(x.temple) + '</td><td>' + esc(x.type) +
+        '</td><td class="small">' + esc(x.loc) + '</td><td>' + ui.tag(x.status, st) +
+        '</td><td class="num small">' + esc(x.last) + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '</div><div class="col-5">';
+    h += '<div class="card"><div class="card-head"><h3>设备告警</h3><span class="hint">待处置 ' + alarms.length + '</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>寺院</th><th>告警</th><th>状态</th></tr></thead><tbody>';
+    if (!alarms.length) h += '<tr><td colspan="3" class="small muted">无待处置告警</td></tr>';
+    for (var m = 0; m < alarms.length; m++) {
+      h += '<tr><td class="small">' + esc(alarms[m].d.temple) + '</td><td class="small">' + esc(alarms[m].a.text) +
+        '</td><td>' + ui.tag(alarms[m].a.state, 'warn') + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>按类型分布</h3></div><div class="card-body"><div class="kv">';
+    var cnt = {};
+    for (var q = 0; q < all.length; q++) cnt[all[q].type] = (cnt[all[q].type] || 0) + 1;
+    h += '<div class="k">人流计数</div><div class="v">' + (cnt['人流计数'] || 0) + ' 台</div>';
+    h += '<div class="k">消防监测</div><div class="v">' + (cnt['消防监测'] || 0) + ' 台</div>';
+    h += '</div></div></div>';
+    h += '</div></div>';
+    return h;
+  }};
+
   P['g-temple'] = { plat: 'g', render: function () {
     var h = ui.pageHead('寺院档案核验', '一寺一档：证照、建筑、教职人员三类底数',
       ui.btn('导出寺院名录', 'exportX:templeList'));

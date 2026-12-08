@@ -1031,6 +1031,30 @@ window.DB = {
 
   budget: { month: 186420.00, lastMonth: 152300.00, count: 1284, avg: 145.2 },
 
+  /* ============ 物联网设备（演示数据） ============ */
+  devices: [
+    { id: 'IOT-FZ-0101', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '山门入口', bind: '丙午年新春祈福法会', comm: '4G', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 186 人 / 上限 300 人', reports: [
+      { at: '2026-11-27 15:29', text: '在场人数 186' }, { at: '2026-11-27 15:28', text: '在场人数 183' }, { at: '2026-11-27 15:27', text: '在场人数 179' }],
+      alarms: [{ at: '2026-11-20 11:02', text: '接近上限 90%，提示分流', state: '已处置' }] },
+    { id: 'IOT-FZ-0102', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '大雄宝殿', bind: '丙午年新春祈福法会', comm: '4G', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 74 人 / 上限 200 人', reports: [
+      { at: '2026-11-27 15:29', text: '在场人数 74' }, { at: '2026-11-27 15:28', text: '在场人数 71' }], alarms: [] },
+    { id: 'IOT-FZ-0103', temple: '福州西禅寺', type: '人流计数', model: '闸机客流传感器', loc: '天王殿侧门', bind: '—', comm: 'NB-IoT', status: '离线', last: '2026-11-27 13:42', reading: '设备离线，最后数据：在场 12 人', reports: [
+      { at: '2026-11-27 13:42', text: '在场人数 12' }, { at: '2026-11-27 13:41', text: '在场人数 12' }],
+      alarms: [{ at: '2026-11-27 13:42', text: '设备离线超过 30 分钟', state: '待处置' }] },
+    { id: 'IOT-FZ-0201', temple: '福州西禅寺', type: '消防监测', model: '无线烟感探测器', loc: '大雄宝殿', bind: '—', comm: 'NB-IoT', status: '在线', last: '2026-11-27 15:28', reading: '烟雾浓度正常，电量为 82%', reports: [
+      { at: '2026-11-27 15:28', text: '烟雾 0.3 %obs/m，正常' }, { at: '2026-11-27 14:28', text: '烟雾 0.3 %obs/m，正常' }], alarms: [] },
+    { id: 'IOT-FZ-0202', temple: '福州西禅寺', type: '消防监测', model: '消防水压传感器', loc: '藏经楼', bind: '—', comm: 'NB-IoT', status: '故障', last: '2026-11-27 11:05', reading: '水压 0.18 MPa，低于阈值', reports: [
+      { at: '2026-11-27 11:05', text: '水压 0.18 MPa' }, { at: '2026-11-27 10:05', text: '水压 0.21 MPa' }],
+      alarms: [{ at: '2026-11-27 11:05', text: '水压低于 0.20 MPa 阈值', state: '待处置' }] },
+    { id: 'IOT-FZ-0104', temple: '福州西禅寺', type: '人流计数', model: '客流统计一体机', loc: '法堂', bind: '周末禅修体验', comm: 'WiFi', status: '在线', last: '2026-11-27 15:29', reading: '当前在场 41 人 / 上限 60 人', reports: [
+      { at: '2026-11-27 15:29', text: '在场人数 41' }, { at: '2026-11-27 15:28', text: '在场人数 40' }], alarms: [] },
+    { id: 'IOT-YQ-0201', temple: '福州涌泉寺', type: '消防监测', model: '无线烟感探测器', loc: '藏经阁', bind: '—', comm: 'NB-IoT', status: '离线', last: '2026-11-27 09:18', reading: '设备离线，最后数据：烟雾正常', reports: [
+      { at: '2026-11-27 09:18', text: '烟雾 0.2 %obs/m，正常' }],
+      alarms: [{ at: '2026-11-27 09:18', text: '设备离线超过 30 分钟', state: '待处置' }] },
+    { id: 'IOT-DZ-0101', temple: '福州地藏寺', type: '人流计数', model: '客流统计一体机', loc: '山门入口', bind: '—', comm: '4G', status: '在线', last: '2026-11-27 15:28', reading: '当前在场 23 人 / 上限 150 人', reports: [
+      { at: '2026-11-27 15:28', text: '在场人数 23' }], alarms: [] }
+  ],
+
   /* ============ 监管看板 ============ */
   gov: {
     temples: 10, templesDone: 7, templesWait: 2, templesReject: 1,
@@ -1147,14 +1171,14 @@ window.DB = {
 
   var NAV = {
     g: [
-      { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }] },
+      { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }, { id: 'g-device', name: '设备监控' }] },
       { k: 'org',  t: '场所与活动', icon: '⛩', items: [{ id: 'g-temple', name: '寺院档案核验', num: '2' }, { id: 'g-temple-manage', name: '寺院管理' }, { id: 'g-act', name: '活动报备审核', num: '3' }] },
       { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '2' }] },
       { k: 'stat', t: '统计',       icon: '▤', items: [{ id: 'g-report', name: '报表与上报' }, { id: 'g-archive', name: '事后追溯与归档' }] }
     ],
     b: [
       { k: 'own',   t: '本寺',       icon: '⛩', items: [{ id: 'b-home', name: '工作台' }, { id: 'b-temple', name: '寺院档案' }] },
-      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }] },
+      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }, { id: 'b-device', name: '设备接入' }] },
       { k: 'fin',   t: '财务',       icon: '¥', items: [{ id: 'b-ledger', name: '功德台账', perm: 'finance' }, { id: 'b-report', name: '月度报表', perm: 'finance' }] },
       { k: 'misc',  t: '其他',       icon: '▤', items: [{ id: 'b-asset', name: '物资资产', perm: 'asset' }, { id: 'b-staff', name: '人员备案' }] },
       { k: 'sys',   t: '系统管理',   icon: '⚙', items: [
@@ -1446,7 +1470,9 @@ window.DB = {
     reconcile: '已标记为已对账',
     ackWarn: '已处置并留痕',
     scanIn: '签到成功，已计入现场人数',
-    copyAcct: '账号已复制'
+    copyAcct: '账号已复制',
+    toggleDevice: '设备状态已变更',
+    unbindDevice: '已解绑，设备停止向本寺上报数据'
   };
 
   /* ---------- 弹层 ---------- */
@@ -1564,6 +1590,18 @@ window.DB = {
     if (v.indexOf('openMgmt:') === 0) { window.__mgmtIdx = parseInt(v.slice(9), 10) || 0; go('g-temple-manage-detail'); return; }
     if (v.indexOf('signOpen:') === 0) { window.__signIdx = parseInt(v.slice(9), 10) || 0; go('b-sign-live'); return; }
     if (v.indexOf('signQr:') === 0) { window.__signIdx = parseInt(v.slice(7), 10) || 0; openActModal('showQr', node); return; }
+    if (v.indexOf('openDevice:') === 0) { window.__devIdx = parseInt(v.slice(11), 10) || 0; openActModal('deviceDetail', node); return; }
+    if (v.indexOf('toggleDevice:') === 0) {
+      var di = parseInt(v.slice(13), 10) || 0;
+      if (DB.devices[di]) DB.devices[di].status = DB.devices[di].status === '停用' ? '在线' : '停用';
+      closeModal(); toast(REACTIONS.toggleDevice);
+      if (window.APP && window.APP.state.page === 'b-device') window.APP.render();
+      return;
+    }
+    if (v.indexOf('unbindDevice:') === 0) {
+      closeModal(); toast(REACTIONS.unbindDevice);
+      return;
+    }
     if (v === 'resubmitAct') { window.__actFormVariant = 'resubmit'; go('b-act-new'); return; }
     if (v === 'approveAct') {
       var ga = DB.activities[window.__gActIdx || 0];
@@ -1611,6 +1649,17 @@ window.DB = {
         rows2.push([t[i].id, t[i].name, t[i].grade || '—', t[i].district || '—', t[i].status || '—', t[i].registeredAt || '—']);
       }
       downloadTableRows('寺院名录-' + todayStamp() + '.csv', rows2);
+      return;
+    }
+    if (kind === 'deviceList' || kind === 'deviceLedger') {
+      var dr = [['设备编号', '寺院', '设备类型', '型号', '安装位置', '绑定对象', '通信方式', '状态', '最后上报']];
+      var dv = DB.devices || [];
+      for (var di = 0; di < dv.length; di++) {
+        if (kind === 'deviceList' && dv[di].temple !== '福州西禅寺') continue;
+        dr.push([dv[di].id, dv[di].temple, dv[di].type, dv[di].model, dv[di].loc,
+          dv[di].bind, dv[di].comm, dv[di].status, dv[di].last]);
+      }
+      downloadTableRows('设备' + (kind === 'deviceList' ? '清单' : '台账') + '-' + todayStamp() + '.csv', dr);
       return;
     }
     if (kind === 'ledger') {
@@ -2048,6 +2097,59 @@ window.DB = {
       h += '<div class="card"><div class="card-body"><div style="font-size:15px;font-weight:600">' + ds[i].n + '</div><div class="small muted" style="margin-top:6px">纳管寺院 ' + ds[i].t + ' 家，本月活动 ' + ds[i].a + ' 场</div></div></div>';
     }
     h += '</div>';
+    return h;
+  }};
+
+  /* 设备监控：监管端只读，看辖区设备在线率、离线设备与设备告警 */
+  P['g-device'] = { plat: 'g', render: function () {
+    var all = DB.devices || [];
+    var onN = 0, offN = 0, badN = 0, alarms = [];
+    for (var i = 0; i < all.length; i++) {
+      var d = all[i];
+      if (d.status === '在线') onN++;
+      else if (d.status === '离线') offN++;
+      else badN++;
+      for (var j = 0; j < d.alarms.length; j++) {
+        if (d.alarms[j].state === '待处置') alarms.push({ d: d, a: d.alarms[j] });
+      }
+    }
+    var rate = all.length ? (onN / all.length * 100).toFixed(1) : '0.0';
+    var h = ui.pageHead('设备监控', '辖区物联网设备接入与运行状态　|　只读',
+      ui.btn('导出设备台账', 'exportX:deviceLedger'));
+    h += '<div class="grid g4" style="margin-bottom:14px">';
+    h += '<div class="metric acc"><div class="ml">接入设备</div><div class="mv">' + all.length + '<small>台</small></div><div class="mh">覆盖 ' + (all.length ? '3' : '0') + ' 家寺院</div></div>';
+    h += '<div class="metric"><div class="ml">在线率</div><div class="mv">' + rate + '<small>%</small></div><div class="mh">在线 ' + onN + ' 台</div></div>';
+    h += '<div class="metric warn"><div class="ml">离线设备</div><div class="mv">' + offN + '<small>台</small></div><div class="mh">超过 30 分钟未上报</div></div>';
+    h += '<div class="metric"><div class="ml">故障设备</div><div class="mv">' + badN + '<small>台</small></div><div class="mh">读数异常待检修</div></div>';
+    h += '</div>';
+
+    h += '<div class="row"><div class="col-7">';
+    h += '<div class="card"><div class="card-head"><h3>设备台账</h3><span class="hint">全区 ' + all.length + ' 台</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>设备编号</th><th>寺院</th><th>类型</th><th>安装位置</th><th>状态</th><th>最后上报</th></tr></thead><tbody>';
+    for (var k = 0; k < all.length; k++) {
+      var x = all[k];
+      var st = x.status === '在线' ? 'ok' : (x.status === '离线' ? 'warn' : 'danger');
+      h += '<tr><td class="mono small">' + esc(x.id) + '</td><td>' + esc(x.temple) + '</td><td>' + esc(x.type) +
+        '</td><td class="small">' + esc(x.loc) + '</td><td>' + ui.tag(x.status, st) +
+        '</td><td class="num small">' + esc(x.last) + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '</div><div class="col-5">';
+    h += '<div class="card"><div class="card-head"><h3>设备告警</h3><span class="hint">待处置 ' + alarms.length + '</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>寺院</th><th>告警</th><th>状态</th></tr></thead><tbody>';
+    if (!alarms.length) h += '<tr><td colspan="3" class="small muted">无待处置告警</td></tr>';
+    for (var m = 0; m < alarms.length; m++) {
+      h += '<tr><td class="small">' + esc(alarms[m].d.temple) + '</td><td class="small">' + esc(alarms[m].a.text) +
+        '</td><td>' + ui.tag(alarms[m].a.state, 'warn') + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>按类型分布</h3></div><div class="card-body"><div class="kv">';
+    var cnt = {};
+    for (var q = 0; q < all.length; q++) cnt[all[q].type] = (cnt[all[q].type] || 0) + 1;
+    h += '<div class="k">人流计数</div><div class="v">' + (cnt['人流计数'] || 0) + ' 台</div>';
+    h += '<div class="k">消防监测</div><div class="v">' + (cnt['消防监测'] || 0) + ' 台</div>';
+    h += '</div></div></div>';
+    h += '</div></div>';
     return h;
   }};
 
@@ -3110,6 +3212,92 @@ window.DB = {
     return h;
   }};
 
+  /* 物联网设备接入：本寺设备列表、新增、详情 */
+  P['b-device'] = { plat: 'b', render: function () {
+    var list = [];
+    for (var i = 0; i < DB.devices.length; i++) if (DB.devices[i].temple === '福州西禅寺') list.push(DB.devices[i]);
+    var onN = 0, offN = 0, badN = 0;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].status === '在线') onN++;
+      else if (list[j].status === '离线') offN++;
+      else badN++;
+    }
+    var h = ui.pageHead('设备接入', '人流计数与消防监测　|　实时上报与状态',
+      ui.btn('导出设备清单', 'exportX:deviceList') + ui.btn('新增设备', 'modal:addDevice', 'btn-primary'));
+    h += '<div class="grid g4" style="margin-bottom:14px">';
+    h += '<div class="metric acc"><div class="ml">设备总数</div><div class="mv">' + list.length + '<small>台</small></div><div class="mh">人流计数与消防监测</div></div>';
+    h += '<div class="metric"><div class="ml">在线</div><div class="mv">' + onN + '<small>台</small></div><div class="mh">数据正常上报</div></div>';
+    h += '<div class="metric warn"><div class="ml">离线</div><div class="mv">' + offN + '<small>台</small></div><div class="mh">超过 30 分钟未上报</div></div>';
+    h += '<div class="metric"><div class="ml">故障</div><div class="mv">' + badN + '<small>台</small></div><div class="mh">读数异常待检修</div></div>';
+    h += '</div>';
+    h += '<div class="card"><div class="card-head"><h3>设备列表</h3><span class="hint">本寺已接入 ' + list.length + ' 台</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>设备编号</th><th>类型</th><th>安装位置</th><th>绑定对象</th><th>通信方式</th><th>状态</th><th>最后上报</th><th></th></tr></thead><tbody>';
+    for (var k = 0; k < list.length; k++) {
+      var d = list[k];
+      var st = d.status === '在线' ? 'ok' : (d.status === '离线' ? 'warn' : 'danger');
+      h += '<tr><td class="mono small">' + esc(d.id) + '</td><td>' + esc(d.type) + '</td><td>' + esc(d.loc) +
+        '</td><td class="small">' + esc(d.bind) + '</td><td class="small">' + esc(d.comm) +
+        '</td><td>' + ui.tag(d.status, st) + '</td><td class="num small">' + esc(d.last) +
+        '</td><td class="op"><a data-act="openDevice:' + k + '">查看详情</a></td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  window.MODALS.addDevice = function () {
+    openForm({
+      title: '新增设备',
+      submit: '保存并接入',
+      width: 620,
+      fields: [
+        { key: 'id', label: '设备编号', required: true, value: 'IOT-FZ-01' + (DB.devices.length + 1), placeholder: 'IOT-FZ-0107' },
+        { key: 'type', label: '设备类型', type: 'select', required: true, opts: ['人流计数', '消防监测'], value: '人流计数' },
+        { key: 'loc', label: '安装位置', required: true, value: '', placeholder: '如 山门入口' },
+        { key: 'model', label: '设备型号', value: '', placeholder: '如 客流统计一体机' },
+        { key: 'comm', label: '通信方式', type: 'select', required: true, opts: ['NB-IoT', '4G', 'WiFi'], value: 'NB-IoT' },
+        { key: 'bind', label: '绑定对象', type: 'select', opts: ['—', '丙午年新春祈福法会', '周末禅修体验'], value: '—' },
+        { key: 'note', label: '备注', type: 'textarea', value: '', placeholder: '安装与调试说明' }
+      ],
+      onSubmit: function (v) {
+        DB.devices.push({
+          id: v.id, temple: '福州西禅寺', type: v.type, model: v.model || '—', loc: v.loc,
+          bind: v.bind, comm: v.comm, status: '在线', last: '2026-11-27 15:30',
+          reading: '刚接入，等待首条上报', reports: [], alarms: []
+        });
+        closeModal();
+        toast('设备已接入，等待首条数据上报');
+        if (window.APP && window.APP.state.page === 'b-device') window.APP.render();
+      }
+    });
+  };
+
+  window.MODALS.deviceDetail = function (node) {
+    var k = parseInt((node && node.getAttribute('data-dev')) || window.__devIdx || '0', 10) || 0;
+    var d = DB.devices[k];
+    if (!d) { toast('设备不存在'); return; }
+    var body = '<div class="kv">' +
+      '<div class="k">设备编号</div><div class="v mono">' + esc(d.id) + '</div>' +
+      '<div class="k">设备类型</div><div class="v">' + esc(d.type) + '　' + esc(d.model) + '</div>' +
+      '<div class="k">安装位置</div><div class="v">' + esc(d.loc) + '</div>' +
+      '<div class="k">绑定对象</div><div class="v">' + esc(d.bind) + '</div>' +
+      '<div class="k">通信方式</div><div class="v">' + esc(d.comm) + '</div>' +
+      '<div class="k">当前状态</div><div class="v">' + ui.tag(d.status, d.status === '在线' ? 'ok' : (d.status === '离线' ? 'warn' : 'danger')) + '</div>' +
+      '<div class="k">最后上报</div><div class="v">' + esc(d.last) + '</div>' +
+      '</div>';
+    body += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>实时读数</h3></div><div class="card-body"><div style="font-size:15px;font-weight:600">' + esc(d.reading) + '</div></div></div>';
+    body += '<div class="card" style="margin-top:12px"><div class="card-head"><h3>上报记录</h3><span class="hint">最近 3 条</span></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>内容</th></tr></thead><tbody>';
+    if (!d.reports.length) body += '<tr><td colspan="2" class="small muted">暂无上报记录</td></tr>';
+    for (var i = 0; i < d.reports.length; i++) body += '<tr><td class="num small">' + esc(d.reports[i].at) + '</td><td class="small">' + esc(d.reports[i].text) + '</td></tr>';
+    body += '</tbody></table></div></div>';
+    body += '<div class="card" style="margin-top:12px"><div class="card-head"><h3>告警记录</h3></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>告警</th><th>状态</th></tr></thead><tbody>';
+    if (!d.alarms.length) body += '<tr><td colspan="3" class="small muted">无告警</td></tr>';
+    for (var j = 0; j < d.alarms.length; j++) body += '<tr><td class="num small">' + esc(d.alarms[j].at) + '</td><td class="small">' + esc(d.alarms[j].text) + '</td><td>' + ui.tag(d.alarms[j].state, d.alarms[j].state === '待处置' ? 'warn' : 'ok') + '</td></tr>';
+    body += '</tbody></table></div></div>';
+    var footer = ui.btn('停用设备', 'toggleDevice:' + k, '') + ui.btn('解绑', 'unbindDevice:' + k, '') + '<button class="btn" data-close>关闭</button>';
+    openModal('<div class="modal-hd"><h3>设备详情　' + esc(d.id) + '</h3><button class="modal-x" data-close>×</button></div>' +
+      '<div class="modal-bd">' + body + '</div><div class="modal-ft">' + footer + '</div>', { width: 640 });
+  };
+
   P['b-asset'] = { plat: 'b', perm: 'asset', render: function () {
     var h = ui.pageHead('物资资产', '出入库登记　|　二期功能，本期仅占位');
     h += '<div class="card"><div class="card-body"><div class="empty"><div class="ei">○</div>物资资产模块属于<b>二期</b>，本期仅保留入口。</div></div></div>';
@@ -4142,6 +4330,18 @@ window.DB = {
   });
 
   S.push({
+    role: 'g', code: 'A14', group: '总览', page: 'g-device', cap: '设备监控', addr: 'mzj.fuzhou.gov.cn/device',
+    tip: '监管端只读：看辖区设备接了多少、在线率多少、哪些离线、哪些告警待处置；不替寺院维护设备。',
+    notes: [
+      { on: '在线率', k: '口径', html: '在线率 = <b>在线台数 ÷ 接入总数</b>，按当前状态实时算；离线与故障都不算在线。' },
+      { on: '离线设备', k: '离线判定', html: '超过 <b>30 分钟未上报</b>标离线并进这张表，监管可据此催寺院检修。' },
+      { on: '待处置', k: '告警来源', html: '设备告警含<b>人数接近上限、水压低于阈值、设备离线</b>；处置由寺院做，监管只督办。' },
+      { on: '设备台账', k: '数据范围', html: '台账列出辖区所有寺院的设备，每行带<b>寺院名称</b>；监管只读，不能改状态或解绑。' },
+      { on: '导出设备台账', k: '导出', html: '点「导出设备台账」下载 CSV（编号、寺院、类型、位置、状态、最后上报），用于上报与检查。' }
+    ]
+  });
+
+  S.push({
     role: 'g', code: 'A3', group: '场所与活动', page: 'g-temple', cap: '寺院档案核验', addr: 'mzj.fuzhou.gov.cn/temple',
     tip: '一寺一档的入口：证照、建筑、教职人员三类底数齐了才能核验通过。列表按提交时间倒序，待审的排在最上。',
     notes: [
@@ -4369,6 +4569,32 @@ window.DB = {
       ]},
       { kind: 'action', label: '发布活动', cap: '动作：发布活动', text: '已发布，小程序端立即可见', notes: [
         { on: '立即可见', k: '发布后果', html: '点「发布」：同时生成<b>签到二维码</b>，信众端活动页出现「立即报名」按钮；现场二维码在寺院端「报名与签到」页查看，可下载打印或投屏。' }
+      ]}
+    ]
+  });
+
+  S.push({
+    role: 'b', code: 'B19', group: '法务', page: 'b-device', cap: '设备接入', addr: 'oa.xichansi.org.cn/device',
+    tip: '一期先接人流计数和消防两类设备：本寺看状态与上报，监管看在线率与告警；设备读数直接喂给现场人数和预警。',
+    notes: [
+      { on: '设备总数', k: '接入范围', html: '一期只接<b>人流计数与消防监测</b>两类；门禁道闸接预约核销、电子功德箱都不在本期范围。' },
+      { on: '离线', k: '离线判定', html: '超过 <b>30 分钟未上报</b>标离线并生成告警；设备离线时签到页的人数不再更新，改用现场人工报数。' },
+      { on: '绑定对象', k: '数据归属', html: '设备可绑到具体活动，读数就进那场活动的<b>实时在场人数</b>；不绑定的按场所统计。' },
+      { on: '查看详情', k: '设备详情', html: '点进详情看<b>实时读数、上报记录、告警记录</b>，可停用或解绑；停用后停止上报，历史数据保留。' },
+      { on: '新增设备', k: '接入入口', html: '点「新增设备」填编号、类型、位置、通信方式，保存即接入，等待首条数据上报后开始计数。' }
+    ],
+    layers: [
+      { kind: 'modal', key: 'addDevice', label: '新增设备', cap: '弹窗：新增设备', notes: [
+        { on: '设备类型', k: '本期范围', html: '只有<b>人流计数与消防监测</b>两种；其他类型二期再扩。' },
+        { on: '安装位置', k: '现场定位', html: '按实际安装位置填写（如山门入口、大雄宝殿），便于现场维护与告警定位。' },
+        { on: '通信方式', k: '联网方式', html: '按现场条件选 <b>NB-IoT / 4G / WiFi</b>；无网络覆盖的位置不能接入。' },
+        { on: '保存并接入', k: '接入结果', html: '点「保存并接入」：设备进入列表，状态先标<b>在线</b>，收到首条上报后开始显示读数。' }
+      ]},
+      { kind: 'modal', key: 'deviceDetail', label: '设备详情', cap: '弹窗：设备详情', notes: [
+        { on: '实时读数', k: '数据来源', html: '读数来自设备<b>最近一次上报</b>；人流设备显示当前在场人数，消防设备显示烟感或水压状态。' },
+        { on: '上报记录', k: '留痕', html: '每次上报都留时间与水值，可回溯；离线期间的空档不补数。' },
+        { on: '告警记录', k: '告警闭环', html: '接近人数上限、水压低于阈值、设备离线都生成告警；处置后在记录里标已处置。' },
+        { on: '停用设备', k: '停用后果', html: '停用后设备<b>不再上报</b>，状态标停用；历史读数与告警保留，可再启用。' }
       ]}
     ]
   });
@@ -4994,14 +5220,14 @@ window.DB = {
   /* ================= 分组（左侧树的一级） ================= */
   var GROUP_DEF = {
     g: [
-      { t: '总览', icon: '▦', codes: ['A1', 'A2'] },
+      { t: '总览', icon: '▦', codes: ['A1', 'A2', 'A14'] },
       { t: '场所与活动', icon: '⛩', codes: ['A3', 'A4', 'A12', 'A13', 'A5', 'A6'] },
       { t: '资金与预警', icon: '¥', codes: ['A7', 'A8'] },
       { t: '统计', icon: '▤', codes: ['A9', 'A10', 'A11'] }
     ],
     b: [
       { t: '本寺', icon: '⛩', codes: ['B1', 'B2'] },
-      { t: '法务', icon: '☸', codes: ['B3', 'B4', 'B5', 'B6', 'B15', 'B16', 'B17'] },
+      { t: '法务', icon: '☸', codes: ['B3', 'B4', 'B5', 'B6', 'B15', 'B16', 'B17', 'B19'] },
       { t: '财务', icon: '¥', codes: ['B7', 'B8'] },
       { t: '其他', icon: '▤', codes: ['B9', 'B10'] },
       { t: '系统管理', icon: '⚙', codes: ['B11', 'B12', 'B13', 'B14'] }
@@ -5357,13 +5583,13 @@ window.DB = {
   /* 静态稿的外壳：顶栏 + 侧栏（截图中必须像真的后台，而不是一块内容） */
   var RAIL = {
     g: { t: '民宗事务监管平台', items: [
-      ['总览', '监管工作台', 'g-home'], ['总览', '辖区总览', 'g-map'],
+      ['总览', '监管工作台', 'g-home'], ['总览', '辖区总览', 'g-map'], ['总览', '设备监控', 'g-device'],
       ['场所与活动', '寺院档案核验', 'g-temple'], ['场所与活动', '寺院管理', 'g-temple-manage'], ['场所与活动', '活动报备审核', 'g-act'],
       ['资金与预警', '资金流水查阅', 'g-cash'], ['资金与预警', '预警处置', 'g-warn'],
       ['统计', '报表与上报', 'g-report']] },
     b: { t: '寺院运营管理平台', items: [
       ['本寺', '工作台', 'b-home'], ['本寺', '寺院档案', 'b-temple'],
-      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'],
+      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'], ['法务', '设备接入', 'b-device'],
       ['财务', '功德台账', 'b-ledger'], ['财务', '月度报表', 'b-report'],
       ['其他', '物资资产', 'b-asset'], ['其他', '人员备案', 'b-staff'],
       ['系统管理', '横幅管理', 'b-banner'], ['系统管理', '权限管理', 'b-perm'],
