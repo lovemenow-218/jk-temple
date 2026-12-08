@@ -82,8 +82,8 @@
     h += '<div class="grid g4" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">接入设备</div><div class="mv">' + all.length + '<small>台</small></div><div class="mh">覆盖 ' + (all.length ? '3' : '0') + ' 家寺院</div></div>';
     h += '<div class="metric"><div class="ml">在线率</div><div class="mv">' + rate + '<small>%</small></div><div class="mh">在线 ' + onN + ' 台</div></div>';
-    h += '<div class="metric warn"><div class="ml">离线设备</div><div class="mv">' + offN + '<small>台</small></div><div class="mh">超过 30 分钟未上报</div></div>';
-    h += '<div class="metric"><div class="ml">故障设备</div><div class="mv">' + badN + '<small>台</small></div><div class="mh">读数异常待检修</div></div>';
+    h += '<div class="metric warn"><div class="ml">离线设备</div><div class="mv">' + offN + '<small>台</small></div></div>';
+    h += '<div class="metric"><div class="ml">故障设备</div><div class="mv">' + badN + '<small>台</small></div></div>';
     h += '</div>';
 
     h += '<div class="row"><div class="col-7">';

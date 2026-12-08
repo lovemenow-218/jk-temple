@@ -534,10 +534,10 @@
     var h = ui.pageHead('设备接入', '人流计数与消防监测　|　实时上报与状态',
       ui.btn('导出设备清单', 'exportX:deviceList') + ui.btn('新增设备', 'modal:addDevice', 'btn-primary'));
     h += '<div class="grid g4" style="margin-bottom:14px">';
-    h += '<div class="metric acc"><div class="ml">设备总数</div><div class="mv">' + list.length + '<small>台</small></div><div class="mh">人流计数与消防监测</div></div>';
-    h += '<div class="metric"><div class="ml">在线</div><div class="mv">' + onN + '<small>台</small></div><div class="mh">数据正常上报</div></div>';
-    h += '<div class="metric warn"><div class="ml">离线</div><div class="mv">' + offN + '<small>台</small></div><div class="mh">超过 30 分钟未上报</div></div>';
-    h += '<div class="metric"><div class="ml">故障</div><div class="mv">' + badN + '<small>台</small></div><div class="mh">读数异常待检修</div></div>';
+    h += '<div class="metric acc"><div class="ml">设备总数</div><div class="mv">' + list.length + '<small>台</small></div></div>';
+    h += '<div class="metric"><div class="ml">在线</div><div class="mv">' + onN + '<small>台</small></div></div>';
+    h += '<div class="metric warn"><div class="ml">离线</div><div class="mv">' + offN + '<small>台</small></div></div>';
+    h += '<div class="metric"><div class="ml">故障</div><div class="mv">' + badN + '<small>台</small></div></div>';
     h += '</div>';
     h += '<div class="card"><div class="card-head"><h3>设备列表</h3><span class="hint">本寺已接入 ' + list.length + ' 台</span></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>设备编号</th><th>类型</th><th>安装位置</th><th>绑定对象</th><th>通信方式</th><th>状态</th><th>最后上报</th><th></th></tr></thead><tbody>';
@@ -580,32 +580,39 @@
     });
   };
 
-  window.MODALS.deviceDetail = function (node) {
-    var k = parseInt((node && node.getAttribute('data-dev')) || window.__devIdx || '0', 10) || 0;
+  P['b-device-detail'] = { plat: 'b', render: function () {
+    var k = window.__devIdx || 0;
     var d = DB.devices[k];
-    if (!d) { toast('设备不存在'); return; }
-    var body = '<div class="kv">' +
+    if (!d) return '<div class="crumbs"><a data-act="go:b-device">设备接入</a> / <b>设备不存在</b></div><div class="card"><div class="card-body">设备已被移除，<a data-act="go:b-device">返回设备列表</a></div></div>';
+    var sk = d.status === '在线' ? 'ok' : (d.status === '离线' ? 'warn' : (d.status === '停用' ? 'mute' : 'danger'));
+    var h = '<div class="crumbs"><a style="color:var(--t3);cursor:pointer" data-act="go:b-device">设备接入</a> / <b>' + esc(d.id) + '</b></div>';
+    h += ui.pageHead(d.id + '　' + ui.tag(d.status, sk), '安装位置 ' + esc(d.loc) + '　|　最后上报 ' + esc(d.last),
+      ui.btn('解绑', 'unbindDevice:' + k) + ui.btn(d.status === '停用' ? '启用设备' : '停用设备', 'toggleDevice:' + k, 'btn-primary'));
+
+    h += '<div class="card" style="margin-bottom:14px"><div class="card-head"><h3>实时读数</h3><span class="hint">' + esc(d.type) + '　' + esc(d.model) + '</span></div><div class="card-body"><div class="reading-big">' + esc(d.reading) + '</div></div></div>';
+
+    h += '<div class="row"><div class="col-5">';
+    h += '<div class="card"><div class="card-head"><h3>设备信息</h3></div><div class="card-body"><div class="kv">' +
       '<div class="k">设备编号</div><div class="v mono">' + esc(d.id) + '</div>' +
-      '<div class="k">设备类型</div><div class="v">' + esc(d.type) + '　' + esc(d.model) + '</div>' +
+      '<div class="k">设备类型</div><div class="v">' + esc(d.type) + '</div>' +
+      '<div class="k">设备型号</div><div class="v">' + esc(d.model) + '</div>' +
       '<div class="k">安装位置</div><div class="v">' + esc(d.loc) + '</div>' +
       '<div class="k">绑定对象</div><div class="v">' + esc(d.bind) + '</div>' +
       '<div class="k">通信方式</div><div class="v">' + esc(d.comm) + '</div>' +
-      '<div class="k">当前状态</div><div class="v">' + ui.tag(d.status, d.status === '在线' ? 'ok' : (d.status === '离线' ? 'warn' : 'danger')) + '</div>' +
-      '<div class="k">最后上报</div><div class="v">' + esc(d.last) + '</div>' +
-      '</div>';
-    body += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>实时读数</h3></div><div class="card-body"><div style="font-size:15px;font-weight:600">' + esc(d.reading) + '</div></div></div>';
-    body += '<div class="card" style="margin-top:12px"><div class="card-head"><h3>上报记录</h3><span class="hint">最近 3 条</span></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>内容</th></tr></thead><tbody>';
-    if (!d.reports.length) body += '<tr><td colspan="2" class="small muted">暂无上报记录</td></tr>';
-    for (var i = 0; i < d.reports.length; i++) body += '<tr><td class="num small">' + esc(d.reports[i].at) + '</td><td class="small">' + esc(d.reports[i].text) + '</td></tr>';
-    body += '</tbody></table></div></div>';
-    body += '<div class="card" style="margin-top:12px"><div class="card-head"><h3>告警记录</h3></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>告警</th><th>状态</th></tr></thead><tbody>';
-    if (!d.alarms.length) body += '<tr><td colspan="3" class="small muted">无告警</td></tr>';
-    for (var j = 0; j < d.alarms.length; j++) body += '<tr><td class="num small">' + esc(d.alarms[j].at) + '</td><td class="small">' + esc(d.alarms[j].text) + '</td><td>' + ui.tag(d.alarms[j].state, d.alarms[j].state === '待处置' ? 'warn' : 'ok') + '</td></tr>';
-    body += '</tbody></table></div></div>';
-    var footer = ui.btn('停用设备', 'toggleDevice:' + k, '') + ui.btn('解绑', 'unbindDevice:' + k, '') + '<button class="btn" data-close>关闭</button>';
-    openModal('<div class="modal-hd"><h3>设备详情　' + esc(d.id) + '</h3><button class="modal-x" data-close>×</button></div>' +
-      '<div class="modal-bd">' + body + '</div><div class="modal-ft">' + footer + '</div>', { width: 640 });
-  };
+      '<div class="k">当前状态</div><div class="v">' + ui.tag(d.status, sk) + '</div>' +
+      '</div></div></div>';
+    h += '</div><div class="col-7">';
+    h += '<div class="card"><div class="card-head"><h3>上报记录</h3><span class="hint">最近 ' + d.reports.length + ' 条</span></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>内容</th></tr></thead><tbody>';
+    if (!d.reports.length) h += '<tr><td colspan="2" class="small muted">暂无上报记录</td></tr>';
+    for (var i = 0; i < d.reports.length; i++) h += '<tr><td class="num small">' + esc(d.reports[i].at) + '</td><td class="small">' + esc(d.reports[i].text) + '</td></tr>';
+    h += '</tbody></table></div></div>';
+    h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>告警记录</h3></div><div class="card-body tight"><table class="tbl"><thead><tr><th>时间</th><th>告警</th><th>状态</th></tr></thead><tbody>';
+    if (!d.alarms.length) h += '<tr><td colspan="3" class="small muted">无告警</td></tr>';
+    for (var j = 0; j < d.alarms.length; j++) h += '<tr><td class="num small">' + esc(d.alarms[j].at) + '</td><td class="small">' + esc(d.alarms[j].text) + '</td><td>' + ui.tag(d.alarms[j].state, d.alarms[j].state === '待处置' ? 'warn' : 'ok') + '</td></tr>';
+    h += '</tbody></table></div></div>';
+    h += '</div></div>';
+    return h;
+  }};
 
   P['b-asset'] = { plat: 'b', perm: 'asset', render: function () {
     var h = ui.pageHead('物资资产', '出入库登记　|　二期功能，本期仅占位');

@@ -485,16 +485,20 @@
     if (v.indexOf('openMgmt:') === 0) { window.__mgmtIdx = parseInt(v.slice(9), 10) || 0; go('g-temple-manage-detail'); return; }
     if (v.indexOf('signOpen:') === 0) { window.__signIdx = parseInt(v.slice(9), 10) || 0; go('b-sign-live'); return; }
     if (v.indexOf('signQr:') === 0) { window.__signIdx = parseInt(v.slice(7), 10) || 0; openActModal('showQr', node); return; }
-    if (v.indexOf('openDevice:') === 0) { window.__devIdx = parseInt(v.slice(11), 10) || 0; openActModal('deviceDetail', node); return; }
+    if (v.indexOf('openDevice:') === 0) { window.__devIdx = parseInt(v.slice(11), 10) || 0; go('b-device-detail'); return; }
     if (v.indexOf('toggleDevice:') === 0) {
       var di = parseInt(v.slice(13), 10) || 0;
       if (DB.devices[di]) DB.devices[di].status = DB.devices[di].status === '停用' ? '在线' : '停用';
-      closeModal(); toast(REACTIONS.toggleDevice);
-      if (window.APP && window.APP.state.page === 'b-device') window.APP.render();
+      toast(REACTIONS.toggleDevice);
+      if (window.APP && (window.APP.state.page === 'b-device-detail' || window.APP.state.page === 'b-device')) window.APP.render();
       return;
     }
     if (v.indexOf('unbindDevice:') === 0) {
-      closeModal(); toast(REACTIONS.unbindDevice);
+      var ui2 = parseInt(v.slice(13), 10) || 0;
+      if (DB.devices[ui2]) DB.devices[ui2].status = '已解绑';
+      toast(REACTIONS.unbindDevice);
+      if (window.APP && window.APP.state.page === 'b-device') window.APP.render();
+      go('b-device');
       return;
     }
     if (v === 'resubmitAct') { window.__actFormVariant = 'resubmit'; go('b-act-new'); return; }
