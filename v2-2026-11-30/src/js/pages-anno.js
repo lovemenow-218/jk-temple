@@ -34,7 +34,7 @@
     var plat = meta.plat, savedP = st.p, savedPage = st.page, savedRole = st.role[plat], html;
     var savedVariant = window.__actFormVariant;
     window.__actFormVariant = s.variant || '';
-    if (s.resetIdx) { window.__gActIdx = 0; window.__signIdx = 0; window.__mgmtIdx = 0; window.__devIdx = 0; }
+    if (s.resetIdx) { window.__gActIdx = 0; window.__signIdx = 0; window.__mgmtIdx = 0; window.__devIdx = 0; window.__statActIdx = 0; window.__statPerson = '全部'; }
     st.p = plat; st.page = s.page;
     if (s.asRole && s.asRole[plat]) st.role[plat] = s.asRole[plat];
     try { html = meta.render(); } catch (e) { html = '<div style="padding:40px;color:#c00">渲染失败：' + s.page + '</div>'; }
@@ -53,7 +53,7 @@
     b: { t: '寺院运营管理平台', items: [
       ['本寺', '工作台', 'b-home'], ['本寺', '寺院档案', 'b-temple'],
       ['设备管理', '设备接入', 'b-device'],
-      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'],
+      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'], ['法务', '活动统计', 'b-act-stat'],
       ['财务', '功德台账', 'b-ledger'], ['财务', '月度报表', 'b-report'],
       ['其他', '物资资产', 'b-asset'], ['其他', '人员备案', 'b-staff'],
       ['系统管理', '横幅管理', 'b-banner'], ['系统管理', '权限管理', 'b-perm'],

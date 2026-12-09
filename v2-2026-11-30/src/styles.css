@@ -147,6 +147,9 @@ body.anno-mode .anno{display:block;box-shadow:0 1px 0 rgba(232,179,57,.08)}
 .metric.acc{border-color:color-mix(in srgb,var(--accent) 30%,#fff);background:linear-gradient(180deg,var(--accent-weak),#fff 70%)}
 .metric.warn{border-color:#ffd6a8;background:linear-gradient(180deg,var(--warn-weak),#fff 70%)}
 .metric.danger{border-color:#ffc9c2;background:linear-gradient(180deg,var(--danger-weak),#fff 70%)}
+.chip{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:13px;color:var(--t2);cursor:pointer;user-select:none;transition:all .15s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* ---------- 表格 ---------- */
 .tbl{width:100%;border-collapse:collapse;font-size:13px}

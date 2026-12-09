@@ -114,7 +114,7 @@ window.DB = {
   /* ============ 法会 / 活动 ============ */
   activities: [
     {
-      id: 'ACT-2026-018', name: '丙午年新春祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-018', initiator: '释明某', name: '丙午年新春祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-12-08 09:00', endAt: '2026-12-08 11:30',
       place: '大雄宝殿前广场', capacity: 300, signed: 186,
       needReport: true, status: '待发布', statusKey: 'ready',
@@ -123,7 +123,7 @@ window.DB = {
       enrolled: 186
     },
     {
-      id: 'ACT-2026-019', name: '周末禅修体验（第 12 期）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-019', initiator: '释觉某', name: '周末禅修体验（第 12 期）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '禅修', startAt: '2026-12-13 08:30', endAt: '2026-12-13 16:00',
       place: '法堂', capacity: 60, signed: 41,
       needReport: false, status: '已发布', statusKey: 'live',
@@ -132,7 +132,7 @@ window.DB = {
       enrolled: 41
     },
     {
-      id: 'ACT-2026-020', name: '腊八施粥（民俗文化日）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-020', initiator: '释觉某', name: '腊八施粥（民俗文化日）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '民俗活动', startAt: '2027-01-26 06:00', endAt: '2027-01-26 12:00',
       place: '山门口', capacity: 800, signed: 0,
       needReport: true, status: '待报备', statusKey: 'wait',
@@ -141,7 +141,7 @@ window.DB = {
       enrolled: 0
     },
     {
-      id: 'ACT-2026-021', name: '每月朔望日诵经（12 月）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-021', initiator: '释真某', name: '每月朔望日诵经（12 月）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '日常法务', startAt: '2026-12-15 07:00', endAt: '2026-12-15 08:30',
       place: '大雄宝殿', capacity: 120, signed: 0,
       needReport: false, status: '草稿', statusKey: 'draft',
@@ -149,7 +149,7 @@ window.DB = {
       publishedAt: '—', desc: '常规法务活动。', enrolled: 0
     },
     {
-      id: 'ACT-2026-011', name: '盂兰盆法会', temple: '福州涌泉寺', templeId: 'JKT-FZ-002',
+      id: 'ACT-2026-011', initiator: '释某某', name: '盂兰盆法会', temple: '福州涌泉寺', templeId: 'JKT-FZ-002',
       type: '法会', startAt: '2026-11-20 09:00', endAt: '2026-11-20 11:00',
       place: '大雄宝殿', capacity: 500, signed: 468,
       needReport: true, status: '已结束', statusKey: 'done',
@@ -157,7 +157,7 @@ window.DB = {
       publishedAt: '2026-11-11 10:00', desc: '人流峰值 468 人，未超 500 人上限，现场无异常。', enrolled: 468
     },
     {
-      id: 'ACT-2026-010', name: '观音诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-010', initiator: '释明某', name: '观音诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-11-08 09:00', endAt: '2026-11-08 11:30',
       place: '大雄宝殿前广场', capacity: 300, signed: 254,
       needReport: true, status: '已结束', statusKey: 'done',
@@ -165,7 +165,7 @@ window.DB = {
       publishedAt: '2026-11-01 09:00', desc: '观音诞辰祈福法会，已结束并归档。', enrolled: 254
     },
     {
-      id: 'ACT-2026-022', name: '冬至祭祖普佛法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-022', initiator: '释明某', name: '冬至祭祖普佛法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-12-21 09:00', endAt: '2026-12-21 11:00',
       place: '大雄宝殿前广场', capacity: 200, signed: 0,
       needReport: true, status: '已退回', statusKey: 'reject',
@@ -174,7 +174,7 @@ window.DB = {
       publishedAt: '—', desc: '冬至祭祖普佛，需事前报备。', enrolled: 0
     },
     {
-      id: 'ACT-2026-023', name: '药师佛圣诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-023', initiator: '释真某', name: '药师佛圣诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-12-28 09:00', endAt: '2026-12-28 11:30',
       place: '大雄宝殿前广场', capacity: 300, signed: 0,
       needReport: true, status: '待审核', statusKey: 'wait',

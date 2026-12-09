@@ -74,7 +74,7 @@
     b: [
       { k: 'own',   t: '本寺',       icon: '⛩', items: [{ id: 'b-home', name: '工作台' }, { id: 'b-temple', name: '寺院档案' }] },
       { k: 'device',t: '设备管理',   icon: '◉', items: [{ id: 'b-device', name: '设备接入' }] },
-      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }] },
+      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-act-stat', name: '活动统计' }, { id: 'b-order', name: '处置工单' }] },
       { k: 'fin',   t: '财务',       icon: '¥', items: [{ id: 'b-ledger', name: '功德台账', perm: 'finance' }, { id: 'b-report', name: '月度报表', perm: 'finance' }] },
       { k: 'misc',  t: '其他',       icon: '▤', items: [{ id: 'b-asset', name: '物资资产', perm: 'asset' }, { id: 'b-staff', name: '人员备案' }] },
       { k: 'sys',   t: '系统管理',   icon: '⚙', items: [
@@ -121,7 +121,7 @@
 
   /* 菜单展开状态：默认展开「当前页所在的一级模块」，可点击折叠/展开 */
   /* 详情页归到所属列表项，保证侧栏高亮与展开落在正确模块 */
-  var PAGE_PARENT = { 'b-device-detail': 'b-device' };
+  var PAGE_PARENT = { 'b-device-detail': 'b-device', 'b-act-stat-detail': 'b-act-stat' };
   function pageKey() { return PAGE_PARENT[state.page] || state.page; }
   function groupOpen(k, nav) {
     if (state.menu && state.menu[k] != null) return state.menu[k];
@@ -491,6 +491,8 @@
     if (v.indexOf('signOpen:') === 0) { window.__signIdx = parseInt(v.slice(9), 10) || 0; go('b-sign-live'); return; }
     if (v.indexOf('signQr:') === 0) { window.__signIdx = parseInt(v.slice(7), 10) || 0; openActModal('showQr', node); return; }
     if (v.indexOf('openDevice:') === 0) { window.__devIdx = parseInt(v.slice(11), 10) || 0; go('b-device-detail'); return; }
+    if (v.indexOf('statPerson:') === 0) { window.__statPerson = v.slice(11); if (window.APP && window.APP.state.page === 'b-act-stat') window.APP.render(); return; }
+    if (v.indexOf('openStatAct:') === 0) { window.__statActIdx = parseInt(v.slice(12), 10) || 0; go('b-act-stat-detail'); return; }
     if (v.indexOf('toggleDevice:') === 0) {
       var di = parseInt(v.slice(13), 10) || 0;
       if (DB.devices[di]) DB.devices[di].status = DB.devices[di].status === '停用' ? '在线' : '停用';
@@ -553,6 +555,17 @@
         rows2.push([t[i].id, t[i].name, t[i].grade || '—', t[i].district || '—', t[i].status || '—', t[i].registeredAt || '—']);
       }
       downloadTableRows('寺院名录-' + todayStamp() + '.csv', rows2);
+      return;
+    }
+    if (kind === 'actStat') {
+      var sr = [['活动编号', '活动名称', '发起人', '类型', '举办时间', '报名 / 上限', '是否报备', '报备号', '状态']];
+      var sa = DB.activities || [];
+      for (var si = 0; si < sa.length; si++) {
+        if (sa[si].templeId !== 'JKT-FZ-001') continue;
+        sr.push([sa[si].id, sa[si].name, sa[si].initiator || '—', sa[si].type, sa[si].startAt,
+          sa[si].enrolled + ' / ' + sa[si].capacity, sa[si].needReport ? '是' : '否', sa[si].reportNo, sa[si].status]);
+      }
+      downloadTableRows('活动统计-' + todayStamp() + '.csv', sr);
       return;
     }
     if (kind === 'deviceList' || kind === 'deviceLedger') {

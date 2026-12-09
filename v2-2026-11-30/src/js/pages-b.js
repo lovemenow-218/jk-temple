@@ -1131,5 +1131,93 @@
       onSubmit: function (v) { toast('已归档：' + v.result + '；处置留痕不可删除'); }
     });
   };
+
+  /* 活动统计：本寺全部活动按状态汇总，可按发起人筛选 */
+  function statActs() {
+    var out = [];
+    for (var i = 0; i < DB.activities.length; i++) {
+      if (DB.activities[i].templeId === 'JKT-FZ-001') out.push({ a: DB.activities[i], i: i });
+    }
+    return out;
+  }
+  P['b-act-stat'] = { plat: 'b', render: function () {
+    var all = statActs();
+    var cnt = { draft: 0, wait: 0, ready: 0, live: 0, done: 0, reject: 0 };
+    for (var k = 0; k < all.length; k++) {
+      var key = all[k].a.statusKey;
+      if (cnt[key] !== undefined) cnt[key]++;
+    }
+    var h = ui.pageHead('活动统计', '本寺全部活动的状态汇总，可按发起人查看其发起的活动',
+      ui.btn('导出统计', 'exportX:actStat', 'btn-primary'));
+    h += '<div class="grid g4" style="margin:14px 0">';
+    h += '<div class="metric"><div class="ml">活动总数</div><div class="mv">' + all.length + '<small>场</small></div><div class="mh">含草稿与已结束</div></div>';
+    h += '<div class="metric"><div class="ml">已发布</div><div class="mv">' + cnt.live + '<small>场</small></div><div class="mh">小程序展示中</div></div>';
+    h += '<div class="metric"><div class="ml">已结束</div><div class="mv">' + cnt.done + '<small>场</small></div><div class="mh">待归档</div></div>';
+    h += '<div class="metric warn"><div class="ml">待审核 / 待报备</div><div class="mv">' + (cnt.wait + cnt.ready) + '<small>场</small></div><div class="mh">在民宗审核或待发布</div></div>';
+    h += '</div>';
+
+    h += '<div class="card"><div class="card-head"><h3>按发起人查看</h3><span class="hint">点姓名看这个人发起了哪些活动</span></div><div class="card-body">';
+    var people = [];
+    for (var p = 0; p < all.length; p++) {
+      var nm = all[p].a.initiator || '—';
+      if (people.indexOf(nm) < 0) people.push(nm);
+    }
+    var cur = window.__statPerson || '全部';
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+    h += '<span class="chip' + (cur === '全部' ? ' on' : '') + '" data-act="statPerson:全部">全部</span>';
+    for (var q = 0; q < people.length; q++) {
+      h += '<span class="chip' + (cur === people[q] ? ' on' : '') + '" data-act="statPerson:' + esc(people[q]) + '">' + esc(people[q]) + '</span>';
+    }
+    h += '</div></div></div>';
+
+    var rows = [];
+    for (var r = 0; r < all.length; r++) {
+      if (cur !== '全部' && (all[r].a.initiator || '—') !== cur) continue;
+      rows.push(all[r]);
+    }
+    h += '<div class="card"><div class="card-head"><h3>活动列表</h3><span class="hint">' + (cur === '全部' ? '全部发起人' : esc(cur)) + '　共 ' + rows.length + ' 场</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>活动名称</th><th>发起人</th><th>类型</th><th>举办时间</th><th>状态</th><th></th></tr></thead><tbody>';
+    for (var m = 0; m < rows.length; m++) {
+      var a2 = rows[m].a;
+      h += '<tr><td class="strong">' + esc(a2.name) + '</td><td>' + esc(a2.initiator || '—') + '</td><td>' + esc(a2.type) + '</td>';
+      h += '<td class="num">' + esc(a2.startAt) + '</td><td>' + ui.statusTag(a2.status, a2.statusKey) + '</td>';
+      h += '<td class="op"><a data-act="openStatAct:' + rows[m].i + '">查看</a></td></tr>';
+    }
+    if (!rows.length) h += '<tr><td colspan="6" class="small muted">该发起人暂无活动</td></tr>';
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  P['b-act-stat-detail'] = { plat: 'b', render: function () {
+    var idx = window.__statActIdx || 0;
+    var a = DB.activities[idx] || DB.activities[0];
+    var h = ui.pageHead('活动详情', esc(a.initiator || '—') + ' 发起的活动',
+      ui.btn('返回统计', 'go:b-act-stat', 'btn-sm'));
+    h += '<div class="card"><div class="card-head"><h3>' + esc(a.name) + '</h3>' + ui.statusTag(a.status, a.statusKey) + '</div><div class="card-body">';
+    h += ui.kv([
+      ['活动编号', '<span class="mono">' + esc(a.id) + '</span>'],
+      ['发起人', esc(a.initiator || '—')],
+      ['活动类型', esc(a.type)],
+      ['举办时间', esc(a.startAt) + ' - ' + esc(a.endAt)],
+      ['举办地点', esc(a.place)],
+      ['报名 / 上限', a.enrolled + ' / ' + a.capacity + ' 人'],
+      ['是否需要报备', a.needReport ? '是' : '否'],
+      ['报备号', '<span class="mono">' + esc(a.reportNo) + '</span>'],
+      ['活动说明', esc(a.desc)]
+    ]);
+    h += '</div></div>';
+
+    var same = [];
+    for (var i = 0; i < DB.activities.length; i++) {
+      if (DB.activities[i].templeId === 'JKT-FZ-001' && (DB.activities[i].initiator || '—') === (a.initiator || '—')) same.push(DB.activities[i]);
+    }
+    h += '<div class="card"><div class="card-head"><h3>' + esc(a.initiator || '—') + ' 发起的活动</h3><span class="hint">共 ' + same.length + ' 场</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>活动名称</th><th>举办时间</th><th>状态</th></tr></thead><tbody>';
+    for (var j = 0; j < same.length; j++) {
+      h += '<tr><td class="strong">' + esc(same[j].name) + '</td><td class="num">' + esc(same[j].startAt) + '</td><td>' + ui.statusTag(same[j].status, same[j].statusKey) + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
 })();
 

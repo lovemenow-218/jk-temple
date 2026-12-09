@@ -154,6 +154,9 @@ body.anno-mode .anno{display:block;box-shadow:0 1px 0 rgba(232,179,57,.08)}
 .metric.acc{border-color:color-mix(in srgb,var(--accent) 30%,#fff);background:linear-gradient(180deg,var(--accent-weak),#fff 70%)}
 .metric.warn{border-color:#ffd6a8;background:linear-gradient(180deg,var(--warn-weak),#fff 70%)}
 .metric.danger{border-color:#ffc9c2;background:linear-gradient(180deg,var(--danger-weak),#fff 70%)}
+.chip{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:13px;color:var(--t2);cursor:pointer;user-select:none;transition:all .15s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* ---------- 表格 ---------- */
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
@@ -956,7 +959,7 @@ window.DB = {
   /* ============ 法会 / 活动 ============ */
   activities: [
     {
-      id: 'ACT-2026-018', name: '丙午年新春祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-018', initiator: '释明某', name: '丙午年新春祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-12-08 09:00', endAt: '2026-12-08 11:30',
       place: '大雄宝殿前广场', capacity: 300, signed: 186,
       needReport: true, status: '待发布', statusKey: 'ready',
@@ -965,7 +968,7 @@ window.DB = {
       enrolled: 186
     },
     {
-      id: 'ACT-2026-019', name: '周末禅修体验（第 12 期）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-019', initiator: '释觉某', name: '周末禅修体验（第 12 期）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '禅修', startAt: '2026-12-13 08:30', endAt: '2026-12-13 16:00',
       place: '法堂', capacity: 60, signed: 41,
       needReport: false, status: '已发布', statusKey: 'live',
@@ -974,7 +977,7 @@ window.DB = {
       enrolled: 41
     },
     {
-      id: 'ACT-2026-020', name: '腊八施粥（民俗文化日）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-020', initiator: '释觉某', name: '腊八施粥（民俗文化日）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '民俗活动', startAt: '2027-01-26 06:00', endAt: '2027-01-26 12:00',
       place: '山门口', capacity: 800, signed: 0,
       needReport: true, status: '待报备', statusKey: 'wait',
@@ -983,7 +986,7 @@ window.DB = {
       enrolled: 0
     },
     {
-      id: 'ACT-2026-021', name: '每月朔望日诵经（12 月）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-021', initiator: '释真某', name: '每月朔望日诵经（12 月）', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '日常法务', startAt: '2026-12-15 07:00', endAt: '2026-12-15 08:30',
       place: '大雄宝殿', capacity: 120, signed: 0,
       needReport: false, status: '草稿', statusKey: 'draft',
@@ -991,7 +994,7 @@ window.DB = {
       publishedAt: '—', desc: '常规法务活动。', enrolled: 0
     },
     {
-      id: 'ACT-2026-011', name: '盂兰盆法会', temple: '福州涌泉寺', templeId: 'JKT-FZ-002',
+      id: 'ACT-2026-011', initiator: '释某某', name: '盂兰盆法会', temple: '福州涌泉寺', templeId: 'JKT-FZ-002',
       type: '法会', startAt: '2026-11-20 09:00', endAt: '2026-11-20 11:00',
       place: '大雄宝殿', capacity: 500, signed: 468,
       needReport: true, status: '已结束', statusKey: 'done',
@@ -999,7 +1002,7 @@ window.DB = {
       publishedAt: '2026-11-11 10:00', desc: '人流峰值 468 人，未超 500 人上限，现场无异常。', enrolled: 468
     },
     {
-      id: 'ACT-2026-010', name: '观音诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-010', initiator: '释明某', name: '观音诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-11-08 09:00', endAt: '2026-11-08 11:30',
       place: '大雄宝殿前广场', capacity: 300, signed: 254,
       needReport: true, status: '已结束', statusKey: 'done',
@@ -1007,7 +1010,7 @@ window.DB = {
       publishedAt: '2026-11-01 09:00', desc: '观音诞辰祈福法会，已结束并归档。', enrolled: 254
     },
     {
-      id: 'ACT-2026-022', name: '冬至祭祖普佛法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-022', initiator: '释明某', name: '冬至祭祖普佛法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-12-21 09:00', endAt: '2026-12-21 11:00',
       place: '大雄宝殿前广场', capacity: 200, signed: 0,
       needReport: true, status: '已退回', statusKey: 'reject',
@@ -1016,7 +1019,7 @@ window.DB = {
       publishedAt: '—', desc: '冬至祭祖普佛，需事前报备。', enrolled: 0
     },
     {
-      id: 'ACT-2026-023', name: '药师佛圣诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
+      id: 'ACT-2026-023', initiator: '释真某', name: '药师佛圣诞祈福法会', temple: '福州西禅寺', templeId: 'JKT-FZ-001',
       type: '法会', startAt: '2026-12-28 09:00', endAt: '2026-12-28 11:30',
       place: '大雄宝殿前广场', capacity: 300, signed: 0,
       needReport: true, status: '待审核', statusKey: 'wait',
@@ -1204,7 +1207,7 @@ window.DB = {
     b: [
       { k: 'own',   t: '本寺',       icon: '⛩', items: [{ id: 'b-home', name: '工作台' }, { id: 'b-temple', name: '寺院档案' }] },
       { k: 'device',t: '设备管理',   icon: '◉', items: [{ id: 'b-device', name: '设备接入' }] },
-      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-order', name: '处置工单' }] },
+      { k: 'dharma',t: '法务',       icon: '☸', items: [{ id: 'b-act', name: '活动与法会' }, { id: 'b-sign', name: '报名与签到' }, { id: 'b-act-ledger', name: '活动台账' }, { id: 'b-act-stat', name: '活动统计' }, { id: 'b-order', name: '处置工单' }] },
       { k: 'fin',   t: '财务',       icon: '¥', items: [{ id: 'b-ledger', name: '功德台账', perm: 'finance' }, { id: 'b-report', name: '月度报表', perm: 'finance' }] },
       { k: 'misc',  t: '其他',       icon: '▤', items: [{ id: 'b-asset', name: '物资资产', perm: 'asset' }, { id: 'b-staff', name: '人员备案' }] },
       { k: 'sys',   t: '系统管理',   icon: '⚙', items: [
@@ -1251,7 +1254,7 @@ window.DB = {
 
   /* 菜单展开状态：默认展开「当前页所在的一级模块」，可点击折叠/展开 */
   /* 详情页归到所属列表项，保证侧栏高亮与展开落在正确模块 */
-  var PAGE_PARENT = { 'b-device-detail': 'b-device' };
+  var PAGE_PARENT = { 'b-device-detail': 'b-device', 'b-act-stat-detail': 'b-act-stat' };
   function pageKey() { return PAGE_PARENT[state.page] || state.page; }
   function groupOpen(k, nav) {
     if (state.menu && state.menu[k] != null) return state.menu[k];
@@ -1621,6 +1624,8 @@ window.DB = {
     if (v.indexOf('signOpen:') === 0) { window.__signIdx = parseInt(v.slice(9), 10) || 0; go('b-sign-live'); return; }
     if (v.indexOf('signQr:') === 0) { window.__signIdx = parseInt(v.slice(7), 10) || 0; openActModal('showQr', node); return; }
     if (v.indexOf('openDevice:') === 0) { window.__devIdx = parseInt(v.slice(11), 10) || 0; go('b-device-detail'); return; }
+    if (v.indexOf('statPerson:') === 0) { window.__statPerson = v.slice(11); if (window.APP && window.APP.state.page === 'b-act-stat') window.APP.render(); return; }
+    if (v.indexOf('openStatAct:') === 0) { window.__statActIdx = parseInt(v.slice(12), 10) || 0; go('b-act-stat-detail'); return; }
     if (v.indexOf('toggleDevice:') === 0) {
       var di = parseInt(v.slice(13), 10) || 0;
       if (DB.devices[di]) DB.devices[di].status = DB.devices[di].status === '停用' ? '在线' : '停用';
@@ -1683,6 +1688,17 @@ window.DB = {
         rows2.push([t[i].id, t[i].name, t[i].grade || '—', t[i].district || '—', t[i].status || '—', t[i].registeredAt || '—']);
       }
       downloadTableRows('寺院名录-' + todayStamp() + '.csv', rows2);
+      return;
+    }
+    if (kind === 'actStat') {
+      var sr = [['活动编号', '活动名称', '发起人', '类型', '举办时间', '报名 / 上限', '是否报备', '报备号', '状态']];
+      var sa = DB.activities || [];
+      for (var si = 0; si < sa.length; si++) {
+        if (sa[si].templeId !== 'JKT-FZ-001') continue;
+        sr.push([sa[si].id, sa[si].name, sa[si].initiator || '—', sa[si].type, sa[si].startAt,
+          sa[si].enrolled + ' / ' + sa[si].capacity, sa[si].needReport ? '是' : '否', sa[si].reportNo, sa[si].status]);
+      }
+      downloadTableRows('活动统计-' + todayStamp() + '.csv', sr);
       return;
     }
     if (kind === 'deviceList' || kind === 'deviceLedger') {
@@ -3860,6 +3876,94 @@ window.DB = {
       onSubmit: function (v) { toast('已归档：' + v.result + '；处置留痕不可删除'); }
     });
   };
+
+  /* 活动统计：本寺全部活动按状态汇总，可按发起人筛选 */
+  function statActs() {
+    var out = [];
+    for (var i = 0; i < DB.activities.length; i++) {
+      if (DB.activities[i].templeId === 'JKT-FZ-001') out.push({ a: DB.activities[i], i: i });
+    }
+    return out;
+  }
+  P['b-act-stat'] = { plat: 'b', render: function () {
+    var all = statActs();
+    var cnt = { draft: 0, wait: 0, ready: 0, live: 0, done: 0, reject: 0 };
+    for (var k = 0; k < all.length; k++) {
+      var key = all[k].a.statusKey;
+      if (cnt[key] !== undefined) cnt[key]++;
+    }
+    var h = ui.pageHead('活动统计', '本寺全部活动的状态汇总，可按发起人查看其发起的活动',
+      ui.btn('导出统计', 'exportX:actStat', 'btn-primary'));
+    h += '<div class="grid g4" style="margin:14px 0">';
+    h += '<div class="metric"><div class="ml">活动总数</div><div class="mv">' + all.length + '<small>场</small></div><div class="mh">含草稿与已结束</div></div>';
+    h += '<div class="metric"><div class="ml">已发布</div><div class="mv">' + cnt.live + '<small>场</small></div><div class="mh">小程序展示中</div></div>';
+    h += '<div class="metric"><div class="ml">已结束</div><div class="mv">' + cnt.done + '<small>场</small></div><div class="mh">待归档</div></div>';
+    h += '<div class="metric warn"><div class="ml">待审核 / 待报备</div><div class="mv">' + (cnt.wait + cnt.ready) + '<small>场</small></div><div class="mh">在民宗审核或待发布</div></div>';
+    h += '</div>';
+
+    h += '<div class="card"><div class="card-head"><h3>按发起人查看</h3><span class="hint">点姓名看这个人发起了哪些活动</span></div><div class="card-body">';
+    var people = [];
+    for (var p = 0; p < all.length; p++) {
+      var nm = all[p].a.initiator || '—';
+      if (people.indexOf(nm) < 0) people.push(nm);
+    }
+    var cur = window.__statPerson || '全部';
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+    h += '<span class="chip' + (cur === '全部' ? ' on' : '') + '" data-act="statPerson:全部">全部</span>';
+    for (var q = 0; q < people.length; q++) {
+      h += '<span class="chip' + (cur === people[q] ? ' on' : '') + '" data-act="statPerson:' + esc(people[q]) + '">' + esc(people[q]) + '</span>';
+    }
+    h += '</div></div></div>';
+
+    var rows = [];
+    for (var r = 0; r < all.length; r++) {
+      if (cur !== '全部' && (all[r].a.initiator || '—') !== cur) continue;
+      rows.push(all[r]);
+    }
+    h += '<div class="card"><div class="card-head"><h3>活动列表</h3><span class="hint">' + (cur === '全部' ? '全部发起人' : esc(cur)) + '　共 ' + rows.length + ' 场</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>活动名称</th><th>发起人</th><th>类型</th><th>举办时间</th><th>状态</th><th></th></tr></thead><tbody>';
+    for (var m = 0; m < rows.length; m++) {
+      var a2 = rows[m].a;
+      h += '<tr><td class="strong">' + esc(a2.name) + '</td><td>' + esc(a2.initiator || '—') + '</td><td>' + esc(a2.type) + '</td>';
+      h += '<td class="num">' + esc(a2.startAt) + '</td><td>' + ui.statusTag(a2.status, a2.statusKey) + '</td>';
+      h += '<td class="op"><a data-act="openStatAct:' + rows[m].i + '">查看</a></td></tr>';
+    }
+    if (!rows.length) h += '<tr><td colspan="6" class="small muted">该发起人暂无活动</td></tr>';
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+
+  P['b-act-stat-detail'] = { plat: 'b', render: function () {
+    var idx = window.__statActIdx || 0;
+    var a = DB.activities[idx] || DB.activities[0];
+    var h = ui.pageHead('活动详情', esc(a.initiator || '—') + ' 发起的活动',
+      ui.btn('返回统计', 'go:b-act-stat', 'btn-sm'));
+    h += '<div class="card"><div class="card-head"><h3>' + esc(a.name) + '</h3>' + ui.statusTag(a.status, a.statusKey) + '</div><div class="card-body">';
+    h += ui.kv([
+      ['活动编号', '<span class="mono">' + esc(a.id) + '</span>'],
+      ['发起人', esc(a.initiator || '—')],
+      ['活动类型', esc(a.type)],
+      ['举办时间', esc(a.startAt) + ' - ' + esc(a.endAt)],
+      ['举办地点', esc(a.place)],
+      ['报名 / 上限', a.enrolled + ' / ' + a.capacity + ' 人'],
+      ['是否需要报备', a.needReport ? '是' : '否'],
+      ['报备号', '<span class="mono">' + esc(a.reportNo) + '</span>'],
+      ['活动说明', esc(a.desc)]
+    ]);
+    h += '</div></div>';
+
+    var same = [];
+    for (var i = 0; i < DB.activities.length; i++) {
+      if (DB.activities[i].templeId === 'JKT-FZ-001' && (DB.activities[i].initiator || '—') === (a.initiator || '—')) same.push(DB.activities[i]);
+    }
+    h += '<div class="card"><div class="card-head"><h3>' + esc(a.initiator || '—') + ' 发起的活动</h3><span class="hint">共 ' + same.length + ' 场</span></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>活动名称</th><th>举办时间</th><th>状态</th></tr></thead><tbody>';
+    for (var j = 0; j < same.length; j++) {
+      h += '<tr><td class="strong">' + esc(same[j].name) + '</td><td class="num">' + esc(same[j].startAt) + '</td><td>' + ui.statusTag(same[j].status, same[j].statusKey) + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
 })();
 </script>
 <script>
@@ -4976,6 +5080,26 @@ window.DB = {
   });
 
   S.push({
+    role: 'b', code: 'B21', group: '法务', page: 'b-act-stat', cap: '活动统计：总览与按人查询', addr: 'oa.xichansi.org.cn/act-stat',
+    tip: '本寺全部活动按状态汇总，可按发起人姓名查看这个人发起了哪些活动，点活动看详情。',
+    notes: [
+      { on: '活动总数', k: '统计范围', html: '统计本寺<b>全部活动</b>，含草稿、审核中、待发布、已发布、已结束和已退回，按状态分组计数。' },
+      { on: '按发起人查看', k: '查询方式', html: '点发起人的姓名，列表只显示<b>这个人发起的活动</b>；点「全部」恢复显示全部。' },
+      { on: '查看', k: '详情入口', html: '点某场活动的「查看」进详情，看该场信息以及<b>同一发起人发起的全部活动</b>。' },
+      { on: '导出统计', k: '导出', html: '点「导出统计」下载当前统计的 CSV（编号、名称、发起人、类型、时间、报名、报备号、状态）。' }
+    ]
+  });
+
+  S.push({
+    role: 'b', code: 'B22', group: '法务', page: 'b-act-stat-detail', resetIdx: true, cap: '活动统计：活动详情', addr: 'oa.xichansi.org.cn/act-stat/detail',
+    tip: '从活动统计点进来，看这一场的信息，以及该发起人发起的全部活动。',
+    notes: [
+      { on: '发起人', k: '查询维度', html: '发起人是这场活动的经办人；下方列表按<b>同一个发起人</b>列出他发起的全部活动。' },
+      { on: '返回统计', k: '返回', html: '点「返回统计」回到统计总览，发起人筛选保持之前的选择。' }
+    ]
+  });
+
+  S.push({
     role: 'b', code: 'B16', group: '法务', page: 'b-order', cap: '处置工单：人流超限', addr: 'oa.xichansi.org.cn/order',
     tip: '人流超上限 90% 自动生成工单，指派责任人处置，处置留痕后归档；工单不可删除。',
     notes: [
@@ -5349,7 +5473,7 @@ window.DB = {
     b: [
       { t: '本寺', icon: '⛩', codes: ['B1', 'B2'] },
       { t: '设备管理', icon: '◉', codes: ['B19', 'B20'] },
-      { t: '法务', icon: '☸', codes: ['B3', 'B4', 'B5', 'B6', 'B15', 'B16', 'B17'] },
+      { t: '法务', icon: '☸', codes: ['B3', 'B4', 'B5', 'B6', 'B15', 'B16', 'B17', 'B21', 'B22'] },
       { t: '财务', icon: '¥', codes: ['B7', 'B8'] },
       { t: '其他', icon: '▤', codes: ['B9', 'B10'] },
       { t: '系统管理', icon: '⚙', codes: ['B11', 'B12', 'B13', 'B14'] }
@@ -5693,7 +5817,7 @@ window.DB = {
     var plat = meta.plat, savedP = st.p, savedPage = st.page, savedRole = st.role[plat], html;
     var savedVariant = window.__actFormVariant;
     window.__actFormVariant = s.variant || '';
-    if (s.resetIdx) { window.__gActIdx = 0; window.__signIdx = 0; window.__mgmtIdx = 0; window.__devIdx = 0; }
+    if (s.resetIdx) { window.__gActIdx = 0; window.__signIdx = 0; window.__mgmtIdx = 0; window.__devIdx = 0; window.__statActIdx = 0; window.__statPerson = '全部'; }
     st.p = plat; st.page = s.page;
     if (s.asRole && s.asRole[plat]) st.role[plat] = s.asRole[plat];
     try { html = meta.render(); } catch (e) { html = '<div style="padding:40px;color:#c00">渲染失败：' + s.page + '</div>'; }
@@ -5712,7 +5836,7 @@ window.DB = {
     b: { t: '寺院运营管理平台', items: [
       ['本寺', '工作台', 'b-home'], ['本寺', '寺院档案', 'b-temple'],
       ['设备管理', '设备接入', 'b-device'],
-      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'],
+      ['法务', '活动与法会', 'b-act'], ['法务', '报名与签到', 'b-sign'], ['法务', '活动统计', 'b-act-stat'],
       ['财务', '功德台账', 'b-ledger'], ['财务', '月度报表', 'b-report'],
       ['其他', '物资资产', 'b-asset'], ['其他', '人员备案', 'b-staff'],
       ['系统管理', '横幅管理', 'b-banner'], ['系统管理', '权限管理', 'b-perm'],
