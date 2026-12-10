@@ -28,6 +28,9 @@ body[data-p="b"]{--accent:#0e8f7d;--accent-weak:#e6f6f3;--accent-deep:#0a6f61;
 body[data-p="c"]{--accent:#c0392b;--accent-weak:#fdeeeb;--accent-deep:#9c1f18;
   --bar1:#bf5a44;--bar2:#a03f2c;--bar3:#7e2c1d;--bar-line:#e6cf9a;--bar-glow:rgba(120,45,30,.22);
   --side1:#b3523d;--side2:#953c2b;--side3:#782c1d;--side-line:#67251a;--sel-bg:#953c2b;--tab-on:#953c2b;--logo-ink:#7a1410}
+body[data-p="a"]{--accent:#5b52c7;--accent-weak:#eeecfb;--accent-deep:#4239a8;
+  --bar1:#4a4a7c;--bar2:#35356a;--bar3:#26264d;--bar-line:#c9ab74;--bar-glow:rgba(45,40,90,.26);
+  --side1:#3c3c6b;--side2:#2e2e57;--side3:#222243;--side-line:#191934;--sel-bg:#35356a;--tab-on:#35356a;--logo-ink:#26264d}
 body[data-p="cover"],body[data-p="anno"]{--accent:#3370ff;--accent-weak:#eef3ff;--accent-deep:#245bd1;
   --bar1:#4a5a6d;--bar2:#35424f;--bar3:#242e38;--bar-line:#c9ab74;--bar-glow:rgba(20,30,40,.26);
   --side1:#3d4a5a;--side2:#2f3a47;--side3:#242e38;--side-line:#1c242c;--sel-bg:#35424f;--tab-on:#35424f;--logo-ink:#242e38}
@@ -1044,7 +1047,7 @@ window.DB = {
     { id: 'GD-2026-1098', date: '2026-11-26', kind: '法会随喜', channel: '对公账户转账', amount: 12000.00, donor: '某居士（自愿）', payer: '某居士', voucher: '银转 20261126-0117', note: '新春祈福法会随喜', sync: '已对账' },
     { id: 'GD-2026-1097', date: '2026-11-26', kind: '布施', channel: '对公账户转账', amount: 500.00, donor: '陈某某（自愿）', payer: '陈某某', voucher: '银转 20261126-0093', note: '', sync: '待对账' },
     { id: 'GD-2026-1095', date: '2026-11-25', kind: '布施', channel: '线下功德箱', amount: 2210.00, donor: '匿名', payer: '—', voucher: '现金解款单 0086', note: '当日功德箱清点', sync: '已对账' },
-    { id: 'GD-2026-1090', date: '2026-11-24', kind: '其他', channel: '对公账户转账', amount: 50000.00, donor: '某公司（定向捐赠）', payer: '福建某建设有限公司', voucher: '银转 20261124-0003', note: '定向用于大殿修缮', sync: '已对账', flag: '大额' }
+    { id: 'GD-2026-1090', date: '2026-11-24', kind: '其他', channel: '对公账户转账', amount: 50000.00, donor: '某公司（定向捐赠）', payer: '福建某建设有限公司', voucher: '银转 20261124-0003', note: '定向用于大殿修缮', sync: '已对账' }
   ],
 
   budget: { month: 186420.00, lastMonth: 152300.00, count: 1284, avg: 145.2 },
@@ -1087,7 +1090,7 @@ window.DB = {
   gov: {
     temples: 10, templesDone: 7, templesWait: 2, templesReject: 1,
     acts: 23, actsWait: 3, actsLive: 5, actsMonth: 18,
-    warn: 2, cashMonth: 1286400.00, cashFlag: 1
+    warn: 1, cashMonth: 1286400.00
   },
 
   roles: {
@@ -1108,6 +1111,9 @@ window.DB = {
       { id: 'c-guest', name: '游客（未登录）', desc: '只看公开内容，不能预约、不能报名' },
       { id: 'c-anon', name: '未实名用户', desc: '可入寺预约、可看活动，**不能报名**' },
       { id: 'c-real', name: '已实名信众', desc: '可报名、可签到、可看本人布施记录' }
+    ],
+    a: [
+      { id: 'a-admin', name: '平台超级管理员', desc: '管理全部寺院、平台账号与系统配置' }
     ]
   },
 
@@ -1124,7 +1130,7 @@ window.DB = {
     { p: 'c', page: 'c-act', t: '⑧ 活动：列表、报名、签到一条链路', d: '不另设签到入口——报名之后列表里就是「去签到」。现场人数实时上报，超过上限 90% 推送提示。' },
     { p: 'c', page: 'c-give', t: '⑨ 布施只有引导，平台不代收（主线 3）', d: '这是整个项目最硬的一条红线：不做网上功德箱。小程序只展示寺院对公账户和线下功德箱位置，钱一分不经过平台。' },
     { p: 'b', page: 'b-ledger', t: '⑩ 寺院自己记账，平台只做电子功德簿', d: '流水由寺院财务登记或银行流水导入，平台不碰钱，只保证账可查、可对、可上报。' },
-    { p: 'g', page: 'g-cash', t: '⑪ 监管端只读，看得到但改不了', d: '监管能看流水、能看大额预警，但不能改寺院原始账。这条边界写进了权限设计。' },
+    { p: 'g', page: 'g-cash', t: '⑪ 监管端只读，看得到但改不了', d: '监管能看流水，但不能改寺院原始账。这条边界写进了权限设计。' },
     { p: 'b', page: 'b-home', t: '⑫ 换个角色，菜单就变了', d: '把左侧身份切到"客堂"——财务菜单直接消失。权限不是一张矩阵表，是登录后就看不见。' }
   ]
 };
@@ -1138,7 +1144,7 @@ window.DB = {
   var state = {
     p: 'cover',
     page: 'cover',
-    role: { g: 'g-city', b: 'b-abbot', c: 'c-real' },
+    role: { g: 'g-city', b: 'b-abbot', c: 'c-real', a: 'a-admin' },
     annoMode: false,   // 批注版：进入批注 tab 时置 true
     tour: -1,
     menu: {},          // 一级菜单展开状态 {模块key:true/false}
@@ -1194,6 +1200,7 @@ window.DB = {
     g: { name: '民宗监管后台', icon: 'G' },
     b: { name: '寺院运营后台', icon: 'B' },
     c: { name: '信众小程序', icon: 'C' },
+    a: { name: '平台管理后台', icon: 'A' },
     anno: { name: '批注版', icon: '✎' }
   };
 
@@ -1201,7 +1208,7 @@ window.DB = {
     g: [
       { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }, { id: 'g-device', name: '设备预警' }] },
       { k: 'org',  t: '场所与活动', icon: '⛩', items: [{ id: 'g-temple', name: '寺院档案核验', num: '2' }, { id: 'g-temple-manage', name: '寺院管理' }, { id: 'g-act', name: '活动报备审核', num: '3' }] },
-      { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '2' }] },
+      { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '1' }] },
       { k: 'stat', t: '统计',       icon: '▤', items: [{ id: 'g-report', name: '报表与上报' }, { id: 'g-archive', name: '事后追溯与归档' }] }
     ],
     b: [
@@ -1216,7 +1223,10 @@ window.DB = {
         { id: 'b-role',   name: '角色管理', perm: 'admin' },
         { id: 'b-menu',   name: '菜单管理', perm: 'admin' }] }
     ],
-    c: []
+    c: [],
+    a: [
+      { k: 'ov', t: '总览', icon: '▦', items: [{ id: 'a-home', name: '平台工作台' }] }
+    ]
   };
 
   /* 角色可见性 */
@@ -1234,8 +1244,8 @@ window.DB = {
   /* ---------- 渲染壳 ---------- */
   function renderTabs() {
     var h = '';
-    var order = ['cover', 'g', 'b', 'c', 'anno'];
-    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C', anno: '批注版' };
+    var order = ['cover', 'g', 'b', 'c', 'a', 'anno'];
+    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C', a: '平台管理后台 A', anno: '批注版' };
     var flows = (window.ANNO_DATA && window.ANNO_DATA.flows) || [];
     for (var fi = 0; fi < flows.length; fi++) {
       order.push(flows[fi].id);
@@ -1269,8 +1279,10 @@ window.DB = {
     var nav = NAV[state.p];
     if (!nav || !nav.length) return '<div class="side" style="display:none"></div>';
     var h = '<aside class="side">';
-    h += '<div class="side-head"><div class="side-title">' + (state.p === 'g' ? '民宗事务监管平台' : '寺院运营管理平台') + '</div>' +
-      '<div class="side-sub">' + (state.p === 'g' ? '市级民宗局业务后台' : '福州西禅寺内部管理') + '</div></div>';
+    var sideTitles = { g: ['民宗事务监管平台', '市级民宗局业务后台'], b: ['寺院运营管理平台', '福州西禅寺内部管理'], a: ['jk-temple 管理平台', '平台运营方管理后台'] };
+    var st = sideTitles[state.p] || sideTitles.b;
+    h += '<div class="side-head"><div class="side-title">' + st[0] + '</div>' +
+      '<div class="side-sub">' + st[1] + '</div></div>';
     h += '<div class="role-box"><label>当前登录身份</label><select id="roleSel">';
     var roles = DB.roles[state.p] || [];
     for (var i = 0; i < roles.length; i++) {
@@ -1453,6 +1465,7 @@ window.DB = {
           else if (k === 'g') { go('g-home'); }
           else if (k === 'b') { go('b-home'); }
           else if (k === 'c') { go('c-home'); }
+          else if (k === 'a') { go('a-home'); }
           else if (PAGES[k] && PAGES[k].plat === 'anno') { state.annoMode = false; go(k); }
         };
       })(tabs[i]);
@@ -1675,7 +1688,6 @@ window.DB = {
       }
       rows.push(['丙午年新春祈福法会事前报备', '福州西禅寺', '11-25 10:12', '待审核']);
       rows.push(['福州开元寺场所档案核验', '福州开元寺', '11-26 16:40', '待审核']);
-      rows.push(['大额资金异动预警（5 万元）', '福州西禅寺', '11-24 18:02', '待处置']);
       rows.push(['腊八施粥民俗活动报备', '福州西禅寺', '—', '寺院未提交']);
       downloadTableRows('今日快报-' + todayStamp() + '.csv', rows);
       return;
@@ -2098,7 +2110,7 @@ window.DB = {
     h += '<div class="grid g4" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">纳管寺院</div><div class="mv">' + g.templesDone + '<small>/ ' + g.temples + ' 家</small></div><div class="mh">待审核 2 家，已退回 1 家</div></div>';
     h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + g.acts + '<small>场</small></div><div class="mh">待审核报备 1 场，进行中 5 场</div></div>';
-    h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">其中资金类 1 条（大额异动）</div></div>';
+    h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">证照即将到期 1 条</div></div>';
     h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">各寺上报台账合计</div></div>';
     h += '</div>';
 
@@ -2114,7 +2126,6 @@ window.DB = {
     }
     h += '<tr><td class="strong">药师佛圣诞祈福法会事前报备</td><td>福州西禅寺</td><td class="num">11-25 18:00</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="openGAct:6">审核</a></td></tr>';
     h += '<tr><td class="strong">福州开元寺场所档案核验</td><td>福州开元寺</td><td class="num">11-26 16:40</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="go:g-temple-detail">核验</a></td></tr>';
-    h += '<tr><td class="strong">大额资金异动预警（5 万元）</td><td>福州西禅寺</td><td class="num">11-24 18:02</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="go:g-warn">处置</a></td></tr>';
     h += '<tr><td class="strong">腊八施粥民俗活动报备</td><td>福州西禅寺</td><td class="num">—</td><td>' + ui.tag('寺院未提交', 'mute') + '</td><td class="op"><a data-act="toast:已向寺院发送催办提醒">催办</a></td></tr>';
     h += '</tbody></table></div></div>';
 
@@ -2648,17 +2659,16 @@ window.DB = {
   P['g-cash'] = { plat: 'g', render: function () {
     var h = ui.pageHead('资金流水查阅', '',
       ui.btn('导出流水', 'exportX:ledger'));
-    h += '<div class="grid g3" style="margin:14px 0">';
+    h += '<div class="grid g2" style="margin:14px 0">';
     h += '<div class="metric"><div class="ml">本月合计（全市）</div><div class="mv">' + (DB.gov.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">较上月 +12.4%</div></div>';
     h += '<div class="metric"><div class="ml">已对账笔数</div><div class="mv">1,284<small>笔</small></div><div class="mh">待对账 6 笔</div></div>';
-    h += '<div class="metric warn"><div class="ml">大额异动</div><div class="mv">1<small>笔</small></div><div class="mh">单笔 ≥ 5 万元，已触发预警</div></div>';
     h += '</div>';
     h += '<div class="card"><div class="card-head"><h3>流水明细</h3><div class="card-actions"><span class="tag tag-mute">只读</span></div></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>日期</th><th>寺院</th><th>类型</th><th>渠道</th><th>金额（元）</th><th>凭证号</th><th>备注</th></tr></thead><tbody>';
     for (var i = 0; i < DB.ledgers.length; i++) {
       var l = DB.ledgers[i];
       h += '<tr><td class="num">' + esc(l.date) + '</td><td>福州西禅寺</td><td>' + esc(l.kind) + '</td><td>' + esc(l.channel) + '</td>';
-      h += '<td class="num strong" style="text-align:right">' + ui.money(l.amount) + (l.flag ? ' ' + ui.tag('大额', 'danger') : '') + '</td>';
+      h += '<td class="num strong" style="text-align:right">' + ui.money(l.amount) + '</td>';
       h += '<td class="mono small">' + esc(l.voucher) + '</td><td class="small muted">' + esc(l.note || '—') + '</td></tr>';
     }
     h += '</tbody></table></div></div>';
@@ -2666,12 +2676,11 @@ window.DB = {
   }};
 
   P['g-warn'] = { plat: 'g', render: function () {
-    var h = ui.pageHead('预警处置', '大额异动、证照到期、活动超期未报',
+    var h = ui.pageHead('预警处置', '证照到期、活动超期未报',
       ui.btn('查看归档', 'go:g-archive', ''));
-    h += '<div class="card"><div class="card-head"><h3>待处置 2</h3></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>待处置 1</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>预警类型</th><th>对象</th><th>触发规则</th><th>发生时间</th><th>状态</th><th></th></tr></thead><tbody>';
-    h += '<tr><td class="strong">大额资金异动</td><td>福州西禅寺</td><td>单笔 ≥ 50,000 元 <span class="small muted">（规则可配置）</span></td><td class="num">11-24 18:02</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
-    h += '<tr><td class="strong">证照即将到期</td><td>福州地藏寺</td><td>宗教活动场所登记证 30 天内到期</td><td class="num">11-24 09:00</td><td>' + ui.tag('待处置', 'warn') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
+    h += '<tr><td class="strong">证照即将到期</td><td>福州地藏寺</td><td>宗教活动场所登记证 30 天内到期 <span class="small muted">（规则可配置）</span></td><td class="num">11-24 09:00</td><td>' + ui.tag('待处置', 'warn') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
     h += '<tr><td class="strong">活动超期未报</td><td>福州西禅寺</td><td>活动开始前 7 日仍未提交报备</td><td class="num">11-26 08:00</td><td>' + ui.tag('已自动撤销', 'mute') + '</td><td class="op"><a data-act="toast:已查看处理记录">查看</a></td></tr>';
     h += '</tbody></table></div></div>';
     h += '<div class="card"><div class="card-head"><h3>处置记录</h3></div><div class="card-body"><div class="timeline">';
@@ -4492,6 +4501,39 @@ window.DB = {
 })();
 </script>
 <script>
+/* ==== js/pages-a.js ==== */
+/* A 端平台管理后台 */
+(function () {
+  var P = window.PAGES, ui = window.ui, esc = window.esc, DB = window.DB;
+
+  P['a-home'] = { plat: 'a', render: function () {
+    var h = ui.pageHead('平台工作台', 'jk-temple 平台运营方', '');
+    h += '<div class="grid g4" style="margin-bottom:14px">';
+    h += '<div class="metric acc"><div class="ml">纳管寺院</div><div class="mv">' + DB.gov.temples + '<small>家</small></div><div class="mh">已建档 ' + DB.gov.templesDone + ' 家</div></div>';
+    h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + DB.gov.acts + '<small>场</small></div><div class="mh">各寺院上报</div></div>';
+    h += '<div class="metric"><div class="ml">接入设备</div><div class="mv">' + DB.devices.length + '<small>台</small></div><div class="mh">近 30 日有上报</div></div>';
+    h += '<div class="metric"><div class="ml">资金台账</div><div class="mv">' + (DB.gov.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">本月各寺上报合计</div></div>';
+    h += '</div>';
+
+    h += '<div class="card"><div class="card-head"><h3>寺院接入</h3></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>寺院</th><th>场所编号</th><th>主账号</th><th>状态</th></tr></thead><tbody>';
+    var tm = DB.temples || [];
+    for (var i = 0; i < tm.length; i++) {
+      var acct = DB.templeMgmt[tm[i].id] && DB.templeMgmt[tm[i].id].account;
+      h += '<tr><td class="strong">' + esc(tm[i].short || tm[i].name) + '</td><td class="mono small">' + esc(tm[i].id) + '</td><td class="small">' + esc(acct ? acct.holder : '—') + '</td><td>' + ui.tag(tm[i].status, 'ok') + '</td></tr>';
+    }
+    h += '</tbody></table></div></div>';
+    h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>平台运行</h3></div><div class="card-body tight">';
+    h += '<table class="tbl"><thead><tr><th>端</th><th>状态</th></tr></thead><tbody>';
+    h += '<tr><td>寺院运营后台</td><td>' + ui.tag('正常', 'ok') + '</td></tr>';
+    h += '<tr><td>民宗监管后台</td><td>' + ui.tag('正常', 'ok') + '</td></tr>';
+    h += '<tr><td>信众微信小程序</td><td>' + ui.tag('正常', 'ok') + '</td></tr>';
+    h += '</tbody></table></div></div>';
+    return h;
+  }};
+})();
+</script>
+<script>
 /* ==== js/anno-data.js ==== */
 (function () {
   /* 批注版数据：40 个页面 + 页面内弹窗/动作/提示 + 三条主流程的逐步批注
@@ -4654,9 +4696,9 @@ window.DB = {
 
   S.push({
     role: 'g', code: 'A8', group: '资金与预警', page: 'g-warn', cap: '预警处置', addr: 'mzj.fuzhou.gov.cn/warn',
-    tip: '三类预警：大额资金异动、证照到期、活动超期未报。处置要留痕，误报要关掉，不能放着不管。',
+    tip: '两类预警：证照到期、活动超期未报。处置要留痕，误报要关掉，不能放着不管。',
     notes: [
-      { on: '规则可配置', k: '阈值来源', html: '预警阈值（单笔 ≥ 5 万元、证照 30 天内到期）由<b>监管端统一配置</b>；寺院端只读，看不到也改不了。' },
+      { on: '规则可配置', k: '阈值来源', html: '预警阈值（证照 30 天内到期、活动开始前 7 日）由<b>监管端统一配置</b>；寺院端只读，看不到也改不了。' },
       { on: '处置', k: '处置动作', html: '点「处置」填处理意见并留痕，预警状态变<b>已处置</b>；记录进下方时间线，<b>谁处理、什么时候、怎么处理</b>都可查。' },
       { on: '已自动撤销', k: '自动撤销', html: '活动开始前 <b>7 日</b>仍未报备：系统自动撤销该场报名入口并记一条预警，不需要人工操作。' },
       { on: '误报', k: '误报处理', html: '核实为误报：处置时选「<b>误报关闭</b>」，预警关闭但记录保留，用于后续调阈值。' }
@@ -5758,7 +5800,7 @@ window.DB = {
       { code: 'A8', title: '⑨ 监管端：活动人流预警', who: '民宗局监管人员',
         tip: '现场人数接近或超过上限会触发预警，监管端可看到并督办；这是限流流程的最后一环。',
         notes: [
-          { on: '规则可配置', k: '阈值来源', html: '预警阈值（<b>超上限 90%、单笔 ≥ 5 万、证照 30 天内到期</b>）由监管端统一配置，寺院端只读。' },
+          { on: '规则可配置', k: '阈值来源', html: '预警阈值（<b>超上限 90%、证照 30 天内到期</b>）由监管端统一配置，寺院端只读。' },
           { on: '处置', k: '处置留痕', html: '处置<b>必须写一句话说明</b>（电话核实 / 现场核查 / 要求加派人手），否则不算完成；记录不可删。' }
         ]},
       { code: 'B16', title: '⑩ 寺院端：超限告警生成处置工单', who: '寺院客堂',

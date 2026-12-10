@@ -11,7 +11,7 @@
     h += '<div class="grid g4" style="margin-bottom:14px">';
     h += '<div class="metric acc"><div class="ml">纳管寺院</div><div class="mv">' + g.templesDone + '<small>/ ' + g.temples + ' 家</small></div><div class="mh">待审核 2 家，已退回 1 家</div></div>';
     h += '<div class="metric"><div class="ml">本月活动</div><div class="mv">' + g.acts + '<small>场</small></div><div class="mh">待审核报备 1 场，进行中 5 场</div></div>';
-    h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">其中资金类 1 条（大额异动）</div></div>';
+    h += '<div class="metric warn"><div class="ml">待处置预警</div><div class="mv">' + g.warn + '<small>条</small></div><div class="mh">证照即将到期 1 条</div></div>';
     h += '<div class="metric"><div class="ml">本月功德资金</div><div class="mv">' + (g.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">各寺上报台账合计</div></div>';
     h += '</div>';
 
@@ -27,7 +27,6 @@
     }
     h += '<tr><td class="strong">药师佛圣诞祈福法会事前报备</td><td>福州西禅寺</td><td class="num">11-25 18:00</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="openGAct:6">审核</a></td></tr>';
     h += '<tr><td class="strong">福州开元寺场所档案核验</td><td>福州开元寺</td><td class="num">11-26 16:40</td><td>' + ui.tag('待审核', 'warn') + '</td><td class="op"><a data-act="go:g-temple-detail">核验</a></td></tr>';
-    h += '<tr><td class="strong">大额资金异动预警（5 万元）</td><td>福州西禅寺</td><td class="num">11-24 18:02</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="go:g-warn">处置</a></td></tr>';
     h += '<tr><td class="strong">腊八施粥民俗活动报备</td><td>福州西禅寺</td><td class="num">—</td><td>' + ui.tag('寺院未提交', 'mute') + '</td><td class="op"><a data-act="toast:已向寺院发送催办提醒">催办</a></td></tr>';
     h += '</tbody></table></div></div>';
 
@@ -561,17 +560,16 @@
   P['g-cash'] = { plat: 'g', render: function () {
     var h = ui.pageHead('资金流水查阅', '',
       ui.btn('导出流水', 'exportX:ledger'));
-    h += '<div class="grid g3" style="margin:14px 0">';
+    h += '<div class="grid g2" style="margin:14px 0">';
     h += '<div class="metric"><div class="ml">本月合计（全市）</div><div class="mv">' + (DB.gov.cashMonth / 10000).toFixed(1) + '<small>万元</small></div><div class="mh">较上月 +12.4%</div></div>';
     h += '<div class="metric"><div class="ml">已对账笔数</div><div class="mv">1,284<small>笔</small></div><div class="mh">待对账 6 笔</div></div>';
-    h += '<div class="metric warn"><div class="ml">大额异动</div><div class="mv">1<small>笔</small></div><div class="mh">单笔 ≥ 5 万元，已触发预警</div></div>';
     h += '</div>';
     h += '<div class="card"><div class="card-head"><h3>流水明细</h3><div class="card-actions"><span class="tag tag-mute">只读</span></div></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>日期</th><th>寺院</th><th>类型</th><th>渠道</th><th>金额（元）</th><th>凭证号</th><th>备注</th></tr></thead><tbody>';
     for (var i = 0; i < DB.ledgers.length; i++) {
       var l = DB.ledgers[i];
       h += '<tr><td class="num">' + esc(l.date) + '</td><td>福州西禅寺</td><td>' + esc(l.kind) + '</td><td>' + esc(l.channel) + '</td>';
-      h += '<td class="num strong" style="text-align:right">' + ui.money(l.amount) + (l.flag ? ' ' + ui.tag('大额', 'danger') : '') + '</td>';
+      h += '<td class="num strong" style="text-align:right">' + ui.money(l.amount) + '</td>';
       h += '<td class="mono small">' + esc(l.voucher) + '</td><td class="small muted">' + esc(l.note || '—') + '</td></tr>';
     }
     h += '</tbody></table></div></div>';
@@ -579,12 +577,11 @@
   }};
 
   P['g-warn'] = { plat: 'g', render: function () {
-    var h = ui.pageHead('预警处置', '大额异动、证照到期、活动超期未报',
+    var h = ui.pageHead('预警处置', '证照到期、活动超期未报',
       ui.btn('查看归档', 'go:g-archive', ''));
-    h += '<div class="card"><div class="card-head"><h3>待处置 2</h3></div><div class="card-body tight">';
+    h += '<div class="card"><div class="card-head"><h3>待处置 1</h3></div><div class="card-body tight">';
     h += '<table class="tbl"><thead><tr><th>预警类型</th><th>对象</th><th>触发规则</th><th>发生时间</th><th>状态</th><th></th></tr></thead><tbody>';
-    h += '<tr><td class="strong">大额资金异动</td><td>福州西禅寺</td><td>单笔 ≥ 50,000 元 <span class="small muted">（规则可配置）</span></td><td class="num">11-24 18:02</td><td>' + ui.tag('待处置', 'danger') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
-    h += '<tr><td class="strong">证照即将到期</td><td>福州地藏寺</td><td>宗教活动场所登记证 30 天内到期</td><td class="num">11-24 09:00</td><td>' + ui.tag('待处置', 'warn') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
+    h += '<tr><td class="strong">证照即将到期</td><td>福州地藏寺</td><td>宗教活动场所登记证 30 天内到期 <span class="small muted">（规则可配置）</span></td><td class="num">11-24 09:00</td><td>' + ui.tag('待处置', 'warn') + '</td><td class="op"><a data-act="ackWarn">处置</a></td></tr>';
     h += '<tr><td class="strong">活动超期未报</td><td>福州西禅寺</td><td>活动开始前 7 日仍未提交报备</td><td class="num">11-26 08:00</td><td>' + ui.tag('已自动撤销', 'mute') + '</td><td class="op"><a data-act="toast:已查看处理记录">查看</a></td></tr>';
     h += '</tbody></table></div></div>';
     h += '<div class="card"><div class="card-head"><h3>处置记录</h3></div><div class="card-body"><div class="timeline">';

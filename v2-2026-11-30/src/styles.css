@@ -21,6 +21,9 @@ body[data-p="b"]{--accent:#0e8f7d;--accent-weak:#e6f6f3;--accent-deep:#0a6f61;
 body[data-p="c"]{--accent:#c0392b;--accent-weak:#fdeeeb;--accent-deep:#9c1f18;
   --bar1:#bf5a44;--bar2:#a03f2c;--bar3:#7e2c1d;--bar-line:#e6cf9a;--bar-glow:rgba(120,45,30,.22);
   --side1:#b3523d;--side2:#953c2b;--side3:#782c1d;--side-line:#67251a;--sel-bg:#953c2b;--tab-on:#953c2b;--logo-ink:#7a1410}
+body[data-p="a"]{--accent:#5b52c7;--accent-weak:#eeecfb;--accent-deep:#4239a8;
+  --bar1:#4a4a7c;--bar2:#35356a;--bar3:#26264d;--bar-line:#c9ab74;--bar-glow:rgba(45,40,90,.26);
+  --side1:#3c3c6b;--side2:#2e2e57;--side3:#222243;--side-line:#191934;--sel-bg:#35356a;--tab-on:#35356a;--logo-ink:#26264d}
 body[data-p="cover"],body[data-p="anno"]{--accent:#3370ff;--accent-weak:#eef3ff;--accent-deep:#245bd1;
   --bar1:#4a5a6d;--bar2:#35424f;--bar3:#242e38;--bar-line:#c9ab74;--bar-glow:rgba(20,30,40,.26);
   --side1:#3d4a5a;--side2:#2f3a47;--side3:#242e38;--side-line:#1c242c;--sel-bg:#35424f;--tab-on:#35424f;--logo-ink:#242e38}

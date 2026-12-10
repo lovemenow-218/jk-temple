@@ -5,7 +5,7 @@
   var state = {
     p: 'cover',
     page: 'cover',
-    role: { g: 'g-city', b: 'b-abbot', c: 'c-real' },
+    role: { g: 'g-city', b: 'b-abbot', c: 'c-real', a: 'a-admin' },
     annoMode: false,   // 批注版：进入批注 tab 时置 true
     tour: -1,
     menu: {},          // 一级菜单展开状态 {模块key:true/false}
@@ -61,6 +61,7 @@
     g: { name: '民宗监管后台', icon: 'G' },
     b: { name: '寺院运营后台', icon: 'B' },
     c: { name: '信众小程序', icon: 'C' },
+    a: { name: '平台管理后台', icon: 'A' },
     anno: { name: '批注版', icon: '✎' }
   };
 
@@ -68,7 +69,7 @@
     g: [
       { k: 'ov',   t: '总览',       icon: '▦', items: [{ id: 'g-home', name: '监管工作台' }, { id: 'g-map', name: '辖区总览' }, { id: 'g-device', name: '设备预警' }] },
       { k: 'org',  t: '场所与活动', icon: '⛩', items: [{ id: 'g-temple', name: '寺院档案核验', num: '2' }, { id: 'g-temple-manage', name: '寺院管理' }, { id: 'g-act', name: '活动报备审核', num: '3' }] },
-      { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '2' }] },
+      { k: 'fund', t: '资金与预警', icon: '¥', items: [{ id: 'g-cash', name: '资金流水查阅' }, { id: 'g-warn', name: '预警处置', num: '1' }] },
       { k: 'stat', t: '统计',       icon: '▤', items: [{ id: 'g-report', name: '报表与上报' }, { id: 'g-archive', name: '事后追溯与归档' }] }
     ],
     b: [
@@ -83,7 +84,10 @@
         { id: 'b-role',   name: '角色管理', perm: 'admin' },
         { id: 'b-menu',   name: '菜单管理', perm: 'admin' }] }
     ],
-    c: []
+    c: [],
+    a: [
+      { k: 'ov', t: '总览', icon: '▦', items: [{ id: 'a-home', name: '平台工作台' }] }
+    ]
   };
 
   /* 角色可见性 */
@@ -101,8 +105,8 @@
   /* ---------- 渲染壳 ---------- */
   function renderTabs() {
     var h = '';
-    var order = ['cover', 'g', 'b', 'c', 'anno'];
-    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C', anno: '批注版' };
+    var order = ['cover', 'g', 'b', 'c', 'a', 'anno'];
+    var labels = { cover: '封面', g: '民宗监管后台 G', b: '寺院运营后台 B', c: '信众小程序 C', a: '平台管理后台 A', anno: '批注版' };
     var flows = (window.ANNO_DATA && window.ANNO_DATA.flows) || [];
     for (var fi = 0; fi < flows.length; fi++) {
       order.push(flows[fi].id);
@@ -136,8 +140,10 @@
     var nav = NAV[state.p];
     if (!nav || !nav.length) return '<div class="side" style="display:none"></div>';
     var h = '<aside class="side">';
-    h += '<div class="side-head"><div class="side-title">' + (state.p === 'g' ? '民宗事务监管平台' : '寺院运营管理平台') + '</div>' +
-      '<div class="side-sub">' + (state.p === 'g' ? '市级民宗局业务后台' : '福州西禅寺内部管理') + '</div></div>';
+    var sideTitles = { g: ['民宗事务监管平台', '市级民宗局业务后台'], b: ['寺院运营管理平台', '福州西禅寺内部管理'], a: ['jk-temple 管理平台', '平台运营方管理后台'] };
+    var st = sideTitles[state.p] || sideTitles.b;
+    h += '<div class="side-head"><div class="side-title">' + st[0] + '</div>' +
+      '<div class="side-sub">' + st[1] + '</div></div>';
     h += '<div class="role-box"><label>当前登录身份</label><select id="roleSel">';
     var roles = DB.roles[state.p] || [];
     for (var i = 0; i < roles.length; i++) {
@@ -320,6 +326,7 @@
           else if (k === 'g') { go('g-home'); }
           else if (k === 'b') { go('b-home'); }
           else if (k === 'c') { go('c-home'); }
+          else if (k === 'a') { go('a-home'); }
           else if (PAGES[k] && PAGES[k].plat === 'anno') { state.annoMode = false; go(k); }
         };
       })(tabs[i]);
@@ -542,7 +549,6 @@
       }
       rows.push(['丙午年新春祈福法会事前报备', '福州西禅寺', '11-25 10:12', '待审核']);
       rows.push(['福州开元寺场所档案核验', '福州开元寺', '11-26 16:40', '待审核']);
-      rows.push(['大额资金异动预警（5 万元）', '福州西禅寺', '11-24 18:02', '待处置']);
       rows.push(['腊八施粥民俗活动报备', '福州西禅寺', '—', '寺院未提交']);
       downloadTableRows('今日快报-' + todayStamp() + '.csv', rows);
       return;
