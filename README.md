@@ -53,6 +53,7 @@
 │   └── build-single.cjs          # 早期打包脚本
 └── assets/                       # 原始参考素材
     ├── boss_input.png            # 需求脑图原图
+    ├── 《锦书云台》商业计划书（全案）.pdf   # 商业计划书 36 页
     └── boss_ai_ref.pdf
 ```
 
